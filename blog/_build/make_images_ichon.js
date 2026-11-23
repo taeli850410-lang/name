@@ -1,4 +1,4 @@
-// 이촌동 베론리버빌 글에 넣을 인포그래픽 9장을 만든다 (HTML → Playwright 스크린샷, 가로 1080px PNG).
+// 이촌동 추천매물 글에 넣을 인포그래픽 9장을 만든다 (HTML → Playwright 스크린샷, 가로 1080px PNG).
 // 사용법: FONT_DIR=<Pretendard woff2 폴더> NODE_PATH=$(npm root -g) node make_images_ichon.js <출력 폴더>
 //   폰트 준비: npm pack pretendard@1.3.9 && tar xzf pretendard-1.3.9.tgz → package/dist/web/static/woff2
 // 숫자는 content_ichon_beron.js 와 같은 자료(건축물대장·국토부 실거래·한국부동산원·서울시 발표)에서 가져온다.
@@ -63,7 +63,7 @@ const IMAGES = {};
 IMAGES['ichon_01_thumb'] = `<div class="card" style="height:720px;display:flex;flex-direction:column">
   <div><span class="kicker">이촌 한강변 · 추천매물</span></div>
   <h1 style="font-size:44px;margin-top:22px">현대한강과 함께,<br><em>용적률 500%</em>까지</h1>
-  <div class="sub" style="font-size:17px">베론리버빌 501호 · 다세대 · 5층 중 5층(꼭대기 층)</div>
+  <div class="sub" style="font-size:17px">추천매물 · 다세대 · 5층 중 5층(꼭대기 층)</div>
   <div class="panel" style="display:flex;align-items:baseline;gap:14px;padding:24px 28px;margin-top:26px">
     <div style="font-size:18px;font-weight:700;color:${SUB}">매매가</div>
     <div style="font-size:64px;font-weight:800;letter-spacing:-1.5px;color:${PINK}">15억</div>
@@ -85,7 +85,7 @@ IMAGES['ichon_02_far'] = `<div class="card">
   <h1>통합 재건축이면<br><em>용적률 500%</em>까지 열립니다</h1>
   <div class="panel" style="padding-top:40px">
     ${hbars([
-      { name: '베론리버빌 (지금)', desc: '추천 매물 · 다세대', v: 178.82, label: '178.82%', focus: true },
+      { name: '추천매물 (지금)', desc: '다세대 · 2002', v: 178.82, label: '178.82%', focus: true },
       { name: '현대한강', desc: '아파트 · 1997', v: 383, label: '383%' },
       { name: '동아그린', desc: '아파트 · 1999', v: 384, label: '384%' },
       { name: '통합 재건축 시', desc: '준주거지역 상한', v: 500, label: '최대 500%', color: BLUE },
@@ -93,10 +93,10 @@ IMAGES['ichon_02_far'] = `<div class="card">
     <div class="note" style="margin-top:6px">현대한강·동아그린은 이미 300%를 넘어, 용도지역을 올리는 통합 재건축이 아니면 재건축이 어려웠습니다.</div>
   </div>
   <div class="grid2">
-    <div class="stat"><div class="l">501호 대지지분</div><div class="v">13.95평</div><div class="d">대지 111.6평 ÷ 8세대 · 46.11㎡</div></div>
+    <div class="stat"><div class="l">대지지분</div><div class="v">13.95평</div><div class="d">대지 111.6평 ÷ 8세대 · 46.11㎡</div></div>
     <div class="stat"><div class="l">용적률 상한</div><div class="v">약 2.8배</div><div class="d">178.82% → 통합 재건축 시 500%</div></div>
   </div>
-  ${foot('자료: 건축물대장(베론리버빌), 서울시 이촌아파트지구 지구단위계획(2024.1)과 보도.<br>통합 재건축·공공기여 조건이며, 실제 용적률은 정비계획에서 정해집니다.')}
+  ${foot('자료: 건축물대장(추천매물), 서울시 이촌아파트지구 지구단위계획(2024.1)과 보도.<br>통합 재건축·공공기여 조건이며, 실제 용적률은 정비계획에서 정해집니다.')}
 </div>`;
 
 // 3. 진행 단계
@@ -134,7 +134,7 @@ IMAGES['ichon_03_steps'] = `<div class="card">
 // 4. 입지
 const walk = [['서울한강초', '', 12], ['용산역', '1호선 · 경의중앙선 · KTX', 17], ['아이파크몰', '', 17], ['신용산역', '4호선', 19]];
 IMAGES['ichon_04_location'] = `<div class="card">
-  <span class="kicker">입지 · 베론리버빌에서</span>
+  <span class="kicker">입지 · 추천매물에서</span>
   <h1>국제업무지구 남쪽 관문,<br><em>한강대교 북단 400m</em></h1>
   <div class="panel">
     <div class="ptitle">걸어서 (분)</div>
@@ -202,7 +202,7 @@ const reasons = [
   ['실거주 의무 없음', '토지거래허가 대상이 아닌 다세대 · 전세 안고 매수 가능'],
 ];
 IMAGES['ichon_07_reasons'] = `<div class="card">
-  <span class="kicker">추천 매물 · 베론리버빌 501호</span>
+  <span class="kicker">이촌 한강변 · 추천매물</span>
   <h1>다른 매물보다<br><em>주목할 5가지 이유</em></h1>
   <div class="panel">
     ${reasons.map(([t, d], i) => `<div style="display:flex;gap:14px;align-items:flex-start;${i ? `border-top:1px solid ${GRID};padding-top:14px;` : ''}margin-bottom:14px">
@@ -254,12 +254,12 @@ const mark = k => k === 'o' ? `<span style="display:inline-flex;width:20px;heigh
 IMAGES['ichon_09_rules'] = `<div class="card">
   <span class="kicker">10·15 대책 토지거래허가 · 2026.12.31까지</span>
   <h1>같은 이촌동,<br><em>다른 규칙</em>이 적용됩니다</h1>
-  <div class="sub">허가 대상은 아파트, 그리고 아파트 동이 하나라도 있는 단지의 연립·다세대입니다. 베론리버빌은 아파트 동이 없는 다세대 1개 동입니다.</div>
+  <div class="sub">허가 대상은 아파트, 그리고 아파트 동이 하나라도 있는 단지의 연립·다세대입니다. 추천매물은 아파트 동이 없는 다세대 1개 동입니다.</div>
   <div class="panel" style="padding:18px 20px">
     <div style="display:grid;grid-template-columns:130px 1fr 1fr;gap:0 10px;align-items:center">
       <div></div>
       <div style="background:#f1f3fb;border-radius:12px;padding:10px;text-align:center"><div style="font-weight:800;font-size:15px">이촌동 아파트</div><div style="font-size:11.5px;color:${MUTED}">현대한강 · 동아그린 · 강변 등</div></div>
-      <div style="background:${PINK};border-radius:12px;padding:10px;text-align:center;color:#fff"><div style="font-weight:800;font-size:15px">베론리버빌 501호</div><div style="font-size:11.5px;opacity:.9">추천 매물 · 다세대</div></div>
+      <div style="background:${PINK};border-radius:12px;padding:10px;text-align:center;color:#fff"><div style="font-weight:800;font-size:15px">추천매물</div><div style="font-size:11.5px;opacity:.9">다세대 1개 동</div></div>
       ${rules.map(([h, a, b]) => `<div style="font-size:13.5px;color:${SUB};padding:13px 0;border-top:1px solid ${GRID}">${h}</div>
         <div style="font-size:14.5px;font-weight:700;padding:13px 0 13px 10px;border-top:1px solid ${GRID};display:flex;align-items:center">${mark(a[0])}${a[1]}</div>
         <div style="font-size:14.5px;font-weight:700;padding:13px 0 13px 10px;border-top:1px solid ${GRID};display:flex;align-items:center">${mark(b[0])}${b[1]}</div>`).join('')}
