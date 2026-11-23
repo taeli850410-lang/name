@@ -68,7 +68,7 @@ function render(b) {
       return box(`2px dashed ${BLUE}`, SKY, NAVY,
         `<p style="margin: 0 0 4px; font-weight: bold;">[${lab}${b.n ? ' ' + b.n : ''}] ${esc(b.title)}</p>\n` +
         `<p style="margin: 0; font-size: 13px; color: ${SUB};">캡션: ${esc(b.caption)}<br />대체텍스트: ${esc(b.alt)}</p>\n` + detail +
-        (b.image ? `<p style="margin: 6px 0 0; font-size: 13px; color: ${NAVY};">보내 주신 이미지: ${esc(b.image.label)}</p>\n` : '') +
+        (b.image ? `<p style="margin: 6px 0 0; font-size: 13px; color: ${NAVY};">${b.image.made ? '만든 이미지 파일' : '보내 주신 이미지'}: ${esc(b.image.label)}</p>\n` : '') +
         `<p style="margin: 6px 0 0; font-size: 12px; color: ${ORG};">이 박스를 지우고 그 자리에 ${lab === '영상' ? '영상을' : lab === '사진' ? '사진을' : '이미지를'} 넣으세요.</p>`, ' text-align: center;');
     }
     case 'callout': return box('none', '#eaf7ee', INK,

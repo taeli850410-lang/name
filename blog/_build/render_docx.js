@@ -114,7 +114,7 @@ function render(b) {
         new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 }, children: [
           new TextRun({ text: `[${lab}${b.n ? ' ' + b.n : ''}] `, bold: true, color: BLUE }), new TextRun({ text: b.title, bold: true, color: NAVY })] }),
         ...(b.image ? [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 80 }, children: [new ImageRun({
-          type: 'jpg', data: fs.readFileSync(path.resolve(path.dirname(process.argv[2]), b.image.file)),
+          type: /\.png$/i.test(b.image.file) ? 'png' : 'jpg', data: fs.readFileSync(path.resolve(path.dirname(process.argv[2]), b.image.file)),
           transformation: { width: dw, height: Math.round(dw * b.image.h / b.image.w) },
           altText: { title: b.alt, description: b.alt, name: path.basename(b.image.file) } })] })] : []),
         new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 }, children: [new TextRun({ text: `캡션: ${b.caption}`, size: 18, color: GRAY })] }),

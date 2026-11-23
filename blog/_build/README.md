@@ -13,3 +13,5 @@ NODE_PATH=$(npm root -g) node shot.js "$PWD/../macheon2-tistory/macheon2_tistory
 - 본문 표기: `**굵게**`, `==형광펜==`, `{{채울 칸}}`, `!!빨간 굵은 글씨!!`
 - 사진 박스에 `image: { file: 'assets/...jpg', w, h, label, dw }`를 주면 docx에는 실제 이미지가 들어가고, HTML 박스에는 어떤 이미지를 넣을지 적힙니다.
 - 연락처가 들어간 이미지(상담 배너 등)는 `assets/`에 넣지 않습니다.
+- 인포그래픽 만들기(이촌 글 예): Pretendard 폰트를 받은 뒤 `FONT_DIR=<woff2 폴더> NODE_PATH=$(npm root -g) node make_images_ichon.js ../ichon-beron-tistory/images` — 가로 1080px PNG가 나옵니다. 원고에서는 `image: { ..., made: true }`로 넣습니다.
+  폰트 받기: `npm pack pretendard@1.3.9 && tar xzf pretendard-1.3.9.tgz` → `package/dist/web/static/woff2`
