@@ -1,0 +1,4 @@
+.cache/
+__pycache__/
+# 연락처(중개사무소 정보)는 공개 저장소에 올리지 않음 — profile.example.json 을 복사해 세션마다 채움
+profile.json
