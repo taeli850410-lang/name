@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>일반 재개발 vs 도심복합개발 (짧은 판)</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eef1f5; color: #1f2937; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+  .bar { background: #1f3a5f; color: #fff; padding: 18px 16px; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  .bar h1 { font-size: 15px; margin: 0 0 4px; font-weight: 600; opacity: .85; }
+  .bar p.steps { font-size: 13px; margin: 8px 0 0; line-height: 1.7; opacity: .9; }
+  .field { background: #fff; color: #1f2937; border-radius: 10px; padding: 12px 14px; margin: 12px 0 0; }
+  .field .label { font-size: 12px; color: #4a5568; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .field .value { font-size: 15px; line-height: 1.5; word-break: keep-all; }
+  button { font: inherit; font-size: 13px; border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; background: #2b6cb0; color: #fff; white-space: nowrap; }
+  button.big { font-size: 15px; padding: 11px 18px; margin-top: 14px; width: 100%; background: #f5b942; color: #1f2937; font-weight: 700; }
+  .post { background: #fff; color: #1f2937; max-width: 820px; margin: 20px auto; padding: 28px 16px 40px; border-radius: 12px; font-size: 16px; }
+  .post h2 { font-size: 22px; } .post h3 { font-size: 18px; }
+  .post-title { font-size: 26px; line-height: 1.4; margin: 0 0 24px; word-break: keep-all; }
+  .code { max-width: 820px; margin: 0 auto 40px; padding: 0 16px; }
+  textarea { width: 100%; height: 260px; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; border: 1px solid #bfc8d6; border-radius: 10px; padding: 10px; background: #fff; color: #1f2937; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  @media (min-width: 640px) { .post { padding: 40px 48px 56px; } }
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <h1>티스토리 게시용 원고 · 일반 재개발 vs 도심복합개발 (짧은 판)</h1>
+  <p class="steps">① 아래 <b>HTML 코드 복사</b> → ② 티스토리 글쓰기 오른쪽 위 <b>기본모드 → HTML</b> → ③ 붙여넣기 → ④ 다시 <b>기본모드</b>로 돌아와 파란 사진 박스 자리에 사진을 넣고, 주황 박스는 채우거나 지우기</p>
+  <div class="field"><div class="label"><span>제목</span><button data-copy="title">제목 복사</button></div><div class="value" id="title">같은 빌라, 다른 운명 – 일반 재개발 vs 도심복합개발, 어디서 갈리나</div></div>
+  <div class="field"><div class="label"><span>태그 (10개, # 없이)</span><button data-copy="tags">태그 복사</button></div><div class="value" id="tags">일반재개발, 도심복합개발, 도심공공주택복합사업, 재개발vs도심복합, 현금청산, 권리산정기준일, 재개발동의율, 재개발투자, 서울재개발, 쌤태리부동산</div></div>
+  <button class="big" data-copy="code">HTML 코드 복사</button>
+</div></div>
+
+<article class="post">
+  <h1 class="post-title">같은 빌라, 다른 운명 – 일반 재개발 vs 도심복합개발, 어디서 갈리나</h1>
+  <div id="preview"></div>
+</article>
+
+<div class="code">
+  <p style="font-size:13px;color:#4a5568;margin:0 0 6px;">붙여넣을 HTML 코드 (복사 버튼이 안 되면 여기서 전체 선택해 복사하세요)</p>
+  <textarea id="code" readonly spellcheck="false">&lt;div style=&quot;line-height: 1.8; word-break: keep-all;&quot;&gt;
+&lt;div style=&quot;border: 2px dashed #2b6cb0; background-color: #eef4fb; color: #1f3a5f; border-radius: 10px; padding: 16px 20px; margin: 24px 0; line-height: 1.7; text-align: center;&quot;&gt;
+&lt;p style=&quot;margin: 0 0 4px; font-weight: bold;&quot;&gt;[이미지 1] 대표 이미지 (티스토리 대표 이미지로 지정)&lt;/p&gt;
+&lt;p style=&quot;margin: 0; font-size: 13px; color: #4a5568;&quot;&gt;캡션: 일반 재개발 vs 도심복합개발 (사진: Pexels)&lt;br /&gt;대체텍스트: 한강변 아파트 단지 사진 위에 일반 재개발 vs 도심복합개발 제목&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 13px; color: #1f3a5f;&quot;&gt;보내 주신 이미지: vs_01_cover.jpg&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 12px; color: #c05621;&quot;&gt;이 박스를 지우고 그 자리에 이미지를 넣으세요.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p data-ke-size=&quot;size16&quot; style=&quot;font-size: 13px; color: #6b7280; margin-top: 4px;&quot;&gt;※ 2026년 11월 기준 공개 자료와 보도를 정리했습니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;재개발 후보지 뉴스에 요즘 꼭 따라붙는 단어가 있습니다. &lt;b&gt;도심복합&lt;/b&gt;.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;같은 노후 빌라라도 어떤 사업이냐에 따라 입주권이 되기도, 현금청산이 되기도 합니다.&lt;/p&gt;
+
+&lt;h2 id=&quot;sec1&quot; data-ke-size=&quot;size26&quot; style=&quot;border-left: 5px solid #1f3a5f; padding-left: 12px; margin: 56px 0 18px;&quot;&gt;1. 누가 끌고 가나&lt;/h2&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;일반 재개발은 주민이 조합을 만들어 직접 끌고 갑니다. 시공사 선정도, 사업비 증액도 조합 총회에서 정합니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;공공 도심복합은 LH·SH가, 2025년 2월 시행된 민간 도심복합은 신탁·리츠가 시행자입니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;&lt;span style=&quot;background-color: #fff1a8; color: #1f2937;&quot;&gt;조합이 없다는 것, 이게 도심복합을 이해하는 첫 단추입니다.&lt;/span&gt;&lt;/p&gt;
+
+&lt;div style=&quot;border: 2px dashed #2b6cb0; background-color: #eef4fb; color: #1f3a5f; border-radius: 10px; padding: 16px 20px; margin: 24px 0; line-height: 1.7; text-align: center;&quot;&gt;
+&lt;p style=&quot;margin: 0 0 4px; font-weight: bold;&quot;&gt;[인포그래픽 2] 같은 노후 동네, 세 가지 길&lt;/p&gt;
+&lt;p style=&quot;margin: 0; font-size: 13px; color: #4a5568;&quot;&gt;캡션: 같은 노후 동네, 세 가지 길&lt;br /&gt;대체텍스트: 일반 재개발, 공공 도심복합, 민간 도심복합의 근거 법, 주체, 동의율, 소유권, 용적률 비교표&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 13px; color: #1f3a5f;&quot;&gt;보내 주신 이미지: vs_02_compare.png&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 12px; color: #c05621;&quot;&gt;이 박스를 지우고 그 자리에 이미지를 넣으세요.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;h2 id=&quot;sec2&quot; data-ke-size=&quot;size26&quot; style=&quot;border-left: 5px solid #1f3a5f; padding-left: 12px; margin: 56px 0 18px;&quot;&gt;2. 절차와 동의율&lt;/h2&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;재개발은 12단계, 공공 도심복합은 8단계입니다. 추진위·조합설립 구간이 빠지고, 인허가를 통합심의로 한 번에 받습니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;동의 문턱은 재개발 조합설립 &lt;b&gt;3/4&lt;/b&gt;, 공공 도심복합은 예정지구 지정 뒤 1년 안 &lt;b&gt;2/3&lt;/b&gt;입니다(둘 다 토지면적 1/2 이상).&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;&lt;span style=&quot;background-color: #fff1a8; color: #1f2937;&quot;&gt;도심복합은 1년 안에 2/3를 못 넘기면 예정지구가 해제됩니다.&lt;/span&gt;&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;재개발에도 일몰제가 있어, 단계별로 2~3년 안에 다음 단계로 못 가면 구역 해제 대상이 됩니다.&lt;/p&gt;
+
+&lt;div style=&quot;border: 2px dashed #2b6cb0; background-color: #eef4fb; color: #1f3a5f; border-radius: 10px; padding: 16px 20px; margin: 24px 0; line-height: 1.7; text-align: center;&quot;&gt;
+&lt;p style=&quot;margin: 0 0 4px; font-weight: bold;&quot;&gt;[인포그래픽 3] 일반 재개발 12단계 vs 공공 도심복합 8단계&lt;/p&gt;
+&lt;p style=&quot;margin: 0; font-size: 13px; color: #4a5568;&quot;&gt;캡션: 일반 재개발 12단계 vs 공공 도심복합 8단계&lt;br /&gt;대체텍스트: 일반 재개발 12단계와 공공 도심복합 8단계 절차 비교&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 13px; color: #1f3a5f;&quot;&gt;보내 주신 이미지: vs_03_steps.png&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 12px; color: #c05621;&quot;&gt;이 박스를 지우고 그 자리에 이미지를 넣으세요.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;h2 id=&quot;sec3&quot; data-ke-size=&quot;size26&quot; style=&quot;border-left: 5px solid #1f3a5f; padding-left: 12px; margin: 56px 0 18px;&quot;&gt;3. 내 땅과 기준일&lt;/h2&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;재개발은 끝까지 소유권을 쥐고, 관리처분계획으로 새 집을 배정받습니다. 다만 투기과열지구에서는 관리처분인가 뒤에 사면 원칙적으로 조합원 지위를 이어받지 못합니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;공공 도심복합은 땅을 공공에 넘기고(현물선납) 새 집을 우선공급 받습니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;초기 후보지는 2021년 6월 29일 이후 매수자를 현금청산 대상으로 정했고, 이후 지구는 공고마다 기준일이 다릅니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;현금청산은 감정평가액 기준이라 시세보다 낮게 나오는 경우가 많습니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;&lt;span style=&quot;background-color: #fff1a8; color: #1f2937;&quot;&gt;계약 전 날짜 하나 확인하는 게 수천만 원을 지키는 일입니다.&lt;/span&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;sec4&quot; data-ke-size=&quot;size26&quot; style=&quot;border-left: 5px solid #1f3a5f; padding-left: 12px; margin: 56px 0 18px;&quot;&gt;4. 사업성과 속도&lt;/h2&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;재개발은 비례율이 분담금을 정합니다. 공사비가 오르면 분담금도 오릅니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;도심복합은 법적상한 용적률의 최대 &lt;b&gt;1.4배&lt;/b&gt;까지 짓지만, 내 몫은 보상 감정가와 우선공급가가 정해져야 보입니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;흔히 말하는 재초환 미부과는 재건축과 비교한 장점일 뿐, 재개발도 원래 재초환이 없습니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;서울시는 재개발 평균 18.5년을 12년까지 줄이는 것을 목표로 잡았습니다.&lt;/p&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;도심복합은 서울 LH 6곳이 시공 협약을 마쳤고, 일몰은 2029년 말까지 연장됐습니다.&lt;/p&gt;
+
+&lt;div style=&quot;border: 2px dashed #2b6cb0; background-color: #eef4fb; color: #1f3a5f; border-radius: 10px; padding: 16px 20px; margin: 24px 0; line-height: 1.7; text-align: center;&quot;&gt;
+&lt;p style=&quot;margin: 0 0 4px; font-weight: bold;&quot;&gt;[인포그래픽 4] 서울 재개발 사업기간 목표&lt;/p&gt;
+&lt;p style=&quot;margin: 0; font-size: 13px; color: #4a5568;&quot;&gt;캡션: 서울 재개발, 18.5년 → 12년 목표&lt;br /&gt;대체텍스트: 서울 정비사업 평균 기간 18.5년, 신통 1.0 13년, 2.0 목표 12년 막대그래프&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 13px; color: #1f3a5f;&quot;&gt;만든 이미지 파일: vs_05_period.png&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 12px; color: #c05621;&quot;&gt;이 박스를 지우고 그 자리에 이미지를 넣으세요.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;h2 id=&quot;sec5&quot; data-ke-size=&quot;size26&quot; style=&quot;border-left: 5px solid #1f3a5f; padding-left: 12px; margin: 56px 0 18px;&quot;&gt;5. 매수 전 확인할 것&lt;/h2&gt;
+
+&lt;ol style=&quot;padding-left: 22px; line-height: 1.8;&quot;&gt;
+&lt;li style=&quot;margin: 8px 0;&quot;&gt;&lt;b&gt;기준일&lt;/b&gt;: 재개발은 권리산정기준일, 도심복합은 지구별 우선공급 기준일&lt;/li&gt;
+&lt;li style=&quot;margin: 8px 0;&quot;&gt;&lt;b&gt;동의율&lt;/b&gt;: 3/4, 1년 안 2/3까지 남은 거리&lt;/li&gt;
+&lt;li style=&quot;margin: 8px 0;&quot;&gt;&lt;b&gt;소유권 구조&lt;/b&gt;: 조합원으로 남는지, 땅을 넘기는지&lt;/li&gt;
+&lt;li style=&quot;margin: 8px 0;&quot;&gt;&lt;b&gt;분담금과 보상가&lt;/b&gt;: 재개발은 비례율 변동, 도심복합은 감정평가와 우선공급가&lt;/li&gt;
+&lt;li style=&quot;margin: 8px 0;&quot;&gt;&lt;b&gt;제도 일정&lt;/b&gt;: 공공 도심복합 일몰(2029년 말), 민간 주거중심형 운영기준 발표 여부&lt;/li&gt;
+&lt;li style=&quot;margin: 8px 0;&quot;&gt;&lt;b&gt;겹치는 규제&lt;/b&gt;: 재정비촉진지구 · 토지거래허가구역&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;div style=&quot;border: 2px dashed #2b6cb0; background-color: #eef4fb; color: #1f3a5f; border-radius: 10px; padding: 16px 20px; margin: 24px 0; line-height: 1.7; text-align: center;&quot;&gt;
+&lt;p style=&quot;margin: 0 0 4px; font-weight: bold;&quot;&gt;[인포그래픽 5] 매수 전 확인할 6가지&lt;/p&gt;
+&lt;p style=&quot;margin: 0; font-size: 13px; color: #4a5568;&quot;&gt;캡션: 재개발·도심복합 매수 전 확인할 6가지&lt;br /&gt;대체텍스트: 기준일, 동의율, 소유권 구조, 분담금과 보상가, 일몰과 정책 변수, 겹치는 구역 제도 체크 카드&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 13px; color: #1f3a5f;&quot;&gt;보내 주신 이미지: vs_07_check.png&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 12px; color: #c05621;&quot;&gt;이 박스를 지우고 그 자리에 이미지를 넣으세요.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;h2 id=&quot;sec6&quot; data-ke-size=&quot;size26&quot; style=&quot;border-left: 5px solid #1f3a5f; padding-left: 12px; margin: 56px 0 18px;&quot;&gt;6. 마무리&lt;/h2&gt;
+
+&lt;p data-ke-size=&quot;size16&quot;&gt;재개발은 내가 운전대를 잡는 대신 길이 험하고, 도심복합은 운전을 맡기는 대신 목적지와 요금을 남이 정합니다. 어느 쪽이 더 좋으냐보다, 내 매수 시점과 자금 계획에 맞는 구조를 고르는 게 핵심입니다.&lt;/p&gt;
+
+&lt;blockquote data-ke-style=&quot;style2&quot; style=&quot;border-left: 4px solid #c8cdd3; margin: 24px 0; padding: 4px 0 4px 14px; color: #4a5568; font-weight: bold;&quot;&gt;자세한 사항은 상담으로 문의주세요.^^&lt;/blockquote&gt;
+
+&lt;div style=&quot;border: 2px dashed #2b6cb0; background-color: #eef4fb; color: #1f3a5f; border-radius: 10px; padding: 16px 20px; margin: 24px 0; line-height: 1.7; text-align: center;&quot;&gt;
+&lt;p style=&quot;margin: 0 0 4px; font-weight: bold;&quot;&gt;[이미지 6] 상담 배너 (사무소 명칭 · 소재지 · 연락처 · 등록번호 · 공인중개사 성명 확인)&lt;/p&gt;
+&lt;p style=&quot;margin: 0; font-size: 13px; color: #4a5568;&quot;&gt;캡션: 재개발·도심복합 매물 상담 안내&lt;br /&gt;대체텍스트: 재개발 도심복합 매물 상담 안내 배너&lt;/p&gt;
+&lt;p style=&quot;margin: 6px 0 0; font-size: 12px; color: #c05621;&quot;&gt;이 박스를 지우고 그 자리에 이미지를 넣으세요.&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+</textarea>
+</div>
+<div class="toast" id="toast">복사했습니다</div>
+
+<script>
+  var code = document.getElementById('code');
+  document.getElementById('preview').innerHTML = code.value;
+  function text(key) {
+    if (key === 'code') return code.value;
+    return document.getElementById(key).textContent;
+  }
+  function fallback(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+  function toast(msg) {
+    var el = document.getElementById('toast'); el.textContent = msg; el.classList.add('on');
+    setTimeout(function () { el.classList.remove('on'); }, 1600);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var t = text(btn.getAttribute('data-copy'));
+      var done = function () { toast('복사했습니다'); };
+      var fail = function () {
+        if (fallback(t)) return done();
+        if (btn.getAttribute('data-copy') === 'code') { code.focus(); code.select(); }
+        toast('자동 복사가 막혀 있어요. 직접 선택해 복사해 주세요');
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fail);
+      else fail();
+    });
+  });
+</script>
+</body>
+</html>
