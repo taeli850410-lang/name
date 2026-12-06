@@ -1,0 +1,12 @@
+{
+  "name": "쌤태리부동산컨설팅",
+  "short_name": "쌤태리",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F3F8",
+  "theme_color": "#4D4DCE",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

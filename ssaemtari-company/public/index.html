@@ -6,465 +6,115 @@
 <title>쌤태리부동산컨설팅 — 서울 재개발·재건축 투자 분석 전문</title>
 <meta name="description" content="서울 재개발·재건축 정비구역 분석, 조합원 입주권 검토 지원, 권리가액·분담금 계산, 투자 리스크 진단. 공적 자료로 확인하는 재개발 전문 컨설팅.">
 <meta name="keywords" content="재개발 컨설팅, 재개발 투자, 재건축 투자, 조합원 입주권, 권리가액, 비례율, 분담금, 정비구역 분석">
+<meta name="theme-color" content="#F3F3F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0A22" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://name-ssaemtari-company.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="쌤태리부동산컨설팅">
+<meta property="og:url" content="https://name-ssaemtari-company.vercel.app/">
 <meta property="og:title" content="쌤태리부동산컨설팅 — 서울 재개발·재건축 투자 분석 전문">
 <meta property="og:description" content="입주권이 나오는지, 총 얼마가 드는지. 매수 전에 공적 자료와 숫자로 확인합니다.">
+<meta property="og:image" content="https://name-ssaemtari-company.vercel.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>
+  /* 화면 테마: 저장한 선택이 기기 설정을 이긴다. 깜빡임을 막으려고 머리에서 먼저 실행 */
+  (function () { try { var t = localStorage.getItem("st-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
+<link rel="preload" href="/assets/img/hero-district.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/home.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "쌤태리부동산컨설팅",
+  "alternateName": "SSAEMTAERI REAL ESTATE CONSULTING",
+  "url": "https://name-ssaemtari-company.vercel.app/",
+  "image": "https://name-ssaemtari-company.vercel.app/assets/img/og.png",
+  "description": "서울 재개발·재건축 정비구역 분석, 조합원 입주권 검토 지원, 권리가액·분담금 계산, 투자 리스크 진단",
+  "areaServed": "서울특별시",
+  "foundingDate": "2026"
+}
+</script>
 <!--
-  디자인: Stitch "Objective Institutional Intelligence" 디자인 시스템 적용
-  내용: company-profile.md · service-policy.md · faq.md 기준
-  BUILD 표시 사이는 tools/build_landing.py 가 문서에서 다시 만든다. 직접 고치지 말 것.
-  [확인 필요] 표시는 대표 확인 후 실제 정보로 바꾼다.
+  디자인: DESIGN.md (계기판처럼 읽는 화면 · 남보라 강조 하나 · 노랑 포인트)
+  BUILD 표시 사이는 tools/build_landing.py 가 문서에서 다시 만든다.
 -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=analytics,arrow_forward,balance,calculate,calendar_month,check,check_circle,close,content_copy,description,domain,expand_more,fact_check,hourglass_top,info,lock,map,menu_book,policy,query_stats,receipt_long,redeem,school,search,task_alt,tune,verified,verified_user,warning&display=block">
-<style>
-/* Layout: 감사 메모 — 1280px 그리드 위에 가는 선으로 나눈 흰 카드가 #F8FAFC 바탕에 놓이고, 숫자는 고정폭으로 정렬한다 */
-:root {
-  color-scheme: light;
-  --canvas: #F8FAFC;
-  --card: #FFFFFF;
-  --muted-bg: #F1F5F9;
-  --line: #E2E8F0;
-  --line-strong: #CBD5E1;
-  --navy: #0F2537;
-  --navy-deep: #000F1D;
-  --slate: #334E68;
-  --gold: #C59B27;
-  --gold-wash: rgba(197, 155, 39, 0.24);
-  --text: #0F172A;
-  --text-sub: #43474C;
-  --text-muted: #64748B;
-  --on-navy: #FFFFFF;
-  --on-navy-muted: #B3C9E0;
-  --navy-line: #2E4963;
-  --alert: #B91C1C;
-  --alert-bg: #FEF2F2;
-  --alert-line: #F87171;
-  --review: #B45309;
-  --review-bg: #FFFBEB;
-  --review-line: #FCD34D;
-  --verified: #0F766E;
-  --verified-bg: #F0FDFA;
-  --verified-line: #99F6E4;
-  --mark-ok: #10B981;
-  --mark-no: #DC2626;
-  --header-bg: rgba(255, 255, 255, 0.92);
-  --hover-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.05);
-  --font-sans: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Noto Sans KR", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --r-sm: 4px;
-  --r-lg: 8px;
-  --gutter: 1.5rem;
-  --margin: 3rem;
-}
-@media (max-width: 767px) { :root { --gutter: 1rem; --margin: 1.25rem; } }
-
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body {
-  margin: 0; background: var(--canvas); color: var(--text);
-  font-family: var(--font-sans); font-size: 15px; line-height: 24px; letter-spacing: -0.015em;
-  word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
-}
-img { max-width: 100%; }
-a { color: inherit; }
-h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
-ul, ol { padding: 0; list-style: none; }
-.container { max-width: 1280px; margin-inline: auto; padding-inline: var(--margin); }
-.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
-
-/* Icons (Material Symbols) */
-.ms {
-  font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 20px;
-  line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap;
-  direction: ltr; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
-  width: 1em; overflow: hidden; flex: none;
-}
-.ms.ok { color: var(--mark-ok); }
-.ms.no { color: var(--mark-no); }
-
-/* Type scale (DESIGN.md) */
-.h-xl { font-size: 40px; line-height: 52px; font-weight: 700; letter-spacing: -0.03em; color: var(--navy); text-wrap: balance; }
-.h-lg { font-size: 32px; line-height: 42px; font-weight: 700; letter-spacing: -0.025em; color: var(--navy); text-wrap: balance; }
-.h-md { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--navy); text-wrap: balance; }
-.h-sm { font-size: 20px; line-height: 28px; font-weight: 600; color: var(--navy); text-wrap: balance; }
-.body-lg { font-size: 18px; line-height: 28px; }
-.body-sm { font-size: 13px; line-height: 20px; }
-.label-md { font-size: 14px; line-height: 20px; font-weight: 600; }
-.label-sm { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); }
-.text-sub { color: var(--text-sub); }
-.text-muted { color: var(--text-muted); }
-.eyebrow { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
-@media (max-width: 767px) {
-  .h-xl { font-size: 30px; line-height: 38px; }
-  .h-lg { font-size: 24px; line-height: 32px; }
-}
-
-/* Tags (no pills: 4px) */
-.tag {
-  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-sm);
-  font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0;
-  border: 1px solid var(--line-strong); background: var(--muted-bg); color: var(--slate); white-space: nowrap;
-}
-.tag-alert { background: var(--alert-bg); color: var(--alert); border-color: var(--alert-line); }
-.tag-review { background: var(--review-bg); color: var(--review); border-color: var(--review-line); }
-.tag-verified { background: var(--verified-bg); color: var(--verified); border-color: var(--verified-line); }
-.tag-navy { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
-.tbd { display: inline-block; padding: 0 6px; border-radius: var(--r-sm); background: var(--review-bg); color: var(--review); border: 1px solid var(--review-line); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
-mark.flag { background: var(--review-bg); color: var(--review); border: 1px solid var(--review-line); border-radius: var(--r-sm); padding: 0 4px; font-weight: 600; }
-
-/* Buttons */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 24px;
-  border-radius: var(--r-sm); border: 1px solid transparent; font: 600 14px/20px var(--font-sans); letter-spacing: -0.01em;
-  text-decoration: none; cursor: pointer; transition: background-color .15s, filter .15s, border-color .15s;
-}
-.btn-primary { background: var(--navy); color: var(--on-navy); }
-.btn-primary:hover { filter: brightness(1.25); }
-.btn-secondary { background: var(--card); color: var(--navy); border-color: var(--line-strong); }
-.btn-secondary:hover { background: var(--muted-bg); }
-.btn-accent { background: var(--gold); color: var(--navy); font-weight: 700; }
-.btn-accent:hover { filter: brightness(1.06); }
-.btn-block { width: 100%; }
-.btn-sm { min-height: 40px; padding: 8px 16px; }
-
-/* Cards, callouts, tables */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
-.card-hover { transition: border-color .15s, box-shadow .15s; }
-.card-hover:hover { border-color: var(--slate); box-shadow: var(--hover-shadow); }
-.memo { background: var(--canvas); border: 1px solid var(--line); border-left: 3px solid var(--navy); border-radius: var(--r-sm); padding: 20px 24px; }
-.memo-alert { border-left-color: var(--mark-no); }
-.memo-caution { border-left-color: var(--gold); }
-.memo-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
-.data-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; min-width: 640px; }
-.data-table th { background: var(--muted-bg); color: var(--slate); font-size: 12px; line-height: 16px; font-weight: 600; text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.data-table td { padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: top; }
-.data-table th + th, .data-table td + td { border-left: 1px solid var(--line); }
-.data-table .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
-
-/* Sections */
-.section { padding-block: 80px; border-top: 1px solid var(--line); }
-.section-card { background: var(--card); }
-.section-canvas { background: var(--canvas); }
-.section-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px 48px; align-items: end; margin-bottom: 40px; }
-.section-head .eyebrow { margin-bottom: 8px; display: block; }
-.section-head p { color: var(--text-sub); max-width: 60ch; }
-@media (max-width: 900px) { .section-head { grid-template-columns: minmax(0, 1fr); } .section { padding-block: 56px; } }
-
-/* Header */
-.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.site-header .container { min-height: 72px; display: flex; align-items: center; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
-.brand-mark { width: 40px; height: 40px; flex: none; }
-.brand-text { display: flex; flex-direction: column; min-width: 0; }
-.brand-name { display: flex; align-items: baseline; gap: 6px; font-size: 18px; line-height: 26px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; white-space: nowrap; }
-.brand-est { font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: var(--r-sm); background: var(--muted-bg); color: var(--text-muted); letter-spacing: 0; }
-.brand-en { font-family: var(--font-mono); font-size: 10px; line-height: 14px; letter-spacing: 0.08em; color: var(--text-muted); white-space: nowrap; }
-.nav { display: flex; gap: 4px; margin-left: auto; }
-.nav a { padding: 8px 12px; border-radius: var(--r-sm); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-sub); text-decoration: none; white-space: nowrap; }
-.nav a:hover { color: var(--text); background: var(--muted-bg); }
-.header-cta { margin-left: 8px; flex: none; }
-@media (max-width: 1180px) { .nav { display: none; } .header-cta { margin-left: auto; } }
-@media (max-width: 560px) { .brand-en, .brand-est { display: none; } .brand-name { font-size: 16px; } .header-cta { padding-inline: 12px; } }
-
-/* Hero */
-.hero { background: var(--canvas); padding-block: 32px 72px; }
-.micro-notice { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--slate); letter-spacing: 0; }
-.micro-notice .ms { font-size: 16px; color: var(--verified); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: center; margin-top: 32px; }
-.hero-copy { display: grid; gap: 24px; }
-.hero-copy .eyebrow { color: var(--slate); }
-.hl { background: linear-gradient(transparent 62%, var(--gold-wash) 0); }
-.hero-lead { color: var(--text-sub); max-width: 58ch; }
-.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.kpi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); }
-.kpi .ms { grid-row: span 2; color: var(--slate); margin-top: 2px; }
-.kpi b { font-size: 14px; line-height: 20px; color: var(--navy); }
-.kpi span:last-child { font-size: 12px; line-height: 16px; color: var(--text-muted); }
-.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.boundary { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 20px; color: var(--text-sub); padding: 12px 14px; border-left: 3px solid var(--navy); background: var(--card); border-radius: var(--r-sm); }
-.boundary .ms { font-size: 18px; color: var(--navy); margin-top: 1px; }
-.hero-visual { position: relative; padding-bottom: 250px; }
-.map-card { overflow: hidden; }
-.map-card-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); letter-spacing: 0; }
-.map-card canvas { display: block; width: 100%; height: 420px; background: var(--card); }
-.audit-card { position: absolute; left: -32px; bottom: 0; width: min(390px, 88%); background: var(--card); border: 1px solid var(--line-strong); border-radius: var(--r-lg); box-shadow: 0 12px 24px -16px rgba(15, 23, 42, 0.22); }
-.audit-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--muted-bg); border-radius: var(--r-lg) var(--r-lg) 0 0; }
-.audit-head .mono { font-size: 12px; color: var(--slate); }
-.audit-title { padding: 14px 16px 4px; font-weight: 700; color: var(--navy); }
-.audit-rows { padding: 4px 16px 8px; }
-.audit-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.audit-rows li:last-child { border-bottom: 0; }
-.audit-rows .r-label { font-size: 12px; line-height: 16px; color: var(--text-muted); }
-.audit-rows .r-value { grid-column: 1; font-size: 14px; line-height: 20px; font-weight: 600; }
-.audit-rows .tag { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-.audit-foot { padding: 10px 16px 14px; font-size: 12px; line-height: 18px; color: var(--text-muted); border-top: 1px solid var(--line); }
-@media (max-width: 1023px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-visual { padding-bottom: 0; display: grid; gap: 16px; }
-  .audit-card { position: static; width: 100%; }
-}
-@media (max-width: 640px) { .kpi-row { grid-template-columns: minmax(0, 1fr); } .map-card canvas { height: 240px; } }
-
-/* Principles */
-.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
-.principle { padding: 24px; display: grid; gap: 12px; align-content: start; }
-.icon-box { width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: var(--r-sm); background: var(--muted-bg); color: var(--navy); }
-.principle .rule { border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; line-height: 20px; color: var(--text-sub); }
-.principle .rule b { display: block; font-size: 12px; line-height: 16px; color: var(--slate); margin-bottom: 2px; }
-.never { margin-top: 32px; }
-.never-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 24px; margin-top: 12px; }
-.never-list li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 22px; }
-.never-list .ms { font-size: 18px; margin-top: 2px; }
-@media (max-width: 1023px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .never-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .grid-4, .never-list { grid-template-columns: minmax(0, 1fr); } }
-
-/* Services */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
-.service-card { padding: 28px; display: grid; gap: 14px; align-content: start; }
-.service-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.check-list { display: grid; gap: 8px; font-size: 14px; line-height: 22px; color: var(--text-sub); }
-.check-list li { display: flex; gap: 8px; align-items: flex-start; }
-.check-list .ms { font-size: 18px; margin-top: 2px; }
-.check-list b { color: var(--navy); font-weight: 600; margin-right: 4px; }
-.service-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); margin-top: 4px; }
-.price-inline { font-size: 18px; line-height: 24px; font-weight: 700; color: var(--navy); }
-.link-arrow { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--navy); text-decoration: none; }
-.link-arrow:hover { text-decoration: underline; }
-.link-arrow .ms { font-size: 18px; }
-.subhead { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin: 48px 0 16px; }
-.subhead p { color: var(--text-sub); max-width: 60ch; font-size: 14px; }
-.edu-band { margin-top: 48px; background: var(--navy); color: var(--on-navy); border-radius: var(--r-lg); padding: 28px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) auto; gap: 24px 32px; align-items: center; }
-.edu-band .eyebrow { color: var(--on-navy-muted); }
-.edu-band h3 { color: var(--on-navy); margin-top: 6px; }
-.edu-band p.note { color: var(--on-navy-muted); font-size: 13px; line-height: 20px; margin-top: 8px; }
-.edu-list { display: grid; gap: 10px; }
-.edu-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--navy-line); }
-.edu-list li:last-child { border-bottom: 0; padding-bottom: 0; }
-.edu-name { font-weight: 600; }
-.edu-meta { font-size: 12px; color: var(--on-navy-muted); text-align: right; }
-.edu-target { grid-column: 1 / -1; font-size: 12px; line-height: 18px; color: var(--on-navy-muted); }
-.edu-range { font-size: 13px; color: var(--on-navy-muted); margin-top: 8px; }
-.edu-side { display: grid; gap: 10px; justify-items: start; }
-@media (max-width: 1023px) { .edu-band { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 760px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } .service-card { padding: 22px; } }
-
-/* Stress test */
-.stress-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gutter); }
-.calc-inputs { padding: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 20px; align-items: start; }
-.calc-inputs .h-sm, .calc-inputs .calc-note { grid-column: 1 / -1; }
-.field { display: grid; gap: 6px; }
-.field label { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text); }
-.input-unit { display: flex; align-items: stretch; }
-.input-unit input { border-radius: var(--r-sm) 0 0 var(--r-sm); }
-.input-unit span { display: grid; place-items: center; padding: 0 10px; border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--muted-bg); font-size: 12px; color: var(--text-muted); white-space: nowrap; }
-.hint { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); letter-spacing: 0; }
-input, select, textarea {
-  width: 100%; min-height: 40px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--card);
-  color: var(--text); font: 400 14px/20px var(--font-sans); padding: 9px 12px; letter-spacing: -0.01em;
-}
-textarea { min-height: 112px; resize: vertical; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 1.5px var(--navy); }
-.calc-out { display: grid; gap: 16px; min-width: 0; }
-.case-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-.case-strip div { padding: 14px 16px; border-left: 1px solid var(--line); display: grid; gap: 4px; }
-.case-strip div:first-child { border-left: 0; }
-.case-strip dt { font-size: 12px; line-height: 16px; color: var(--text-muted); }
-.case-strip dd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 16px; line-height: 22px; font-weight: 700; color: var(--navy); letter-spacing: 0; }
-.case-strip dd.key { color: var(--navy); box-shadow: inset 0 -3px 0 var(--gold); justify-self: start; }
-.cell-up { color: var(--alert); font-weight: 600; }
-.cell-down { color: var(--verified); font-weight: 600; }
-.stress-table td small { display: block; color: var(--text-muted); font-size: 12px; line-height: 16px; }
-.stress-table tr.total td { background: var(--muted-bg); font-weight: 700; }
-@media (max-width: 1023px) { .calc-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .calc-inputs { grid-template-columns: minmax(0, 1fr); } .case-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .case-strip div:nth-child(3) { border-left: 0; } .case-strip div:nth-child(n+3) { border-top: 1px solid var(--line); } }
-
-/* Process */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); counter-reset: none; }
-.step { padding: 20px; display: grid; gap: 8px; align-content: start; }
-.step .phase { font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--gold); font-weight: 700; letter-spacing: 0.04em; }
-.step h3 { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--navy); }
-.step p { font-size: 14px; line-height: 22px; color: var(--text-sub); }
-.step .tag { justify-self: start; margin-top: 4px; white-space: normal; }
-.banner { margin-top: 24px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
-.banner .memo-title { margin: 0; }
-@media (max-width: 1023px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
-
-/* Pricing */
-.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
-.plan-card { padding: 24px; display: grid; gap: 12px; align-content: start; grid-template-rows: auto auto auto auto auto 1fr auto auto; }
-.plan-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.label-plan { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: 0.04em; }
-.plan-scope { font-size: 13px; line-height: 20px; color: var(--text-muted); }
-.plan-price { font-size: 15px; color: var(--text-sub); }
-.plan-price .mono { font-size: 30px; line-height: 38px; font-weight: 700; color: var(--navy); margin-right: 2px; }
-.plan-note { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; line-height: 18px; color: var(--review); background: var(--review-bg); border: 1px solid var(--review-line); border-radius: var(--r-sm); padding: 6px 8px; }
-.plan-note .ms { font-size: 16px; margin-top: 1px; }
-.plan-lists { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; align-content: start; }
-.plan-lists .label-sm { margin-top: 6px; }
-.mark-list { display: grid; gap: 6px; font-size: 13px; line-height: 20px; color: var(--text-sub); }
-.mark-list li { display: flex; gap: 6px; align-items: flex-start; }
-.mark-list .ms { font-size: 16px; margin-top: 2px; }
-.plan-terms { display: grid; gap: 6px; font-size: 12px; line-height: 18px; background: var(--muted-bg); border-radius: var(--r-sm); padding: 10px 12px; }
-.plan-terms div { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 8px; }
-.plan-terms dt { color: var(--slate); font-weight: 600; }
-.plan-terms dd { color: var(--text-sub); }
-.fee-note { margin-top: 24px; }
-.fee-note ul { display: grid; gap: 4px; font-size: 13px; line-height: 20px; color: var(--text-sub); }
-.fee-note li::before { content: "· "; color: var(--slate); }
-@media (max-width: 1100px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 680px) { .plans { grid-template-columns: minmax(0, 1fr); } }
-
-/* Knowledge center FAQ */
-.faq-controls { display: grid; gap: 16px; margin-bottom: 20px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--card); color: var(--text-sub); font: 500 13px/18px var(--font-sans); letter-spacing: -0.01em; cursor: pointer; }
-.chip .mono { font-size: 11px; color: var(--text-muted); }
-.chip:hover { border-color: var(--slate); }
-.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
-.chip[aria-pressed="true"] .mono { color: var(--on-navy-muted); }
-.search-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.search-box { position: relative; flex: 1 1 320px; max-width: 520px; }
-.search-box .ms { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
-.search-box input { padding-left: 40px; }
-.faq-count { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); letter-spacing: 0; }
-.faq-list { display: grid; gap: 8px; }
-.faq-item { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
-.faq-item[open] { border-color: var(--slate); }
-.faq-item summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 16px 20px; }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-no { font-size: 12px; color: var(--slate); font-weight: 700; }
-.faq-title { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--navy); }
-.faq-caret { color: var(--text-muted); transition: transform .15s; }
-.faq-item[open] .faq-caret { transform: rotate(180deg); }
-.faq-body { padding: 0 20px 20px; display: grid; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; margin-inline: 0; }
-.faq-ask { font-size: 13px; line-height: 20px; color: var(--text-muted); }
-.faq-answer { font-size: 15px; line-height: 26px; max-width: 78ch; }
-.faq-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; background: var(--canvas); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; font-size: 13px; line-height: 20px; }
-.faq-meta div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 8px; }
-.faq-meta dt { color: var(--slate); font-weight: 600; }
-.faq-meta dd { color: var(--text-sub); }
-.faq-meta .tag { white-space: normal; }
-.faq-empty { padding: 24px; text-align: center; color: var(--text-muted); border: 1px dashed var(--line-strong); border-radius: var(--r-lg); }
-@media (max-width: 640px) {
-  .faq-item summary { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 16px; }
-  .faq-item summary .faq-no { grid-column: 1; }
-  .faq-item summary .faq-title { grid-column: 1 / -1; grid-row: 2; }
-  .faq-item summary .tag { grid-column: 2; grid-row: 1; justify-self: end; }
-  .faq-item summary .faq-caret { display: none; }
-  .faq-body { padding-inline: 16px; }
-  .faq-meta { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Contact */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
-.contact-side { display: grid; gap: 24px; }
-.prep-list { display: grid; gap: 8px; font-size: 14px; line-height: 22px; color: var(--text-sub); }
-.prep-list li { display: flex; gap: 8px; }
-.prep-list .ms { font-size: 18px; color: var(--slate); margin-top: 2px; }
-.form-card { padding: 28px; }
-.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.form-grid .full { grid-column: 1 / -1; }
-.req { color: var(--alert); }
-.consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 20px; color: var(--text-sub); background: var(--canvas); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px; }
-.consent input { width: 18px; min-height: 18px; height: 18px; margin-top: 1px; flex: none; accent-color: var(--navy); }
-.form-error { color: var(--alert); font-size: 13px; line-height: 20px; }
-.trust-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
-.trust-row span { display: flex; gap: 6px; align-items: center; font-size: 12px; line-height: 16px; color: var(--text-muted); }
-.trust-row .ms { font-size: 16px; color: var(--slate); }
-.result-panel { margin-top: 20px; }
-.result-panel textarea { font-family: var(--font-mono); font-size: 12px; line-height: 18px; min-height: 220px; background: var(--canvas); letter-spacing: 0; }
-.result-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-.copy-status { font-size: 13px; color: var(--verified); }
-@media (max-width: 1023px) { .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
-@media (max-width: 640px) { .form-grid, .trust-row { grid-template-columns: minmax(0, 1fr); } .form-card { padding: 20px; } }
-
-/* Footer */
-.site-footer { background: var(--card); border-top: 1px solid var(--line); padding-block: 56px 32px; }
-.footer-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 1fr); gap: 40px; }
-.footer-grid h3 { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--slate); margin-bottom: 12px; }
-.company-info { display: grid; gap: 6px; font-size: 13px; line-height: 20px; color: var(--text-sub); margin-top: 16px; }
-.company-info div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; }
-.company-info dt { color: var(--text-muted); }
-.footer-links { display: grid; gap: 8px; font-size: 13px; line-height: 20px; }
-.footer-links a { color: var(--text-sub); text-decoration: none; }
-.footer-links a:hover { color: var(--navy); text-decoration: underline; }
-.footer-links .mono { font-size: 11px; color: var(--text-muted); }
-.legal { margin-top: 40px; font-size: 12px; line-height: 20px; color: var(--text-sub); }
-.footer-bottom { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0; }
-@media (max-width: 900px) { .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
-</style>
 </head>
 <body>
+<a class="skip-link" href="#top">본문 바로가기</a>
 
 <header class="site-header">
   <div class="container">
     <a class="brand" href="#top" aria-label="쌤태리부동산컨설팅 처음으로">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="4" fill="#0F2537"/>
-        <path d="M8 9h11v9H8zM21 9h11v13H21zM8 20h11v11H8zM21 24h11v7H21z" fill="none" stroke="#2E4963" stroke-width="1.5"/>
-        <path d="M21 24h11v7H21z" fill="rgba(197,155,39,0.35)" stroke="#C59B27" stroke-width="1.8"/>
-      </svg>
-      <span class="brand-text">
-        <span class="brand-name">쌤태리부동산컨설팅 <span class="brand-est">EST. 2026</span></span>
-        <span class="brand-en">SSAEMTAERI REAL ESTATE CONSULTING</span>
-      </span>
+      <span class="brand-name">쌤태리부동산컨설팅</span>
+      <span class="brand-en">Seoul Redevelopment Due Diligence</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">회사소개</a>
       <a href="#services">핵심 서비스</a>
       <a href="#stress-test">투자비 계산</a>
       <a href="#process">분석 프로세스</a>
-      <a href="#pricing">서비스 요금표</a>
-      <a href="#faq">지식센터 FAQ</a>
+      <a href="#pricing">요금표</a>
+      <a href="#faq">지식센터</a>
     </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="#contact">기초 상담 신청</a>
+    <div class="header-tools">
+      <button class="ibtn theme-btn" type="button" aria-label="어두운 화면으로 바꾸기" data-theme-toggle><span class="ms" aria-hidden="true">dark_mode</span></button>
+      <a class="btn btn-primary btn-sm header-cta" href="#contact">기초 상담 신청</a>
+      <button class="ibtn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><span class="ms" aria-hidden="true">menu</span></button>
+    </div>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
+    <a href="#about">회사소개<span class="ms" aria-hidden="true">chevron_right</span></a>
+    <a href="#services">핵심 서비스<span class="ms" aria-hidden="true">chevron_right</span></a>
+    <a href="#stress-test">투자비 계산<span class="ms" aria-hidden="true">chevron_right</span></a>
+    <a href="#process">분석 프로세스<span class="ms" aria-hidden="true">chevron_right</span></a>
+    <a href="#pricing">서비스 요금표<span class="ms" aria-hidden="true">chevron_right</span></a>
+    <a href="#faq">지식센터 FAQ<span class="ms" aria-hidden="true">chevron_right</span></a>
+    <a href="/guide/landing-vs-homepage/">중개사 가이드<span class="ms" aria-hidden="true">chevron_right</span></a>
+    <a href="#contact">기초 상담 신청<span class="ms" aria-hidden="true">chevron_right</span></a>
+  </nav>
 </header>
 
 <main id="top">
 
 <!-- 1. HERO -->
 <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg">
+    <figure class="hero-art">
+      <img class="art" src="/assets/img/hero-district.webp" width="1600" height="1270" alt="낡은 저층 주택가와 새 아파트가 함께 있는 정비구역을 돋보기로 살펴보는 그림. 대상 필지 하나가 노랗게 표시되어 있다." fetchpriority="high" decoding="async">
+    </figure>
+  </div>
   <div class="container">
-    <p class="micro-notice"><span class="ms" aria-hidden="true">verified</span>공적 자료 기반 리서치 · 법령·세금 정보 기준일 2026.10.11</p>
+    <p class="micro-notice"><span class="sdot ok" aria-hidden="true">✓</span>공적 자료 기반 리서치 · 법령·세금 정보 기준일 2026.10.11</p>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Due Diligence &amp; Scenario Audit for Urban Redevelopment</p>
-        <h1 class="h-xl" id="hero-title">재개발 투자,<br><span class="hl">사기 전에 자료로 확인하세요.</span></h1>
-        <p class="body-lg hero-lead">입주권이 나오는지, 총 얼마가 드는지 매수 전에 숫자로 확인합니다. 서울 재개발·재건축 정비구역 분석부터 조합원 입주권 검토, 권리가액·분담금 계산, 투자 리스크 진단까지 공적 자료를 근거로 정리해 드립니다.</p>
-        <ul class="kpi-row" aria-label="분석 방식">
-          <li class="kpi"><span class="ms" aria-hidden="true">fact_check</span><b>공적 장부 대조</b><span>등기·건축물대장·토지대장</span></li>
-          <li class="kpi"><span class="ms" aria-hidden="true">tune</span><b>3개 시나리오</b><span>기본·보수·악화 비례율 모델</span></li>
-          <li class="kpi"><span class="ms" aria-hidden="true">menu_book</span><b>FAQ 100</b><span>재개발 지식센터</span></li>
-        </ul>
+        <p class="eyebrow">Due Diligence &amp; Scenario Audit</p>
+        <h1 class="h-xl" id="hero-title">재개발 투자,<br><span class="hl">사기 전에 자료로</span> 확인하세요.</h1>
+        <p class="body-lg hero-lead">입주권이 나오는지, 총 얼마가 드는지 매수 전에 숫자로 확인합니다.<br>정비구역 분석부터 권리가액·분담금 계산까지 공적 자료로 정리해 드립니다.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#contact"><span class="ms" aria-hidden="true">calendar_month</span>재개발 기초 상담 신청하기</a>
-          <a class="btn btn-secondary" href="#stress-test"><span class="ms" aria-hidden="true">calculate</span>내 물건 투자비 계산해 보기</a>
+          <a class="btn lg glass-accent" href="#contact"><span class="ms" aria-hidden="true">calendar_month</span>재개발 기초 상담 신청하기</a>
+          <a class="btn lg glass-btn" href="#stress-test"><span class="ms" aria-hidden="true">calculate</span>내 물건 투자비 계산해 보기</a>
         </div>
         <p class="boundary"><span class="ms" aria-hidden="true">info</span><span>매물 중개나 투자 권유가 아니라, 정비사업 공적 기록을 대조해 분석합니다. 투자수익, 조합원 입주권 취득, 사업 일정은 보장하지 않습니다.</span></p>
       </div>
 
       <div class="hero-visual">
-        <figure class="card map-card" style="margin:0">
-          <figcaption class="map-card-head"><span>정비구역 경계 · 대상 필지</span><span>예시 그림</span></figcaption>
-          <canvas id="parcel-map" aria-hidden="true"></canvas>
-        </figure>
-        <article class="audit-card" aria-label="검토 의견서 예시">
+        <article class="glass audit-card" aria-label="검토 의견서 예시" tabindex="0">
           <div class="audit-head"><span class="mono">검토 의견서 · 예시</span><span class="tag">기준일 2026.10.11</span></div>
           <p class="audit-title">○○재개발구역 다세대 1건</p>
           <ul class="audit-rows">
             <li><span class="r-label">건축물대장 용도</span><span class="r-value">다세대주택(집합건물)</span><span class="tag tag-verified">공적 장부 확인</span></li>
             <li><span class="r-label">사용승인일 vs 권리산정기준일</span><span class="r-value">기준일 이전 사용승인</span><span class="tag tag-verified">공적 장부 확인</span></li>
-            <li><span class="r-label">매도인 세대의 구역 내 다른 물건</span><span class="r-value">매도인 확인서·특약 필요</span><span class="tag tag-review">[확인 필요]</span></li>
+            <li><span class="r-label">매도인 세대의 구역 내 다른 물건</span><span class="r-value">매도인 확인서·특약 필요</span><span class="tag tag-review">확인 필요</span></li>
             <li><span class="r-label">추정 분담금 (전용 84㎡)</span><span class="r-value mono">약 5억 원 · 비례율 100% 가정</span><span class="tag">추정치</span></li>
             <li><span class="r-label">비례율 90%로 하락 시</span><span class="r-value mono">분담금 약 3,000만 원 증가</span><span class="tag tag-alert">위험 플래그</span></li>
           </ul>
@@ -472,6 +122,13 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
         </article>
       </div>
     </div>
+
+    <ul class="card statband" aria-label="분석 방식 요약">
+      <li class="stat"><span class="ms" aria-hidden="true">fact_check</span><b>3<small>종</small></b><span>공적 장부 대조 · 등기·건축물대장·토지대장</span></li>
+      <li class="stat"><span class="ms" aria-hidden="true">tune</span><b>3<small>개</small></b><span>비례율 시나리오 · 기본·보수·악화</span></li>
+      <li class="stat"><span class="ms" aria-hidden="true">menu_book</span><b>100</b><span>재개발 지식센터 질문</span></li>
+      <li class="stat"><span class="ms" aria-hidden="true">task_alt</span><b>30<small>일</small></b><span>사실관계 오류 무상 정정</span></li>
+    </ul>
   </div>
 </section>
 
@@ -483,45 +140,45 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
       <p>재개발은 같은 구역 안에서도 물건마다, 사업 단계마다 결과가 달라집니다. 쌤태리부동산컨설팅은 매수 결정을 대신하지 않고, 결정에 필요한 근거와 위험을 먼저 정리합니다.</p>
     </div>
     <div class="grid-4">
-      <article class="card principle">
-        <span class="icon-box"><span class="ms" aria-hidden="true">description</span></span>
-        <span class="mono label-plan">PRINCIPLE 01</span>
+      <article class="card card-hover principle">
+        <img class="spot art" src="/assets/img/pr-data.webp" width="420" height="470" alt="" loading="lazy" decoding="async">
+        <span class="label-plan">PRINCIPLE 01</span>
         <h3 class="h-sm">자료로 말한다</h3>
-        <p class="text-sub">의견보다 근거를 먼저 제시합니다.</p>
+        <p class="text-sub body-sm">의견보다 근거를 먼저 제시합니다.</p>
         <p class="rule"><b>실무 기준</b>모든 수치에 출처와 기준일을 적고, 추정치는 추정치라고 표시합니다.</p>
       </article>
-      <article class="card principle">
-        <span class="icon-box"><span class="ms" aria-hidden="true">warning</span></span>
-        <span class="mono label-plan">PRINCIPLE 02</span>
+      <article class="card card-hover principle">
+        <img class="spot art" src="/assets/img/pr-risk.webp" width="420" height="422" alt="" loading="lazy" decoding="async">
+        <span class="label-plan">PRINCIPLE 02</span>
         <h3 class="h-sm">위험부터 말한다</h3>
-        <p class="text-sub">좋은 점보다 확인해야 할 위험을 먼저 설명합니다.</p>
+        <p class="text-sub body-sm">좋은 점보다 확인해야 할 위험을 먼저 설명합니다.</p>
         <p class="rule"><b>실무 기준</b>보고서마다 '매수 전 반드시 확인할 사항'과 '현금청산·사업 지연 위험'을 별도 항목으로 둡니다.</p>
       </article>
-      <article class="card principle">
-        <span class="icon-box"><span class="ms" aria-hidden="true">query_stats</span></span>
-        <span class="mono label-plan">PRINCIPLE 03</span>
+      <article class="card card-hover principle">
+        <img class="spot art" src="/assets/img/pr-explain.webp" width="420" height="326" alt="" loading="lazy" decoding="async">
+        <span class="label-plan">PRINCIPLE 03</span>
         <h3 class="h-sm">쉽게 설명한다</h3>
-        <p class="text-sub">비례율·권리가액 같은 용어를 계산 예시와 함께 풀어 씁니다.</p>
+        <p class="text-sub body-sm">비례율·권리가액 같은 용어를 계산 예시와 함께 풀어 씁니다.</p>
         <p class="rule"><b>실무 기준</b>보고서를 전달한 뒤 결과 설명 시간을 서비스에 포함합니다.</p>
       </article>
-      <article class="card principle">
-        <span class="icon-box"><span class="ms" aria-hidden="true">balance</span></span>
-        <span class="mono label-plan">PRINCIPLE 04</span>
+      <article class="card card-hover principle">
+        <img class="spot art" src="/assets/img/pr-judge.webp" width="420" height="432" alt="" loading="lazy" decoding="async">
+        <span class="label-plan">PRINCIPLE 04</span>
         <h3 class="h-sm">판단은 고객이 한다</h3>
-        <p class="text-sub">매수 여부를 대신 결정하지 않고, 결정에 필요한 정보를 정리합니다.</p>
+        <p class="text-sub body-sm">매수 여부를 대신 결정하지 않고, 결정에 필요한 정보를 정리합니다.</p>
         <p class="rule"><b>실무 기준</b>'사라/팔라'는 권유 대신 시나리오별 결과를 비교해 드립니다.</p>
       </article>
     </div>
 
-    <div class="memo memo-alert never">
+    <div class="card never">
       <p class="memo-title"><span class="ms" aria-hidden="true">policy</span>쌤태리부동산컨설팅이 하지 않는 일</p>
       <ul class="never-list">
-        <li><span class="ms no" aria-hidden="true">close</span>투자수익, 프리미엄, 조합원 입주권 취득, 사업 일정 보장</li>
-        <li><span class="ms no" aria-hidden="true">close</span>조합원 자격·분양대상·현금청산 여부의 법적 확정</li>
-        <li><span class="ms no" aria-hidden="true">close</span>세금 신고 대리와 확정 세액 산정</li>
-        <li><span class="ms no" aria-hidden="true">close</span>감정평가 (종전자산은 공개 자료 기반 추정 범위로만 제시)</li>
-        <li><span class="ms no" aria-hidden="true">close</span>컨설팅 계약 안에서의 매물 알선·대출 알선</li>
-        <li><span class="ms no" aria-hidden="true">close</span>조합·추진위원회 업무 대행 (정비사업전문관리업 영역)</li>
+        <li><span class="sdot bad" aria-hidden="true">✕</span>투자수익, 프리미엄, 조합원 입주권 취득, 사업 일정 보장</li>
+        <li><span class="sdot bad" aria-hidden="true">✕</span>조합원 자격·분양대상·현금청산 여부의 법적 확정</li>
+        <li><span class="sdot bad" aria-hidden="true">✕</span>세금 신고 대리와 확정 세액 산정</li>
+        <li><span class="sdot bad" aria-hidden="true">✕</span>감정평가 (종전자산은 공개 자료 기반 추정 범위로만 제시)</li>
+        <li><span class="sdot bad" aria-hidden="true">✕</span>컨설팅 계약 안에서의 매물 알선·대출 알선</li>
+        <li><span class="sdot bad" aria-hidden="true">✕</span>조합·추진위원회 업무 대행 (정비사업전문관리업 영역)</li>
       </ul>
     </div>
   </div>
@@ -531,7 +188,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 <section class="section section-canvas" id="services" aria-labelledby="services-title">
   <div class="container">
     <div class="section-head">
-      <div><span class="eyebrow">Independent Due Diligence Services</span><h2 class="h-lg" id="services-title">재개발 정밀 분석 핵심 서비스</h2></div>
+      <div><span class="eyebrow">Independent Due Diligence</span><h2 class="h-lg" id="services-title">재개발 정밀 분석 핵심 서비스</h2></div>
       <p>구역 검토부터 개별 물건의 입주권 쟁점, 비례율 시나리오까지 투자 단계에 맞는 보고서를 제공합니다. 가격과 기간은 실습용 예시입니다.</p>
     </div>
     <div class="grid-2">
@@ -601,9 +258,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
       </table>
     </div>
 
-    <div class="edu-band" id="education">
+    <div class="card edu-band" id="education">
+      <img class="edu-art art" src="/assets/img/edu-lecture.webp" width="420" height="647" alt="" loading="lazy" decoding="async">
       <div>
-        <span class="eyebrow">Workshops for Professionals · 보조 서비스</span>
+        <span class="eyebrow">Workshops · 보조 서비스</span>
         <h3 class="h-sm">공인중개사·실무자를 위한 실무교육</h3>
         <p class="note">재개발 컨설팅에서 쓰는 분석 방법을 교육으로 전합니다. 교육 내용은 일반 정보이며 개별 물건의 판단 기준으로 그대로 쓰지 않도록 안내합니다.</p>
       </div>
@@ -619,6 +277,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
       </div>
       <div class="edu-side">
         <a class="btn btn-accent" href="#contact" data-service="재개발 실무교육"><span class="ms" aria-hidden="true">school</span>교육 일정 문의</a>
+        <a class="edu-guide-link" href="/guide/landing-vs-homepage/"><span class="ms" aria-hidden="true">menu_book</span>중개사 가이드: 랜딩 vs 홈페이지</a>
       </div>
     </div>
   </div>
@@ -628,7 +287,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 <section class="section section-card" id="stress-test" aria-labelledby="stress-title">
   <div class="container">
     <div class="section-head">
-      <div><span class="eyebrow">Quantitative Stress-Test Model</span><h2 class="h-lg" id="stress-title">“비례율 10%p 하락 시 분담금은 어떻게 바뀔까?”</h2></div>
+      <div><span class="eyebrow">Stress-Test Model</span><h2 class="h-lg" id="stress-title">“비례율 10%p 하락 시 분담금은 어떻게 바뀔까?”</h2></div>
       <p>가상의 숫자로 계산 구조를 보여 드립니다. 값을 바꾸면 권리가액, 추정 분담금, 총투자비가 바로 다시 계산됩니다.</p>
     </div>
     <div class="stress-grid">
@@ -651,6 +310,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
           <div><dt>기본 추정 분담금</dt><dd id="out-share">-</dd></div>
           <div><dt>기본 총투자비</dt><dd id="out-total" class="key">-</dd></div>
         </dl>
+        <div class="card compare" role="img" id="compare" aria-label="추정 분담금 비교">
+          <div class="compare-head"><h3>추정 분담금 비교</h3><span>막대 길이 = 분담금 크기 · 아래 표와 같은 값</span></div>
+          <div class="bar-row" id="bar-base"><span class="lbl">기본 시나리오</span><span class="bar-track"><span class="bar-fill"></span></span><span class="val">-</span></div>
+          <div class="bar-row is-point" id="bar-bad"><span class="lbl">악화 시나리오</span><span class="bar-track"><span class="bar-fill"></span></span><span class="val">-</span></div>
+        </div>
         <div class="table-wrap">
           <table class="data-table stress-table">
             <thead><tr><th scope="col">구분</th><th scope="col" class="num" id="th-base">기본 시나리오</th><th scope="col" class="num" id="th-bad">악화 시나리오</th><th scope="col" class="num">변동폭</th></tr></thead>
@@ -674,7 +338,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 <section class="section section-canvas" id="process" aria-labelledby="process-title">
   <div class="container">
     <div class="section-head">
-      <div><span class="eyebrow">Systematic Methodology</span><h2 class="h-lg" id="process-title">문의부터 종료까지 8단계 분석 프로세스</h2></div>
+      <div><span class="eyebrow">Methodology</span><h2 class="h-lg" id="process-title">문의부터 종료까지 8단계 분석 프로세스</h2></div>
       <p>단계별 기간, 수정 횟수, 취소·환불 조건은 계약 전에 서면으로 안내합니다.</p>
     </div>
     <ol class="steps">
@@ -888,7 +552,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 <section class="section section-canvas" id="faq" aria-labelledby="faq-title">
   <div class="container">
     <div class="section-head">
-      <div><span class="eyebrow">Curated Knowledge Base</span><h2 class="h-lg" id="faq-title">재개발 지식센터 FAQ 100</h2></div>
+      <div><span class="eyebrow">Knowledge Base</span><h2 class="h-lg" id="faq-title">재개발 지식센터 FAQ 100</h2></div>
       <p>재개발·재건축 절차, 입주권, 분담금, 세금, 투자 위험을 100개 질문으로 정리했습니다. 법령·세금·금융 답변은 2026년 10월 11일 기준 일반 정보이며 개별 사안의 확정 판단이 아닙니다.</p>
     </div>
     <div class="faq-controls">
@@ -2226,8 +1890,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 <section class="section section-card" id="contact" aria-labelledby="contact-title">
   <div class="container contact-grid">
     <div class="contact-side">
-      <div><span class="eyebrow">Request Preliminary Consultation</span><h2 class="h-lg" id="contact-title" style="margin-top:8px">재개발 기초 상담 신청</h2></div>
-      <p class="text-sub">관심 구역이나 물건 정보를 남겨 주시면 상담 신청서가 정리됩니다. 처음이라면 60분 기초 상담에서 상황에 맞는 서비스를 안내해 드립니다.</p>
+      <img class="contact-art art" src="/assets/img/contact-letter.webp" width="420" height="540" alt="" loading="lazy" decoding="async">
+      <div><span class="eyebrow">Preliminary Consultation</span><h2 class="h-lg" id="contact-title" style="margin-top:8px">재개발 기초 상담 신청</h2></div>
+      <p class="text-sub">관심 구역이나 물건 정보를 남겨 주시면 상담 신청이 접수됩니다. 처음이라면 60분 기초 상담에서 상황에 맞는 서비스를 안내해 드립니다.</p>
       <div class="memo">
         <p class="memo-title"><span class="ms" aria-hidden="true">fact_check</span>상담 전에 준비하면 좋은 자료</p>
         <ul class="prep-list">
@@ -2243,9 +1908,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
     <div class="card form-card">
       <form id="consult-form" novalidate>
         <div class="form-grid">
-          <div class="field"><label for="f-name">성함 <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="f-phone">연락처 <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required></div>
-          <div class="field full"><label for="f-area">관심 구역 또는 물건 주소 <span class="req">*</span></label><input id="f-area" name="area" placeholder="예: ○○재개발구역, ○○동 123-4" required></div>
+          <div class="field"><label for="f-name">성함 <span class="req">*</span></label><input id="f-name" name="name" autocomplete="name" maxlength="40" required></div>
+          <div class="field"><label for="f-phone">연락처 <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20" required></div>
+          <div class="field full"><label for="f-area">관심 구역 또는 물건 주소 <span class="req">*</span></label><input id="f-area" name="area" placeholder="예: ○○재개발구역, ○○동 123-4" maxlength="120" required></div>
           <div class="field full"><label for="f-service">희망 서비스 <span class="req">*</span></label>
             <select id="f-service" name="service" required>
 <!-- BUILD:FORM-OPTIONS:START -->
@@ -2272,10 +1937,11 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
           <div class="field full"><label for="f-purpose">투자 목적</label>
             <select id="f-purpose" name="purpose"><option value="">선택 안 함</option><option>실거주</option><option>투자</option><option>실거주와 투자 모두</option><option>보유 중인 물건 점검</option></select>
           </div>
-          <div class="field full"><label for="f-message">확인하고 싶은 내용</label><textarea id="f-message" name="message" placeholder="예: 이 빌라가 입주권이 나오는지, 총투자비가 얼마인지 알고 싶습니다."></textarea></div>
+          <div class="field full"><label for="f-message">확인하고 싶은 내용</label><textarea id="f-message" name="message" maxlength="2000" placeholder="예: 이 빌라가 입주권이 나오는지, 총투자비가 얼마인지 알고 싶습니다."></textarea></div>
+          <div class="visually-hidden" aria-hidden="true"><label for="f-website">비워 두세요</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
           <label class="consent full" for="f-consent"><input id="f-consent" name="consent" type="checkbox" required><span>개인정보 수집·이용에 동의합니다. 서비스 수행에 필요한 정보만 받고, 동의 없이 제3자에게 제공하지 않습니다. 주민등록번호는 받지 않습니다.</span></label>
-          <p class="form-error full" id="form-error" hidden></p>
-          <button class="btn btn-primary btn-block full" type="submit"><span class="ms" aria-hidden="true">description</span>상담 신청서 정리하기</button>
+          <p class="form-error full" id="form-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block lg full" type="submit" id="submit-btn"><span class="ms" aria-hidden="true">send</span>상담 신청 보내기</button>
         </div>
       </form>
       <div class="trust-row">
@@ -2283,10 +1949,16 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
         <span><span class="ms" aria-hidden="true">hourglass_top</span>견적 유효기간 14일</span>
         <span><span class="ms" aria-hidden="true">receipt_long</span>환불 조건 계약 전 안내</span>
       </div>
+      <div class="result-panel" id="send-ok" hidden>
+        <div class="memo send-ok" role="status">
+          <span class="sdot ok" aria-hidden="true">✓</span>
+          <div><p class="memo-title" style="margin-bottom:4px">상담 신청을 받았습니다</p><p class="body-sm text-sub">영업일 기준 1~2일 안에 남겨 주신 연락처로 연락드립니다.</p></div>
+        </div>
+      </div>
       <div class="result-panel" id="result-panel" hidden>
         <div class="memo memo-caution">
           <p class="memo-title"><span class="ms" aria-hidden="true">info</span>상담 신청서를 정리했습니다</p>
-          <p class="body-sm text-sub">온라인 접수 창구는 아직 연결되지 않았습니다. 아래 내용을 복사해 공식 상담 채널(<span class="tbd">[확인 필요]</span>)로 보내 주세요.</p>
+          <p class="body-sm text-sub" id="fallback-msg">온라인 접수 창구에 연결하지 못했습니다. 아래 내용을 복사해 공식 상담 채널(<span class="tbd">확인 필요</span>)로 보내 주세요.</p>
         </div>
         <label class="visually-hidden" for="result-text">정리된 상담 신청서</label>
         <textarea id="result-text" readonly></textarea>
@@ -2303,340 +1975,56 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--n
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="#top" aria-label="쌤태리부동산컨설팅 처음으로">
-          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-            <rect width="40" height="40" rx="4" fill="#0F2537"/>
-            <path d="M8 9h11v9H8zM21 9h11v13H21zM8 20h11v11H8zM21 24h11v7H21z" fill="none" stroke="#2E4963" stroke-width="1.5"/>
-            <path d="M21 24h11v7H21z" fill="rgba(197,155,39,0.35)" stroke="#C59B27" stroke-width="1.8"/>
-          </svg>
-          <span class="brand-text"><span class="brand-name">쌤태리부동산컨설팅</span><span class="brand-en">SSAEMTAERI REAL ESTATE CONSULTING</span></span>
-        </a>
-        <p class="body-sm text-sub" style="margin-top:12px">자료로 말하고, 위험부터 밝히며, 숫자로 설명합니다.</p>
-        <dl class="company-info">
-          <div><dt>설립</dt><dd>2026년 · 대표 1인</dd></div>
-          <div><dt>대표</dt><dd><span class="tbd">[확인 필요]</span></dd></div>
-          <div><dt>사업자등록번호</dt><dd><span class="tbd">[확인 필요]</span></dd></div>
-          <div><dt>소재지</dt><dd><span class="tbd">[확인 필요]</span></dd></div>
-          <div><dt>연락처·이메일</dt><dd><span class="tbd">[확인 필요]</span></dd></div>
-        </dl>
+    <div class="card footer-panel">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/#top" aria-label="쌤태리부동산컨설팅 처음으로"><span class="brand-name">쌤태리부동산컨설팅</span><span class="brand-en">Seoul Redevelopment Due Diligence</span></a>
+          <p class="body-sm text-sub" style="margin-top:12px">자료로 말하고, 위험부터 밝히며, 숫자로 설명합니다.</p>
+          <dl class="company-info">
+            <div><dt>설립</dt><dd>2026년 · 대표 1인</dd></div>
+            <div><dt>대표</dt><dd><span class="tbd">확인 필요</span></dd></div>
+            <div><dt>사업자등록번호</dt><dd><span class="tbd">확인 필요</span></dd></div>
+            <div><dt>소재지</dt><dd><span class="tbd">확인 필요</span></dd></div>
+            <div><dt>연락처·이메일</dt><dd><span class="tbd">확인 필요</span></dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>바로가기</h3>
+          <ul class="footer-links">
+            <li><a href="/#services">재개발 정밀 분석 서비스</a></li>
+            <li><a href="/#stress-test">비례율·분담금 계산</a></li>
+            <li><a href="/#pricing">서비스 요금표</a></li>
+            <li><a href="/#faq">재개발 지식센터 FAQ</a></li>
+            <li><a href="/#education">공인중개사 실무교육</a></li>
+            <li><a href="/guide/landing-vs-homepage/">중개사 가이드: 랜딩 vs 홈페이지</a></li>
+            <li><a href="/#contact">기초 상담 신청</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>분석에 쓰는 공적 자료</h3>
+          <ul class="footer-links">
+            <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 <span class="mono">law.go.kr</span></a></li>
+            <li><a href="https://cleanup.seoul.go.kr" target="_blank" rel="noopener">정비사업 정보몽땅 <span class="mono">cleanup.seoul.go.kr</span></a></li>
+            <li><a href="https://www.eum.go.kr" target="_blank" rel="noopener">토지이음 <span class="mono">eum.go.kr</span></a></li>
+            <li><a href="https://cloud.eais.go.kr" target="_blank" rel="noopener">세움터 건축물대장 <span class="mono">cloud.eais.go.kr</span></a></li>
+            <li><a href="https://www.iros.go.kr" target="_blank" rel="noopener">대법원 인터넷등기소 <span class="mono">iros.go.kr</span></a></li>
+            <li><a href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템 <span class="mono">rt.molit.go.kr</span></a></li>
+            <li><a href="https://www.realtyprice.kr" target="_blank" rel="noopener">부동산 공시가격 알리미 <span class="mono">realtyprice.kr</span></a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3>바로가기</h3>
-        <ul class="footer-links">
-          <li><a href="#services">재개발 정밀 분석 서비스</a></li>
-          <li><a href="#stress-test">비례율·분담금 계산</a></li>
-          <li><a href="#pricing">서비스 요금표</a></li>
-          <li><a href="#faq">재개발 지식센터 FAQ</a></li>
-          <li><a href="#education">공인중개사 실무교육</a></li>
-          <li><a href="#contact">기초 상담 신청</a></li>
-        </ul>
+      <div class="memo memo-alert legal">
+        <p class="memo-title"><span class="ms" aria-hidden="true">policy</span>법적 고지와 자문 범위</p>
+        <p>이 페이지의 법령·세금·금융 정보는 2026년 10월 11일 기준 일반 정보이며 개별 사안의 확정 판단이 아닙니다. 쌤태리부동산컨설팅의 보고서와 의견은 공적 자료에 근거한 검토 의견이며, 투자수익·프리미엄·조합원 입주권 취득·사업 일정을 보장하지 않습니다. 조합원 자격과 분양대상 여부는 조합 절차와 관리처분계획 인가로 정해지고, 법률·세무·감정평가의 최종 판단은 해당 자격을 가진 전문가의 업무입니다. 컨설팅 계약에서는 매물이나 대출을 알선하지 않습니다. 표시 가격과 기간은 실습용 예시입니다.</p>
       </div>
-      <div>
-        <h3>분석에 쓰는 공적 자료</h3>
-        <ul class="footer-links">
-          <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 <span class="mono">law.go.kr</span></a></li>
-          <li><a href="https://cleanup.seoul.go.kr" target="_blank" rel="noopener">정비사업 정보몽땅 <span class="mono">cleanup.seoul.go.kr</span></a></li>
-          <li><a href="https://www.eum.go.kr" target="_blank" rel="noopener">토지이음 <span class="mono">eum.go.kr</span></a></li>
-          <li><a href="https://cloud.eais.go.kr" target="_blank" rel="noopener">세움터 건축물대장 <span class="mono">cloud.eais.go.kr</span></a></li>
-          <li><a href="https://www.iros.go.kr" target="_blank" rel="noopener">대법원 인터넷등기소 <span class="mono">iros.go.kr</span></a></li>
-          <li><a href="https://rt.molit.go.kr" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템 <span class="mono">rt.molit.go.kr</span></a></li>
-          <li><a href="https://www.realtyprice.kr" target="_blank" rel="noopener">부동산 공시가격 알리미 <span class="mono">realtyprice.kr</span></a></li>
-        </ul>
-      </div>
+      <div class="footer-bottom"><span>© 2026 SSAEMTARI REAL ESTATE CONSULTING</span><span>법령·정책 기준일 2026-10-11</span></div>
     </div>
-    <div class="memo memo-alert legal">
-      <p class="memo-title"><span class="ms" aria-hidden="true">policy</span>법적 고지와 자문 범위</p>
-      <p>이 페이지의 법령·세금·금융 정보는 2026년 10월 11일 기준 일반 정보이며 개별 사안의 확정 판단이 아닙니다. 쌤태리부동산컨설팅의 보고서와 의견은 공적 자료에 근거한 검토 의견이며, 투자수익·프리미엄·조합원 입주권 취득·사업 일정을 보장하지 않습니다. 조합원 자격과 분양대상 여부는 조합 절차와 관리처분계획 인가로 정해지고, 법률·세무·감정평가의 최종 판단은 해당 자격을 가진 전문가의 업무입니다. 컨설팅 계약에서는 매물이나 대출을 알선하지 않습니다. 표시 가격과 기간은 실습용 예시입니다.</p>
-    </div>
-    <div class="footer-bottom"><span>© 2026 SSAEMTAERI REAL ESTATE CONSULTING</span><span>법령·정책 기준일 2026-10-11</span></div>
   </div>
 </footer>
 
-<script>
-(function () {
-  "use strict";
 
-  /* ---------- 지적도 예시 그림 ---------- */
-  var canvas = document.getElementById("parcel-map");
-  function rng(seed) {
-    return function () {
-      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
-      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  function drawMap() {
-    if (!canvas || !canvas.getContext) return;
-    var box = canvas.getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(box.width * dpr);
-    canvas.height = Math.round(box.height * dpr);
-    var ctx = canvas.getContext("2d");
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, box.width, box.height);
-    var css = getComputedStyle(document.documentElement);
-    function tok(name) { return css.getPropertyValue(name).trim(); }
-    var W = box.width, H = box.height, cw = 62, rh = 50;
-    var cols = Math.ceil(W / cw) + 2, rows = Math.ceil(H / rh) + 2;
-    var rand = rng(20261011), P = [], i, j;
-    for (i = 0; i <= rows; i++) {
-      P[i] = [];
-      for (j = 0; j <= cols; j++) {
-        P[i][j] = [(j - 1) * cw + (rand() - 0.5) * cw * 0.36, (i - 1) * rh + (rand() - 0.5) * rh * 0.36];
-      }
-    }
-    function isRoad(r, c) { return r % 4 === 3 || c % 5 === 2; }
-    function cell(r, c) { return [P[r][c], P[r][c + 1], P[r + 1][c + 1], P[r + 1][c]]; }
-    function inset(poly, d) {
-      var cx = 0, cy = 0;
-      poly.forEach(function (p) { cx += p[0] / 4; cy += p[1] / 4; });
-      return poly.map(function (p) {
-        var dx = cx - p[0], dy = cy - p[1], l = Math.hypot(dx, dy) || 1;
-        return [p[0] + dx / l * d, p[1] + dy / l * d];
-      });
-    }
-    function trace(poly) {
-      ctx.beginPath();
-      poly.forEach(function (p, k) { if (k) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
-      ctx.closePath();
-    }
-    var zr0 = 1, zr1 = Math.min(rows - 2, 4);
-    var zc0 = Math.max(1, Math.floor(cols * 0.42)), zc1 = Math.min(cols - 2, zc0 + 5);
-    var hr = zr0 + 1, hc = zc0 + 1;
-    while (isRoad(hr, hc) && hc < zc1) hc++;
-    ctx.lineWidth = 1;
-    for (i = 0; i < rows; i++) {
-      for (j = 0; j < cols; j++) {
-        if (isRoad(i, j)) continue;
-        var poly = inset(cell(i, j), 2.5);
-        trace(poly);
-        var inZone = i >= zr0 && i <= zr1 && j >= zc0 && j <= zc1;
-        ctx.fillStyle = inZone ? tok("--muted-bg") : tok("--card");
-        ctx.fill();
-        ctx.strokeStyle = tok("--line-strong");
-        ctx.stroke();
-      }
-    }
-    var edge = [], c, r;
-    for (c = zc0; c <= zc1 + 1; c++) edge.push(P[zr0][c]);
-    for (r = zr0 + 1; r <= zr1 + 1; r++) edge.push(P[r][zc1 + 1]);
-    for (c = zc1; c >= zc0; c--) edge.push(P[zr1 + 1][c]);
-    for (r = zr1; r > zr0; r--) edge.push(P[r][zc0]);
-    trace(edge);
-    ctx.setLineDash([6, 5]);
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = tok("--slate");
-    ctx.stroke();
-    ctx.setLineDash([]);
-    var hp = inset(cell(hr, hc), 2.5);
-    trace(hp);
-    ctx.fillStyle = tok("--gold-wash");
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = tok("--gold");
-    ctx.stroke();
-    ctx.font = "500 11px " + tok("--font-mono");
-    ctx.fillStyle = tok("--navy");
-    var hx = (hp[0][0] + hp[2][0]) / 2, hy = (hp[0][1] + hp[2][1]) / 2;
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("123-4", hx, hy);
-    ctx.textAlign = "left"; ctx.textBaseline = "bottom";
-    ctx.fillStyle = tok("--slate");
-    var lx = Math.max(8, P[zr0][zc0][0] + 4), ly = Math.max(14, P[zr0][zc0][1] - 6);
-    ctx.fillText("정비구역 경계(예시)", lx, ly);
-  }
-  var pending = false;
-  function scheduleDraw() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(function () { pending = false; drawMap(); });
-  }
-  if (canvas) {
-    drawMap();
-    if (window.ResizeObserver) new ResizeObserver(scheduleDraw).observe(canvas);
-    else window.addEventListener("resize", scheduleDraw);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleDraw);
-  }
-
-  /* ---------- 비례율 스트레스 테스트 ---------- */
-  function readNum(id) {
-    var el = document.getElementById(id);
-    var v = parseFloat(el && el.value);
-    return isFinite(v) && v >= 0 ? v : 0;
-  }
-  function won(manwon) {
-    return Math.round(manwon * 10000).toLocaleString("ko-KR") + "원";
-  }
-  function eok(manwon) {
-    var neg = manwon < 0, v = Math.round(Math.abs(manwon));
-    var e = Math.floor(v / 10000), m = v % 10000, s = "";
-    if (e) s += e.toLocaleString("ko-KR") + "억";
-    if (m) s += (s ? " " : "") + m.toLocaleString("ko-KR") + "만";
-    if (!s) s = "0";
-    return (neg ? "−" : "") + s + " 원";
-  }
-  function signed(manwon) {
-    if (Math.round(manwon) === 0) return "변동 없음";
-    return (manwon > 0 ? "+" : "−") + eok(Math.abs(manwon));
-  }
-  function shareText(d) { return d >= 0 ? won(d) : "환급 " + won(-d); }
-  function setText(id, text, cls) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = text;
-    if (cls !== undefined) el.className = "num " + cls;
-  }
-  function updateCalc() {
-    var price = readNum("in-price"), asset = readNum("in-asset"), sale = readNum("in-sale");
-    var ratio = Math.min(readNum("in-ratio"), 200), loan = readNum("in-loan"), cost = readNum("in-cost");
-    var drop = readNum("in-drop");
-    var bad = Math.max(ratio - drop, 0);
-    var rightBase = asset * ratio / 100, rightBad = asset * bad / 100;
-    var shareBase = sale - rightBase, shareBad = sale - rightBad;
-    var totalBase = price + shareBase + cost, totalBad = price + shareBad + cost;
-    ["price", "asset", "sale", "loan", "cost"].forEach(function (k) {
-      var h = document.getElementById("hint-" + k);
-      if (h) h.textContent = "= " + eok(readNum("in-" + k));
-    });
-    setText("out-premium", eok(price - asset));
-    setText("out-initial", eok(price - loan + cost));
-    setText("out-share", shareBase >= 0 ? eok(shareBase) : "환급 " + eok(-shareBase));
-    setText("out-total", eok(totalBase));
-    setText("th-base", "기본 시나리오 (비례율 " + ratio + "%)");
-    setText("th-bad", "악화 시나리오 (비례율 " + bad + "%)");
-    setText("c-right-base", won(rightBase));
-    setText("c-right-bad", won(rightBad));
-    setText("c-right-diff", signed(rightBad - rightBase), rightBad < rightBase ? "cell-up" : "");
-    setText("c-share-base", shareText(shareBase));
-    setText("c-share-bad", shareText(shareBad));
-    setText("c-share-diff", signed(shareBad - shareBase), shareBad > shareBase ? "cell-up" : "");
-    setText("c-total-base", won(totalBase));
-    setText("c-total-bad", won(totalBad));
-    setText("c-total-diff", signed(totalBad - totalBase), totalBad > totalBase ? "cell-up" : "");
-  }
-  var calcForm = document.getElementById("calc-form");
-  if (calcForm) {
-    calcForm.addEventListener("input", updateCalc);
-    calcForm.addEventListener("change", updateCalc);
-    calcForm.addEventListener("submit", function (e) { e.preventDefault(); });
-    updateCalc();
-  }
-
-  /* ---------- 지식센터 FAQ ---------- */
-  var items = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
-  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
-  var search = document.getElementById("faq-search");
-  var countEl = document.getElementById("faq-count");
-  var emptyEl = document.getElementById("faq-empty");
-  var currentCat = "featured";
-  function norm(s) { return s.toLowerCase().replace(/\s+/g, " "); }
-  function applyFaq() {
-    var q = search ? norm(search.value.trim()) : "";
-    var shown = 0;
-    items.forEach(function (el) {
-      var show;
-      if (q) show = norm(el.textContent).indexOf(q) !== -1;
-      else if (currentCat === "featured") show = el.hasAttribute("data-featured");
-      else if (currentCat === "all") show = true;
-      else show = el.getAttribute("data-cat") === currentCat;
-      el.hidden = !show;
-      if (show) shown++;
-    });
-    chips.forEach(function (c) { c.setAttribute("aria-pressed", String(!q && c.getAttribute("data-cat") === currentCat)); });
-    if (countEl) countEl.textContent = q ? "검색 결과 " + shown + "개" : shown + "개 질문";
-    if (emptyEl) emptyEl.hidden = shown !== 0;
-  }
-  chips.forEach(function (c) {
-    c.addEventListener("click", function () {
-      currentCat = c.getAttribute("data-cat");
-      if (search) search.value = "";
-      applyFaq();
-    });
-  });
-  if (search) search.addEventListener("input", applyFaq);
-  function openFromHash() {
-    var m = /^#faq-(\d{3})$/.exec(location.hash);
-    if (!m) return;
-    var el = document.getElementById("faq-" + m[1]);
-    if (!el) return;
-    if (el.hidden) { currentCat = el.getAttribute("data-cat"); if (search) search.value = ""; applyFaq(); }
-    el.open = true;
-    el.scrollIntoView({ block: "start" });
-  }
-  applyFaq();
-  openFromHash();
-  window.addEventListener("hashchange", openFromHash);
-
-  /* ---------- 상담 신청서 ---------- */
-  var form = document.getElementById("consult-form");
-  var serviceSelect = document.getElementById("f-service");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-service]"), function (a) {
-    a.addEventListener("click", function () {
-      if (!serviceSelect) return;
-      var want = a.getAttribute("data-service");
-      Array.prototype.forEach.call(serviceSelect.options, function (o) { if (o.value === want) serviceSelect.value = want; });
-    });
-  });
-  function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
-  if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var err = document.getElementById("form-error");
-      var missing = [];
-      if (!val("f-name")) missing.push("성함");
-      if (!val("f-phone")) missing.push("연락처");
-      if (!val("f-area")) missing.push("관심 구역 또는 물건 주소");
-      if (!val("f-service")) missing.push("희망 서비스");
-      var consent = document.getElementById("f-consent");
-      if (missing.length || !consent.checked) {
-        var msg = missing.length ? missing.join(", ") + " 항목을 입력해 주세요." : "";
-        if (!consent.checked) msg += (msg ? " " : "") + "개인정보 수집·이용에 동의해 주세요.";
-        err.textContent = msg;
-        err.hidden = false;
-        return;
-      }
-      err.hidden = true;
-      var today = new Date();
-      var stamp = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
-      var lines = [
-        "[쌤태리부동산컨설팅 상담 신청]",
-        "성함: " + val("f-name"),
-        "연락처: " + val("f-phone"),
-        "관심 구역·물건: " + val("f-area"),
-        "희망 서비스: " + val("f-service"),
-        "투입 가능 자기자금: " + (val("f-budget") || "선택 안 함"),
-        "세대 보유 주택 수: " + (val("f-homes") || "선택 안 함"),
-        "투자 목적: " + (val("f-purpose") || "선택 안 함"),
-        "확인하고 싶은 내용: " + (val("f-message") || "-"),
-        "개인정보 수집·이용 동의: 예",
-        "작성일: " + stamp
-      ];
-      var panel = document.getElementById("result-panel");
-      var out = document.getElementById("result-text");
-      out.value = lines.join("\n");
-      panel.hidden = false;
-      document.getElementById("copy-status").textContent = "";
-      panel.scrollIntoView({ block: "nearest" });
-    });
-  }
-  var copyBtn = document.getElementById("copy-btn");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      var out = document.getElementById("result-text");
-      var status = document.getElementById("copy-status");
-      function fallback() { out.focus(); out.select(); status.textContent = "내용을 선택했습니다. 복사해 주세요."; }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(out.value).then(function () { status.textContent = "복사했습니다."; }, fallback);
-      } else {
-        fallback();
-      }
-    });
-  }
-})();
-</script>
+<script src="/assets/js/icons.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/home.js"></script>
 </body>
 </html>

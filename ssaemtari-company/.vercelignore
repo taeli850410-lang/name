@@ -1,0 +1,5 @@
+docs/
+tools/
+_작업정리/
+*.md
+!README.md

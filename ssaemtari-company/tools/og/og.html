@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--bg)}
+  .og{position:relative;width:1200px;height:630px;padding:72px 72px;box-sizing:border-box}
+  .og::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 60% 80% at 75% 45%,#000 30%,transparent 75%)}
+  .art{position:absolute;right:-30px;top:40px;width:620px}
+  .fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,243,248,.96) 0%,rgba(243,243,248,.7) 40%,rgba(243,243,248,0) 62%)}
+  .copy{position:relative;display:grid;gap:22px;max-width:640px}
+  h1{font-size:60px;line-height:1.2;font-weight:800;letter-spacing:-.035em;margin:0}
+  p{font-size:24px;color:var(--muted);margin:0;line-height:1.5}
+  .og-brand{position:absolute;left:72px;bottom:60px;font-size:24px;font-weight:750;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+  .og-brand img{width:40px;height:40px}
+  .eyebrow{font-size:16px}
+</style></head>
+<body><div class="og">
+  <img class="art" src="/assets/img/__ART__.webp" alt="">
+  <div class="fade"></div>
+  <div class="copy">
+    <span class="eyebrow">__EYEBROW__</span>
+    <h1>__TITLE__</h1>
+    <p>__DESC__</p>
+  </div>
+  <div class="og-brand"><img src="/favicon.svg" alt="">쌤태리부동산컨설팅</div>
+</div></body></html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://name-ssaemtari-company.vercel.app/sitemap.xml

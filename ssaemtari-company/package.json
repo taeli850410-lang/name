@@ -1,0 +1,14 @@
+{
+  "name": "ssaemtari-homepage",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "쌤태리부동산컨설팅 홈페이지 — 정적 사이트 + Vercel 함수(상담 신청 접수)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vercel dev",
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "deploy": "vercel deploy --prod"
+  }
+}

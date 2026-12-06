@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>랜딩페이지 vs 홈페이지 — 공인중개사 가이드 | 쌤태리부동산컨설팅</title>
+<meta name="description" content="공인중개사 기준으로 다시 본 랜딩페이지와 홈페이지. 고객이 연락을 망설이는 이유, 재개발 매수 검토자용 랜딩 문안, 첫 연락 문자, 웹 제작 패키지 읽는 법, 제작 업체 견적 질문 11개.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="랜딩페이지 vs 홈페이지 — 공인중개사 가이드">
+<meta property="og:description" content="고객의 질문은 하나입니다. 이 사람한테 연락해도 괜찮을까? 연락하면 무슨 일이 생기지?">
+<!--
+  출처: 랜딩vs홈페이지_중개사가이드_20261130.zip 의 01~05 (06 내부용 문서는 넣지 않음)
+  ref/ 이미지 2장은 제작사 자료라 싣지 않고 항목만 표로 옮겼다.
+  공통 스타일은 홈페이지 index.html 의 <style> 에서 복사했다. 홈 디자인을 바꾸면 여기도 맞춘다.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,arrow_forward,check,check_circle,close,content_copy,description,info,lightbulb,policy,remove,school,sms,warning&display=block">
+<style>
+/* Layout: 감사 메모 — 1280px 그리드 위에 가는 선으로 나눈 흰 카드가 #F8FAFC 바탕에 놓이고, 숫자는 고정폭으로 정렬한다 */
+:root {
+  color-scheme: light;
+  --canvas: #F8FAFC;
+  --card: #FFFFFF;
+  --muted-bg: #F1F5F9;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --navy: #0F2537;
+  --navy-deep: #000F1D;
+  --slate: #334E68;
+  --gold: #C59B27;
+  --gold-wash: rgba(197, 155, 39, 0.24);
+  --text: #0F172A;
+  --text-sub: #43474C;
+  --text-muted: #64748B;
+  --on-navy: #FFFFFF;
+  --on-navy-muted: #B3C9E0;
+  --navy-line: #2E4963;
+  --alert: #B91C1C;
+  --alert-bg: #FEF2F2;
+  --alert-line: #F87171;
+  --review: #B45309;
+  --review-bg: #FFFBEB;
+  --review-line: #FCD34D;
+  --verified: #0F766E;
+  --verified-bg: #F0FDFA;
+  --verified-line: #99F6E4;
+  --mark-ok: #10B981;
+  --mark-no: #DC2626;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --hover-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.05);
+  --font-sans: "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans KR", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --r-sm: 4px;
+  --r-lg: 8px;
+  --gutter: 1.5rem;
+  --margin: 3rem;
+}
+@media (max-width: 767px) { :root { --gutter: 1rem; --margin: 1.25rem; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0; background: var(--canvas); color: var(--text);
+  font-family: var(--font-sans); font-size: 15px; line-height: 24px; letter-spacing: -0.015em;
+  word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+.container { max-width: 1280px; margin-inline: auto; padding-inline: var(--margin); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+/* Icons (Material Symbols) */
+.ms {
+  font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 20px;
+  line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap;
+  direction: ltr; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased;
+  width: 1em; overflow: hidden; flex: none;
+}
+.ms.ok { color: var(--mark-ok); }
+.ms.no { color: var(--mark-no); }
+
+/* Type scale (DESIGN.md) */
+.h-xl { font-size: 40px; line-height: 52px; font-weight: 700; letter-spacing: -0.03em; color: var(--navy); text-wrap: balance; }
+.h-lg { font-size: 32px; line-height: 42px; font-weight: 700; letter-spacing: -0.025em; color: var(--navy); text-wrap: balance; }
+.h-md { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--navy); text-wrap: balance; }
+.h-sm { font-size: 20px; line-height: 28px; font-weight: 600; color: var(--navy); text-wrap: balance; }
+.body-lg { font-size: 18px; line-height: 28px; }
+.body-sm { font-size: 13px; line-height: 20px; }
+.label-md { font-size: 14px; line-height: 20px; font-weight: 600; }
+.label-sm { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-muted); }
+.text-sub { color: var(--text-sub); }
+.text-muted { color: var(--text-muted); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+@media (max-width: 767px) {
+  .h-xl { font-size: 30px; line-height: 38px; }
+  .h-lg { font-size: 24px; line-height: 32px; }
+}
+
+/* Tags (no pills: 4px) */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--r-sm);
+  font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0;
+  border: 1px solid var(--line-strong); background: var(--muted-bg); color: var(--slate); white-space: nowrap;
+}
+.tag-alert { background: var(--alert-bg); color: var(--alert); border-color: var(--alert-line); }
+.tag-review { background: var(--review-bg); color: var(--review); border-color: var(--review-line); }
+.tag-verified { background: var(--verified-bg); color: var(--verified); border-color: var(--verified-line); }
+.tag-navy { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.tbd { display: inline-block; padding: 0 6px; border-radius: var(--r-sm); background: var(--review-bg); color: var(--review); border: 1px solid var(--review-line); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; }
+mark.flag { background: var(--review-bg); color: var(--review); border: 1px solid var(--review-line); border-radius: var(--r-sm); padding: 0 4px; font-weight: 600; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 24px;
+  border-radius: var(--r-sm); border: 1px solid transparent; font: 600 14px/20px var(--font-sans); letter-spacing: -0.01em;
+  text-decoration: none; cursor: pointer; transition: background-color .15s, filter .15s, border-color .15s;
+}
+.btn-primary { background: var(--navy); color: var(--on-navy); }
+.btn-primary:hover { filter: brightness(1.25); }
+.btn-secondary { background: var(--card); color: var(--navy); border-color: var(--line-strong); }
+.btn-secondary:hover { background: var(--muted-bg); }
+.btn-accent { background: var(--gold); color: var(--navy); font-weight: 700; }
+.btn-accent:hover { filter: brightness(1.06); }
+.btn-block { width: 100%; }
+.btn-sm { min-height: 40px; padding: 8px 16px; }
+
+/* Cards, callouts, tables */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.card-hover { transition: border-color .15s, box-shadow .15s; }
+.card-hover:hover { border-color: var(--slate); box-shadow: var(--hover-shadow); }
+.memo { background: var(--canvas); border: 1px solid var(--line); border-left: 3px solid var(--navy); border-radius: var(--r-sm); padding: 20px 24px; }
+.memo-alert { border-left-color: var(--mark-no); }
+.memo-caution { border-left-color: var(--gold); }
+.memo-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; min-width: 640px; }
+.data-table th { background: var(--muted-bg); color: var(--slate); font-size: 12px; line-height: 16px; font-weight: 600; text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.data-table td { padding: 12px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+.data-table th + th, .data-table td + td { border-left: 1px solid var(--line); }
+.data-table .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+
+/* Sections */
+.section { padding-block: 80px; border-top: 1px solid var(--line); }
+.section-card { background: var(--card); }
+.section-canvas { background: var(--canvas); }
+.section-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 16px 48px; align-items: end; margin-bottom: 40px; }
+.section-head .eyebrow { margin-bottom: 8px; display: block; }
+.section-head p { color: var(--text-sub); max-width: 60ch; }
+@media (max-width: 900px) { .section-head { grid-template-columns: minmax(0, 1fr); } .section { padding-block: 56px; } }
+
+/* Header */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.site-header .container { min-height: 72px; display: flex; align-items: center; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+.brand-mark { width: 40px; height: 40px; flex: none; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name { display: flex; align-items: baseline; gap: 6px; font-size: 18px; line-height: 26px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; white-space: nowrap; }
+.brand-est { font-family: var(--font-mono); font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: var(--r-sm); background: var(--muted-bg); color: var(--text-muted); letter-spacing: 0; }
+.brand-en { font-family: var(--font-mono); font-size: 10px; line-height: 14px; letter-spacing: 0.08em; color: var(--text-muted); white-space: nowrap; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a { padding: 8px 12px; border-radius: var(--r-sm); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-sub); text-decoration: none; white-space: nowrap; }
+.nav a:hover { color: var(--text); background: var(--muted-bg); }
+.header-cta { margin-left: 8px; flex: none; }
+@media (max-width: 1180px) { .nav { display: none; } .header-cta { margin-left: auto; } }
+@media (max-width: 560px) { .brand-en, .brand-est { display: none; } .brand-name { font-size: 16px; } .header-cta { padding-inline: 12px; } }
+
+/* Hero */
+.hero { background: var(--canvas); padding-block: 32px 72px; }
+.micro-notice { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--slate); letter-spacing: 0; }
+.micro-notice .ms { font-size: 16px; color: var(--verified); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: center; margin-top: 32px; }
+.hero-copy { display: grid; gap: 24px; }
+.hero-copy .eyebrow { color: var(--slate); }
+.hl { background: linear-gradient(transparent 62%, var(--gold-wash) 0); }
+.hero-lead { color: var(--text-sub); max-width: 58ch; }
+.kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.kpi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); }
+.kpi .ms { grid-row: span 2; color: var(--slate); margin-top: 2px; }
+.kpi b { font-size: 14px; line-height: 20px; color: var(--navy); }
+.kpi span:last-child { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.boundary { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 20px; color: var(--text-sub); padding: 12px 14px; border-left: 3px solid var(--navy); background: var(--card); border-radius: var(--r-sm); }
+.boundary .ms { font-size: 18px; color: var(--navy); margin-top: 1px; }
+
+/* Services */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); }
+.service-card { padding: 28px; display: grid; gap: 14px; align-content: start; }
+.service-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.check-list { display: grid; gap: 8px; font-size: 14px; line-height: 22px; color: var(--text-sub); }
+.check-list li { display: flex; gap: 8px; align-items: flex-start; }
+.check-list .ms { font-size: 18px; margin-top: 2px; }
+.check-list b { color: var(--navy); font-weight: 600; margin-right: 4px; }
+.service-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); margin-top: 4px; }
+.price-inline { font-size: 18px; line-height: 24px; font-weight: 700; color: var(--navy); }
+.link-arrow { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--navy); text-decoration: none; }
+.link-arrow:hover { text-decoration: underline; }
+.link-arrow .ms { font-size: 18px; }
+.subhead { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin: 48px 0 16px; }
+.subhead p { color: var(--text-sub); max-width: 60ch; font-size: 14px; }
+.edu-band { margin-top: 48px; background: var(--navy); color: var(--on-navy); border-radius: var(--r-lg); padding: 28px; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) auto; gap: 24px 32px; align-items: center; }
+.edu-band .eyebrow { color: var(--on-navy-muted); }
+.edu-band h3 { color: var(--on-navy); margin-top: 6px; }
+.edu-band p.note { color: var(--on-navy-muted); font-size: 13px; line-height: 20px; margin-top: 8px; }
+.edu-list { display: grid; gap: 10px; }
+.edu-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--navy-line); }
+.edu-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.edu-name { font-weight: 600; }
+.edu-meta { font-size: 12px; color: var(--on-navy-muted); text-align: right; }
+.edu-target { grid-column: 1 / -1; font-size: 12px; line-height: 18px; color: var(--on-navy-muted); }
+.edu-range { font-size: 13px; color: var(--on-navy-muted); margin-top: 8px; }
+.edu-side { display: grid; gap: 10px; justify-items: start; }
+@media (max-width: 1023px) { .edu-band { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } .service-card { padding: 22px; } }
+
+/* Footer */
+.site-footer { background: var(--card); border-top: 1px solid var(--line); padding-block: 56px 32px; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr) minmax(0, 1fr); gap: 40px; }
+.footer-grid h3 { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--slate); margin-bottom: 12px; }
+.company-info { display: grid; gap: 6px; font-size: 13px; line-height: 20px; color: var(--text-sub); margin-top: 16px; }
+.company-info div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; }
+.company-info dt { color: var(--text-muted); }
+.footer-links { display: grid; gap: 8px; font-size: 13px; line-height: 20px; }
+.footer-links a { color: var(--text-sub); text-decoration: none; }
+.footer-links a:hover { color: var(--navy); text-decoration: underline; }
+.footer-links .mono { font-size: 11px; color: var(--text-muted); }
+.legal { margin-top: 40px; font-size: 12px; line-height: 20px; color: var(--text-sub); }
+.footer-bottom { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0; }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+/* ===== Guide page ===== */
+h4 { margin: 0; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--slate); text-decoration: none; margin-bottom: 16px; }
+.back-link:hover { color: var(--navy); text-decoration: underline; }
+.back-link .ms { font-size: 18px; }
+.guide-hero { padding-block: 32px 56px; }
+.guide-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: start; margin: 28px 0; }
+.toc { padding-block: 4px; }
+.toc-title { padding: 14px 20px 6px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.toc li + li { border-top: 1px solid var(--line); }
+.toc a { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 14px 20px; text-decoration: none; }
+.toc a:hover { background: var(--canvas); }
+.toc-no { grid-row: 1 / span 2; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--gold); letter-spacing: 0; }
+.toc b { font-size: 15px; line-height: 22px; color: var(--navy); }
+.toc small { grid-column: 2; font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.toc .ms { grid-row: 1 / span 2; grid-column: 3; font-size: 18px; color: var(--text-muted); }
+@media (max-width: 1023px) { .guide-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+.block { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
+.section-head + .block { margin-top: 0; padding-top: 0; border-top: 0; }
+.block > h3 { display: flex; align-items: baseline; gap: 10px; }
+.sub-no { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--gold); min-width: 1.6em; letter-spacing: 0; }
+.lead { max-width: 76ch; line-height: 26px; color: var(--text-sub); }
+.lead b { color: var(--text); }
+.inline-link { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--gold); }
+.inline-link:hover { text-decoration-thickness: 2px; }
+
+.q-compare { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; max-width: 880px; }
+.q-compare div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 14px 18px; background: var(--card); }
+.q-compare div + div { border-top: 1px solid var(--line); }
+.q-compare dt { font-size: 13px; line-height: 22px; font-weight: 600; color: var(--slate); }
+.q-compare dd { font-size: 15px; line-height: 22px; }
+.q-compare .key { background: var(--navy); }
+.q-compare .key dt { color: var(--on-navy-muted); }
+.q-compare .key dd { color: var(--on-navy); font-weight: 700; }
+@media (max-width: 560px) { .q-compare div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; max-width: 1000px; }
+.chain li { display: flex; align-items: center; }
+.chain li:not(:last-child)::after { content: "→"; padding-inline: 10px; color: var(--text-muted); font-family: var(--font-mono); }
+.chain span { padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--card); font-size: 14px; line-height: 20px; }
+.chain .key span { background: var(--navy); border-color: var(--navy); color: var(--on-navy); font-weight: 700; }
+
+.num-list { display: grid; gap: 14px; counter-reset: n; max-width: 900px; }
+.num-list > li { counter-increment: n; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 12px; line-height: 26px; }
+.num-list > li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 0; }
+.num-list b { color: var(--navy); }
+.dot-list { display: grid; gap: 8px; max-width: 900px; line-height: 26px; }
+.dot-list li { display: grid; grid-template-columns: 1em minmax(0, 1fr); gap: 6px; }
+.dot-list li::before { content: "·"; color: var(--slate); font-weight: 700; }
+.dot-list b { color: var(--navy); }
+.law-note { display: inline-flex; margin-left: 6px; vertical-align: 1px; white-space: normal; }
+
+.data-table td b { color: var(--navy); }
+.data-table .key-cell { background: var(--review-bg); }
+.pc-card { padding: 24px; display: grid; gap: 14px; align-content: start; }
+.pc-card h4 { font-size: 17px; line-height: 24px; font-weight: 700; color: var(--navy); }
+.pc-card .label-sm { margin-bottom: -6px; }
+.ms.risk { color: var(--review); }
+
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+@media (max-width: 1023px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .grid-4 { grid-template-columns: minmax(0, 1fr); } }
+.top-card { padding: 24px; display: grid; gap: 10px; align-content: start; }
+.top-card .rank { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; }
+.top-card h4 { font-size: 17px; line-height: 24px; font-weight: 700; color: var(--navy); }
+.top-card p { font-size: 14px; line-height: 22px; color: var(--text-sub); }
+.see-card { padding: 20px; display: grid; gap: 8px; align-content: start; }
+.see-card .mono { font-size: 12px; font-weight: 700; color: var(--gold); }
+.see-card b { font-size: 16px; line-height: 24px; color: var(--navy); }
+
+.flow-chips { display: flex; flex-wrap: wrap; gap: 8px 0; align-items: center; }
+.flow-chips li { display: flex; align-items: center; }
+.flow-chips li:not(:last-child)::after { content: "→"; padding-inline: 8px; color: var(--text-muted); font-family: var(--font-mono); }
+.flow-chips span { padding: 6px 10px; border-radius: var(--r-sm); background: var(--muted-bg); border: 1px solid var(--line); font-size: 13px; line-height: 18px; color: var(--navy); font-weight: 600; }
+
+/* Landing copy mock */
+.wire-stack { display: grid; gap: 12px; max-width: 880px; }
+.wire { padding: 24px 28px; display: grid; gap: 12px; }
+.wire-label { justify-self: start; }
+.wire h3 { font-size: 24px; line-height: 34px; font-weight: 700; color: var(--navy); letter-spacing: -0.025em; text-wrap: balance; }
+.wire p, .wire li { font-size: 15px; line-height: 26px; }
+.wire .cta-row { margin-top: 4px; }
+.fake-btn { pointer-events: none; }
+.wire-foot { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.calc-slot { border: 1px dashed var(--line-strong); border-radius: var(--r-sm); padding: 16px 18px; background: var(--canvas); display: grid; gap: 6px; font-size: 14px; line-height: 22px; color: var(--text-sub); }
+.calc-slot q { color: var(--text); font-weight: 600; }
+.form-spec { border: 1px solid var(--line); border-radius: var(--r-sm); }
+.form-spec div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; padding: 10px 14px; font-size: 14px; line-height: 22px; }
+.form-spec div + div { border-top: 1px solid var(--line); }
+.form-spec dt { font-weight: 600; color: var(--navy); }
+.form-spec dd { color: var(--text-sub); }
+.opt { display: inline-flex; align-items: center; gap: 5px; margin-right: 12px; white-space: nowrap; }
+.opt::before { content: ""; width: 12px; height: 12px; border: 1.5px solid var(--line-strong); border-radius: 50%; flex: none; }
+@media (max-width: 560px) { .form-spec div { grid-template-columns: minmax(0, 1fr); gap: 2px; } .wire { padding: 20px; } }
+.consent-spec { display: grid; gap: 8px; }
+.consent-spec > div { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--canvas); padding: 12px 14px; font-size: 13px; line-height: 20px; color: var(--text-sub); }
+.consent-spec b { color: var(--navy); }
+.consent-spec ul { margin-top: 4px; display: grid; gap: 2px; }
+.consent-spec li::before { content: "· "; color: var(--slate); }
+.result-msg { display: grid; gap: 8px; }
+.result-msg div { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 22px; }
+.result-msg .tag { flex: none; }
+.legal-line { font-size: 13px; line-height: 22px; color: var(--text-sub); }
+
+/* First SMS */
+.sms-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
+@media (max-width: 900px) { .sms-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+.phone { max-width: 460px; background: var(--muted-bg); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 20px; }
+.phone-head { text-align: center; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); margin-bottom: 12px; letter-spacing: 0; }
+.bubble { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 14px 16px; font: 400 14px/23px var(--font-sans); letter-spacing: -0.01em; white-space: pre-wrap; word-break: keep-all; }
+.copy-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.copy-status { font-size: 13px; line-height: 20px; color: var(--verified); }
+
+/* Web package */
+.pkg-table { min-width: 720px; }
+.pkg-table td.c, .pkg-table th.c { text-align: center; }
+.pkg-table .ms { font-size: 18px; }
+.pkg-table .ms.none { color: var(--line-strong); }
+.pkg-table tr.miss td { background: var(--alert-bg); }
+.table-caption { font-size: 12px; line-height: 18px; color: var(--text-muted); margin-top: 8px; max-width: 90ch; }
+
+/* Agency questions */
+.q-list { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); max-width: 900px; }
+.q-list li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 12px; padding: 14px 18px; font-size: 15px; line-height: 24px; }
+.q-list li + li { border-top: 1px solid var(--line); }
+.q-no { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 0; }
+
+.guide-cta { margin-top: 56px; }
+.guide-cta .edu-list li { grid-template-columns: minmax(0, 1fr); }
+.btn-on-navy { background: transparent; color: var(--on-navy); border-color: var(--navy-line); }
+.btn-on-navy:hover { border-color: var(--on-navy-muted); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../" aria-label="쌤태리부동산컨설팅 홈으로">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="4" fill="#0F2537"/>
+        <path d="M8 9h11v9H8zM21 9h11v13H21zM8 20h11v11H8zM21 24h11v7H21z" fill="none" stroke="#2E4963" stroke-width="1.5"/>
+        <path d="M21 24h11v7H21z" fill="rgba(197,155,39,0.35)" stroke="#C59B27" stroke-width="1.8"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">쌤태리부동산컨설팅 <span class="brand-est">EST. 2026</span></span>
+        <span class="brand-en">SSAEMTAERI REAL ESTATE CONSULTING</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="가이드 목차">
+      <a href="#analysis">분석</a>
+      <a href="#landing-copy">랜딩 문안</a>
+      <a href="#first-sms">첫 연락 문자</a>
+      <a href="#web-package">제작 패키지</a>
+      <a href="#agency-questions">업체 질문</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="../../#contact">교육 일정 문의</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero guide-hero" aria-labelledby="guide-title">
+  <div class="container">
+    <a class="back-link" href="../../#education"><span class="ms" aria-hidden="true">arrow_back</span>쌤태리부동산컨설팅 · 공인중개사 실무교육</a>
+    <div><p class="micro-notice"><span class="ms" aria-hidden="true">description</span>공인중개사 실무 자료 · 작성 2026.11.27 · 법령은 게시 전 최신본 확인</p></div>
+    <div class="guide-hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Agent Guide · Landing Page vs Homepage</span>
+        <h1 class="h-xl" id="guide-title">랜딩페이지 vs 홈페이지,<br><span class="hl">공인중개사 기준으로</span> 다시 봅니다</h1>
+        <p class="body-lg hero-lead">"랜딩이냐, 홈페이지냐"는 만드는 사람의 질문입니다. 고객은 다른 걸 묻습니다. <b>"이 사람한테 연락해도 괜찮을까? 연락하면 무슨 일이 생기지?"</b> 이 가이드는 그 질문에서 출발해 페이지 구성, 바로 쓰는 문안, 제작 견적 받는 법까지 정리했습니다.</p>
+      </div>
+      <nav class="card toc" aria-label="이 가이드에 담긴 것">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#analysis"><span class="toc-no">01</span><b>랜딩 vs 홈페이지 분석</b><small>고객의 진짜 고민부터 콘텐츠 아이디어 13개, TOP3까지</small><span class="ms" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a href="#landing-copy"><span class="toc-no">02</span><b>랜딩페이지 문안</b><small>재개발 매수 검토자용, 바로 붙여 쓰는 완성본</small><span class="ms" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a href="#first-sms"><span class="toc-no">03</span><b>첫 연락 문자</b><small>상담 요청을 받은 뒤 보내는 문자, 복사 가능</small><span class="ms" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a href="#web-package"><span class="toc-no">04</span><b>웹 제작 패키지 읽는 법</b><small>기본형 vs 맞춤형을 중개사 기준으로</small><span class="ms" aria-hidden="true">arrow_forward</span></a></li>
+          <li><a href="#agency-questions"><span class="toc-no">05</span><b>제작 업체 견적 질문 11개</b><small>업체에 그대로 보내는 질문, 복사 가능</small><span class="ms" aria-hidden="true">arrow_forward</span></a></li>
+        </ol>
+      </nav>
+    </div>
+    <p class="boundary"><span class="ms" aria-hidden="true">info</span><span>공인중개사 실무교육 참고 자료입니다. 법 조문·고시(공인중개사법 제18조의2, 개인정보보호법 제15조, 정보통신망법 제50조)는 개정될 수 있으니 게시 전에 최신본을 확인하세요. 문안의 <mark class="flag">[대괄호]</mark>는 직접 채울 부분이며, 지킬 수 있는 약속만 적으세요.</span></p>
+  </div>
+</section>
+
+<!-- 01. ANALYSIS -->
+<section class="section section-card" id="analysis" aria-labelledby="analysis-title">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Part 01 · Analysis</span><h2 class="h-lg" id="analysis-title">랜딩페이지 vs 홈페이지 — 공인중개사 기준 분석</h2></div>
+      <p>참고한 글: YELLO WEB 블로그 「랜딩페이지 vs 홈페이지 차이 (매출 기준 완벽 정리)」. 웹 제작사가 사업자에게 제작을 팔려고 쓴 광고 글이라 결론이 "둘 다 만드세요"로 끝납니다. 공인중개사에게 옮기면 질문 자체가 바뀝니다.</p>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">00</span>문제 다시 정의하기</h3>
+      <dl class="q-compare">
+        <div><dt>원문의 질문</dt><dd>"랜딩이냐, 홈페이지냐" <span class="text-muted">(만드는 사람 입장)</span></dd></div>
+        <div><dt>중개사의 질문</dt><dd>"온라인에서 나를 본 고객이 왜 연락을 안 할까?"</dd></div>
+        <div class="key"><dt>고객의 질문</dt><dd>"이 사람한테 연락해도 괜찮을까? 연락하면 무슨 일이 생기지?"</dd></div>
+      </dl>
+      <p class="label-sm">사용한 사고방식: 문제 재정의 + 고객 심리</p>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">01</span>고객의 진짜 고민</h3>
+      <p class="lead">페이지에 들어오는 사람은 매수 검토자, 매도 의뢰인, 임대인·임차인입니다. 이들의 질문을 Why로 파고들면 이렇게 내려갑니다.</p>
+      <ol class="chain" aria-label="고객 질문이 깊어지는 순서">
+        <li><span>"이 매물 괜찮나요?"</span></li>
+        <li><span>지금 사도 되나?</span></li>
+        <li><span>매매가 말고 얼마가 더 드나?</span></li>
+        <li><span>이 중개사는 내 편인가, 팔려는 사람인가?</span></li>
+        <li class="key"><span>연락처를 남기면 영업 전화가 쏟아지는 건 아닐까?</span></li>
+      </ol>
+      <p class="lead">고객은 랜딩페이지와 홈페이지를 구분하지 않습니다. 두 가지만 봅니다.</p>
+      <ul class="dot-list">
+        <li><span>여기서 내 질문의 답을 얻을 수 있나?</span></li>
+        <li><span>부담 없이 다음 단계로 갈 수 있나?</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">02</span>핵심 결론</h3>
+      <ol class="num-list">
+        <li><span><b>"광고는 랜딩, 검색은 홈" 공식은 저관여·소액 구매에서 잘 맞습니다.</b> 부동산은 수억 원짜리 거래입니다. 고객은 몇 주에서 몇 달 고민하고 중개사 여러 곳을 비교합니다. 그래서 랜딩을 본 뒤 <b>사무소 이름을 검색해 확인하고 나서 연락하는 경우가 많습니다.</b> 두 페이지는 따로 있는 게 아니라 고객의 한 경로 안에 같이 있습니다.</span></li>
+        <li><span>그래서 중개사에게 맞는 답은 "둘 중 하나"가 아닙니다. <b>고객 상황별 입구(랜딩) 여러 개 + 확인하는 창구(홈) 하나를 서로 연결하는 것</b>입니다.</span></li>
+        <li><span>문의율을 가르는 것은 상담 버튼 개수가 아닙니다. <b>연락하면 무슨 일이 생기는지 고객이 미리 알 수 있느냐</b>입니다.</span></li>
+        <li><span>1인 사무소라면 꼭 둘 다 새로 만들 필요는 없습니다. 네이버 플레이스·블로그·유튜브가 이미 '홈' 역할을 하고 있다면 <b>상황별 랜딩 1개부터</b> 시작해도 됩니다.</span></li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">03</span>고객(과 중개사)이 놓치는 포인트</h3>
+      <ol class="num-list">
+        <li><span><b>"메뉴를 빼라"를 "사무소 정보도 빼라"로 오해하는 것.</b> 공인중개사법 제18조의2에 따라 중개대상물 표시·광고에는 사무소 명칭·소재지·연락처·등록번호·개업공인중개사 성명(법인은 대표자)을 적어야 합니다. 중개보조원은 적으면 안 됩니다. 매물이 하나라도 실리면 인터넷 광고 명시사항이 추가로 붙습니다(면적·가격·종류·거래형태·총층수·사용승인일·방향·방/욕실·입주가능일·주차·관리비 등). <span class="tag tag-review law-note"><span class="ms" aria-hidden="true">warning</span>세부 항목과 과태료는 개정될 수 있으니 게시 전에 국토부 고시 최신본을 확인하세요</span></span></li>
+        <li><span><b>상담 버튼을 여러 번 넣는 것이 부동산에서는 역효과일 수 있습니다.</b> 고객이 가장 두려워하는 건 영업 전화입니다. 버튼 수보다 <b>연락 방식(문자만/전화/카톡), 연락 시간, 연락 횟수를 고객이 고르게 하는 것</b>이 효과가 큽니다.</span></li>
+        <li><span><b>매물 갱신.</b> 거래가 끝난 매물이 남아 있으면 고객은 미끼매물로 읽습니다. 거래가 끝났거나 없는 매물을 광고하면 부당 표시·광고에 해당할 수 있습니다.</span></li>
+        <li><span><b>상담 동의와 광고 수신 동의는 별개입니다.</b> 상담 폼 동의만 받고 광고 문자를 보내면 정보통신망법 문제가 됩니다. 개인정보 동의서에는 목적·항목·보유기간·거부권 네 가지를 고지해야 합니다(개인정보보호법 제15조).</span></li>
+        <li><span><b>기준은 '문의 수'가 아니라 '좋은 문의 수'입니다.</b> "급매 리스트 무료" 같은 미끼로 받은 연락처는 계약으로 잘 이어지지 않고 신뢰만 깎습니다.</span></li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">04</span>반드시 비교할 기준</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">기준</th><th scope="col">랜딩이 맞을 때</th><th scope="col">홈이 맞을 때</th></tr></thead>
+          <tbody>
+            <tr><td><b>들어오는 길</b></td><td>광고, 쇼츠·카드뉴스 링크</td><td>이름 검색, 소개, 재방문</td></tr>
+            <tr><td><b>고객 상황</b></td><td>하나 (예: ○○구역 매수 검토)</td><td>여럿 섞임 (매수·매도·임대)</td></tr>
+            <tr><td><b>고객이 아는 정도</b></td><td>원하는 게 분명함</td><td>아직 탐색 중</td></tr>
+            <tr><td><b>수명</b></td><td>캠페인이 끝나면 내림</td><td>상시 갱신</td></tr>
+            <tr><td><b>성과 지표</b></td><td>신청률, 신청 → 실제 상담 비율</td><td>재방문, 이름 검색량, "홈페이지 보고 왔다"는 상담</td></tr>
+            <tr><td><b>법정 표시사항</b></td><td class="key-cell"><b>둘 다 똑같이 필요</b></td><td class="key-cell"><b>둘 다 똑같이 필요</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">05</span>장점과 위험요소</h3>
+      <div class="grid-2">
+        <article class="card pc-card">
+          <h4>랜딩</h4>
+          <p class="label-sm">장점</p>
+          <ul class="check-list">
+            <li><span class="ms ok" aria-hidden="true">check_circle</span><span>고민 하나에 집중하고, 광고 성과를 재기 쉽고, 여러 개를 빨리 만들 수 있습니다.</span></li>
+          </ul>
+          <p class="label-sm">위험</p>
+          <ul class="check-list">
+            <li><span class="ms risk" aria-hidden="true">warning</span><span>"확정·보장" 같은 과장 문구의 유혹, 사무소 정보 누락, 캠페인이 끝난 페이지 방치, 미끼로 받은 연락처.</span></li>
+          </ul>
+        </article>
+        <article class="card pc-card">
+          <h4>홈</h4>
+          <p class="label-sm">장점</p>
+          <ul class="check-list">
+            <li><span class="ms ok" aria-hidden="true">check_circle</span><span>고객이 확인하러 오는 창구가 되고, 매물·자료가 쌓이며, 플랫폼 의존을 줄입니다.</span></li>
+          </ul>
+          <p class="label-sm">위험</p>
+          <ul class="check-list">
+            <li><span class="ms risk" aria-hidden="true">warning</span><span>정보만 늘어놓고 다음 행동이 없는 것, 매물 미갱신, 관리 비용.</span></li>
+          </ul>
+        </article>
+      </div>
+      <div class="memo memo-caution">
+        <p class="memo-title"><span class="ms" aria-hidden="true">warning</span>공통</p>
+        <p>운영하지 않는 페이지는 없느니만 못합니다. 갱신일이 1년 전이면 고객은 "영업 안 하는 곳"으로 읽습니다.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">06</span>전문가 인사이트</h3>
+      <ul class="dot-list">
+        <li><span><b>"랜딩 = 매출, 홈 = 신뢰"는 부동산에서 반만 맞습니다.</b> 랜딩도 신뢰를 주지 못하면 문의가 오지 않습니다. 부동산 랜딩에서 문의를 만드는 장치는 <b>연락처를 받기 전에 먼저 주는 것</b>입니다. 계산기, 확인할 서류 목록, 구역 1장 브리핑이 그것입니다.</span></li>
+        <li><span><b>"우리가 하지 않는 것"을 적으면 신뢰가 올라갑니다.</b> 확정 표현을 쓰지 않는다, 손실 가능성을 함께 설명한다, 원치 않으면 다시 연락하지 않는다.</span></li>
+        <li><span><b>버튼 문구에서 부담을 낮춥니다.</b> "상담 신청" 대신 "내 예산으로 계산해 보기", "확인할 서류 목록 받기"처럼 씁니다.</span></li>
+        <li><span><b>광고 문구와 랜딩 첫 문장을 맞춥니다.</b> "한남 재개발" 광고를 누른 사람이 사무소 소개 화면부터 보면 나갑니다.</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">07</span>콘텐츠 아이디어 13개</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">#</th><th scope="col">주제</th><th scope="col">매체</th><th scope="col">이어지는 곳</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>중개사무소에 연락처 남기기 전 확인할 5가지 (등록 여부 조회·표시사항·연락 방식) <span class="tag tag-navy">TOP 3</span></td><td>카드뉴스</td><td>홈</td></tr>
+            <tr><td class="num">2</td><td>광고에 반드시 있어야 할 표시사항 12개 (허위매물 거르는 법)</td><td>블로그</td><td>홈</td></tr>
+            <tr><td class="num">3</td><td>재개발 매물 문의 전 준비할 숫자 3개: 총예산·대출 계획·보유 가능 기간 <span class="tag tag-navy">TOP 2</span></td><td>쇼츠</td><td>랜딩</td></tr>
+            <tr><td class="num">4</td><td>추정감정가·분담금 셀프 계산 (가정값 명시) <span class="tag tag-navy">TOP 2</span></td><td>랜딩 도구</td><td>랜딩</td></tr>
+            <tr><td class="num">5</td><td>초기투자금이 클수록 예상 수익률이 낮아지는 구조 (내 매물 데이터, 가정치 명시)</td><td>유튜브 롱폼</td><td>랜딩</td></tr>
+            <tr><td class="num">6</td><td>상담 신청하면 실제로 무슨 일이 생기나요? (절차 공개) <span class="tag tag-navy">TOP 1</span></td><td>쇼츠, 랜딩 섹션</td><td>랜딩</td></tr>
+            <tr><td class="num">7</td><td>같은 구역 안에서 매물 고르는 기준: 대지지분·감정가·분담금</td><td>블로그</td><td>홈</td></tr>
+            <tr><td class="num">8</td><td>매도 전에 알아둘 실거래가·호가·감정가의 차이</td><td>카드뉴스</td><td>매도인 랜딩</td></tr>
+            <tr><td class="num">9</td><td>전세 계약 전 등기부에서 볼 3곳</td><td>카드뉴스</td><td>임차인 랜딩</td></tr>
+            <tr><td class="num">10</td><td>저희가 권하지 않는 매물 유형</td><td>블로그</td><td>홈</td></tr>
+            <tr><td class="num">11</td><td>관리처분 전에 "확정"이라는 말을 들으면 물어볼 질문 3개</td><td>쇼츠</td><td>랜딩</td></tr>
+            <tr><td class="num">12</td><td>구역 1장 브리핑: 사업 단계·위험요인·확인할 서류</td><td>상담자료 PDF</td><td>상담</td></tr>
+            <tr><td class="num">13</td><td>"문자로만 상담받기" 안내</td><td>카카오톡</td><td>상담</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">08</span>TOP3</h3>
+      <div class="grid-3">
+        <article class="card top-card">
+          <span class="rank">TOP 1 · #6</span>
+          <h4>상담하면 무슨 일이 생기나</h4>
+          <p>문의를 막는 두려움을 정면으로 풉니다. 그대로 랜딩 한 섹션이 됩니다.</p>
+        </article>
+        <article class="card top-card">
+          <span class="rank">TOP 2 · #3 + #4</span>
+          <h4>준비할 숫자 3개와 셀프 계산</h4>
+          <p>연락처를 받기 전에 먼저 주는 가치입니다. 예산이 정리된 고객이 들어와 문의의 질이 올라갑니다.</p>
+        </article>
+        <article class="card top-card">
+          <span class="rank">TOP 3 · #1</span>
+          <h4>연락처 남기기 전 확인할 5가지</h4>
+          <p>중개사가 "나를 검증하라"고 말하는 콘텐츠라 광고로 읽히지 않고 공유도 잘 됩니다.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">09</span>고객이 바로 이해할 구성</h3>
+      <div class="grid-2">
+        <article class="card pc-card">
+          <h4>랜딩 (상황 하나)</h4>
+          <ol class="flow-chips" aria-label="랜딩 섹션 순서">
+            <li><span>첫 화면 질문</span></li>
+            <li><span>이런 분께</span></li>
+            <li><span>먼저 알아야 할 것</span></li>
+            <li><span>계산해 보기</span></li>
+            <li><span>상담 절차</span></li>
+            <li><span>하지 않는 것</span></li>
+            <li><span>폼</span></li>
+            <li><span>법정 표시사항</span></li>
+          </ol>
+          <a class="link-arrow" href="#landing-copy">완성 문안 보기 (Part 02)<span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </article>
+        <article class="card pc-card">
+          <h4>홈 (확인 창구)</h4>
+          <ul class="dot-list">
+            <li><span>누구를 돕는지 한 줄</span></li>
+            <li><span>상황별 입구 4개(매수 / 매도 / 임대·임차 / 아직 탐색): 각 랜딩으로 연결</span></li>
+            <li><span>매물 대장: 갱신일을 적고, 거래가 끝나면 바로 내림</span></li>
+            <li><span>판단 도구: 계산기·체크리스트·브리핑</span></li>
+            <li><span>중개사 소개: 경력 자랑보다 "어떻게 돕는지, 무엇을 하지 않는지"</span></li>
+            <li><span>하단 법정 정보</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">10</span>자연스러운 상담 연결방법</h3>
+      <ul class="dot-list">
+        <li><span>폼은 최소한으로 받습니다: 이름(호칭 가능) · 연락처 · <b>연락 방식</b> · 상황 1개 · 예산대(선택).</span></li>
+        <li><span>제출 뒤에는 다음에 일어날 일을 보여 줍니다. <b>전송이 실패하면 실패했다고 말하고</b> 대표번호를 안내합니다.</span></li>
+        <li><span>첫 연락은 전화보다 문자로 하고, 거절하는 방법도 같이 알려 줍니다. <a class="inline-link" href="#first-sms">문안 보기 (Part 03)</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 02. LANDING COPY -->
+<section class="section section-canvas" id="landing-copy" aria-labelledby="landing-title">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Part 02 · Landing Copy</span><h2 class="h-lg" id="landing-title">랜딩페이지 문안 — 재개발 매수 검토자용</h2></div>
+      <p>바로 붙여 쓰는 완성본입니다. 위에서 아래로 실제 페이지 순서대로 놓았고, <mark class="flag">[대괄호]</mark>는 직접 채울 부분입니다.</p>
+    </div>
+
+    <div class="wire-stack">
+      <div class="memo memo-caution">
+        <p class="memo-title"><span class="ms" aria-hidden="true">warning</span>쓰기 전에</p>
+        <ul class="dot-list">
+          <li><span>연락 시간처럼 <b>지킬 수 있는 약속만</b> 적으세요.</span></li>
+          <li><span>문안에 "확정·보장·안전권" 같은 표현을 새로 넣지 마세요(부당 표시·광고 위험). "하지 않는다"는 부정문으로만 씁니다.</span></li>
+        </ul>
+      </div>
+
+      <article class="card wire" aria-label="첫 화면">
+        <span class="tag wire-label">첫 화면</span>
+        <h3><mark class="flag">[구역명]</mark> 재개발 매물, 사기 전에 내 돈으로 감당되는지부터 계산해 보세요</h3>
+        <p class="text-sub">매매가만 보면 놓칩니다. 분담금과 취득·부대비용까지 더한 '총 들어가는 돈'을 먼저 확인하세요.</p>
+        <div class="cta-row">
+          <span class="btn btn-primary fake-btn">내 예산으로 계산해 보기</span>
+          <span class="btn btn-secondary fake-btn">문자로 자료만 받기</span>
+        </div>
+        <p class="wire-foot">이 페이지의 금액은 모두 추정치이며 투자 권유가 아닙니다.</p>
+      </article>
+
+      <article class="card wire" aria-label="이런 분께">
+        <span class="tag wire-label">이런 분께</span>
+        <ul class="dot-list">
+          <li><span><mark class="flag">[구역명]</mark> 매물 2~3개를 놓고 비교 중인 분</span></li>
+          <li><span>매매가 말고 얼마가 더 드는지 모르는 분</span></li>
+          <li><span>지금 들어가도 되는 단계인지 궁금한 분</span></li>
+        </ul>
+      </article>
+
+      <article class="card wire" aria-label="먼저 알아야 할 것 3가지">
+        <span class="tag wire-label">먼저 알아야 할 것 3가지</span>
+        <ol class="num-list">
+          <li><span>관리처분계획 인가 전에는 평형 배정도 분담금도 정해지지 않았습니다. 지금 듣는 숫자는 모두 추정입니다.</span></li>
+          <li><span>총 들어가는 돈 = 매매가 + 예상 분담금 + 취득·부대비용입니다. 매매가가 싸도 분담금이 크면 더 비쌉니다.</span></li>
+          <li><span>원금 손실 가능성이 있습니다. 사업 지연이나 비례율·분양가 변동에 따라 결과가 크게 달라집니다.</span></li>
+        </ol>
+      </article>
+
+      <article class="card wire" aria-label="계산해 보기">
+        <span class="tag wire-label">계산해 보기</span>
+        <div class="calc-slot">
+          <span>(계산기 자리) 매매가 · 대지지분 · 공시지가 · 조합원분양가를 넣으면 총 들어가는 돈을 보여 줍니다.</span>
+          <q>가정값을 바꾸면 결과가 바뀝니다. 실제 감정평가나 분담금이 아닙니다.</q>
+        </div>
+        <a class="link-arrow" href="../../#stress-test">계산기 예시: 쌤태리 투자비 계산기<span class="ms" aria-hidden="true">arrow_forward</span></a>
+      </article>
+
+      <article class="card wire" aria-label="상담하면 이렇게 진행됩니다">
+        <span class="tag wire-label">상담하면 이렇게 진행됩니다</span>
+        <ol class="num-list">
+          <li><span>남겨 주신 방법(문자·전화·카톡)으로 <mark class="flag">[영업일 1일 이내]</mark> 한 번 연락드립니다.</span></li>
+          <li><span>예산·대출 계획·보유 기간을 여쭙고, <b>맞는 매물과 맞지 않는 매물을 함께</b> 말씀드립니다.</span></li>
+          <li><span>매물마다 확인할 서류(등기부·건축물대장·조합 자료) 목록을 드립니다.</span></li>
+        </ol>
+        <p><b>원치 않으시면 다시 연락드리지 않습니다.</b></p>
+      </article>
+
+      <article class="card wire" aria-label="저희가 하지 않는 것">
+        <span class="tag wire-label">저희가 하지 않는 것</span>
+        <ul class="check-list">
+          <li><span class="ms no" aria-hidden="true">close</span><span>"확정"이나 "보장" 같은 말로 결정을 재촉하지 않습니다.</span></li>
+          <li><span class="ms no" aria-hidden="true">close</span><span>충분히 검토하시기 전에 가계약금 입금을 권하지 않습니다.</span></li>
+          <li><span class="ms no" aria-hidden="true">close</span><span>동의 없이 광고 문자를 보내지 않습니다.</span></li>
+        </ul>
+      </article>
+
+      <article class="card wire" aria-label="상담 요청 폼">
+        <span class="tag wire-label">상담 요청 폼</span>
+        <dl class="form-spec">
+          <div><dt>이름</dt><dd>호칭 가능</dd></div>
+          <div><dt>연락처</dt><dd>&nbsp;</dd></div>
+          <div><dt>연락 방식</dt><dd><span class="opt">문자만</span><span class="opt">전화</span><span class="opt">카카오톡</span></dd></div>
+          <div><dt>연락 가능 시간</dt><dd>&nbsp;</dd></div>
+          <div><dt>상황</dt><dd><span class="opt">매수 검토</span><span class="opt">보유 중(매도 고민)</span><span class="opt">아직 알아보는 중</span></dd></div>
+          <div><dt>예산대 <span class="text-muted">(선택)</span></dt><dd>생각하는 예산대</dd></div>
+        </dl>
+        <div class="consent-spec">
+          <div>
+            <b>[필수] 개인정보 수집·이용 동의</b>
+            <ul>
+              <li>목적: 상담 회신</li>
+              <li>항목: 이름, 연락처, 상담 내용</li>
+              <li>보유기간: 상담 종료 후 <mark class="flag">[N개월]</mark></li>
+              <li>동의를 거부할 수 있으나, 거부하시면 상담 회신이 어렵습니다.</li>
+            </ul>
+          </div>
+          <div><b>[선택] 매물·시장 소식 수신 동의(문자·카카오톡)</b> — 언제든 거부할 수 있습니다.</div>
+        </div>
+        <div class="cta-row"><span class="btn btn-primary fake-btn">상담 요청 보내기</span></div>
+        <div class="result-msg">
+          <div><span class="tag tag-verified">전송 성공</span><span>"접수됐습니다. <mark class="flag">[시간]</mark> 안에 <mark class="flag">[방식]</mark>으로 연락드립니다."</span></div>
+          <div><span class="tag tag-alert">전송 실패</span><span>"전송되지 않았습니다. <mark class="flag">[대표번호]</mark>로 연락 주세요."</span></div>
+        </div>
+      </article>
+
+      <article class="card wire" aria-label="하단 고정">
+        <span class="tag wire-label">하단 고정</span>
+        <p class="legal-line"><mark class="flag">[중개사무소 명칭]</mark> · <mark class="flag">[소재지]</mark> · <mark class="flag">[연락처]</mark> · 등록번호 <mark class="flag">[등록번호]</mark> · 대표 공인중개사 <mark class="flag">[성명]</mark> · <mark class="flag">[개인정보처리방침 링크]</mark></p>
+        <p class="wire-foot">이 페이지의 금액은 추정치이며 투자 권유가 아닙니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 03. FIRST SMS -->
+<section class="section section-card" id="first-sms" aria-labelledby="sms-title">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Part 03 · First Contact</span><h2 class="h-lg" id="sms-title">첫 연락 문자 — 상담 요청을 받은 뒤 보내는 문자</h2></div>
+      <p>전화보다 문자로 먼저 연락하고, 거절하는 방법도 같이 알려 줍니다. <mark class="flag">[대괄호]</mark>는 직접 채우세요.</p>
+    </div>
+    <div class="sms-grid">
+      <div>
+        <div class="phone">
+          <p class="phone-head">문자 메시지</p>
+<pre class="bubble" id="sms-text">안녕하세요, <mark class="flag">[중개사무소명]</mark> 공인중개사 <mark class="flag">[이름]</mark>입니다.
+<mark class="flag">[구역명]</mark> 매물 상담 요청 주셔서 연락드립니다. 문자로 편하게 답 주셔도 됩니다.
+① 생각하시는 총예산 ② 대출 계획 ③ 보유 가능 기간을 알려 주시면
+맞는 매물과 피하실 매물을 함께 정리해 드리겠습니다.
+연락을 원치 않으시면 "그만"이라고만 보내 주세요. 다시 연락드리지 않겠습니다.</pre>
+        </div>
+        <div class="copy-row">
+          <button type="button" class="btn btn-secondary btn-sm" data-copy="sms-text" data-status="sms-status"><span class="ms" aria-hidden="true">content_copy</span>문자 복사하기</button>
+          <span class="copy-status" id="sms-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="memo">
+        <p class="memo-title"><span class="ms" aria-hidden="true">sms</span>보내기 전에</p>
+        <ul class="dot-list">
+          <li><span>광고성 문자가 아니라 <b>고객이 요청한 상담에 대한 회신</b>입니다.</span></li>
+          <li><span>이후 매물·시장 소식을 보내려면 <b>별도의 수신 동의</b>가 필요합니다. 상담 폼에서 따로 받으세요(Part 02 상담 요청 폼).</span></li>
+          <li><span>"그만"이라고 답하면 다시 연락하지 않는다는 약속은 반드시 지킵니다.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04. WEB PACKAGE -->
+<section class="section section-canvas" id="web-package" aria-labelledby="pkg-title">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Part 04 · Web Package</span><h2 class="h-lg" id="pkg-title">웹 제작 패키지(기본형 vs 맞춤형) — 중개사 기준으로 읽는 법</h2></div>
+      <p>참고한 자료: 웹 제작사의 「기본형 제작 / 맞춤형 제작」 안내 이미지 2장. 같은 업체가 낸 두 버전의 안내입니다.</p>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">01</span>이 패키지 표에서 먼저 볼 것</h3>
+      <ul class="dot-list">
+        <li><span><b>산출물만 있고 결과가 없습니다.</b> "무엇을 만들어 주는지"는 있는데, 고객이 그 페이지에서 무엇을 하게 되는지는 없습니다.</span></li>
+        <li><span><b>랜딩페이지가 두 패키지 어디에도 없습니다.</b> 제작사 글은 "랜딩 + 홈을 같이 운영하라"고 했는데, 정작 패키지 항목은 홈페이지뿐입니다. 랜딩이 몇 개 포함되는지, 추가하면 얼마인지 따로 물어야 합니다.</span></li>
+        <li><span><b>두 번째 안내에서 기본형의 반응형에 "(협의)"가 붙었습니다.</b> 휴대폰 대응이 기본이 아닐 수 있다는 뜻입니다. 쇼츠·카톡·광고 링크는 거의 휴대폰에서 열리니 중개사에게 이건 협의할 항목이 아니라 필수입니다.</span></li>
+        <li><span><b>같은 업체 안내인데 버전마다 항목이 다릅니다.</b> 두 번째 맞춤형에서는 "UI/UX 디자인"이 빠지고 "도메인/호스팅", "관리자 기능·콘텐츠 관리"가 들어갔습니다. 견적서와 계약서에 항목을 문장으로 받아 두세요.</span></li>
+        <li><span><b>"고퀄리티", "SEO 최적화"는 잴 수 있는 기준이 없는 말입니다.</b> 검색 상위노출은 누구도 약속할 수 없습니다.</span></li>
+      </ul>
+      <div class="table-wrap">
+        <table class="data-table pkg-table">
+          <thead>
+            <tr><th scope="col">안내 항목</th><th scope="col" class="c">기본형 · 안내 1</th><th scope="col" class="c">기본형 · 안내 2</th><th scope="col" class="c">맞춤형 · 안내 1</th><th scope="col" class="c">맞춤형 · 안내 2</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>반응형 홈페이지 제작 (PC / 모바일)</td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="tag tag-review">협의</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td></tr>
+            <tr><td>메인페이지 + 기본 서브페이지 구성</td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td></tr>
+            <tr><td>회사소개 / 서비스 / 문의 페이지 제작</td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td></tr>
+            <tr><td>관리자 페이지 및 문의폼 구축</td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td></tr>
+            <tr><td>관리자 기능 및 콘텐츠 관리 시스템</td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td></tr>
+            <tr><td>기본 SEO 검색 노출 설정</td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td></tr>
+            <tr><td>SEO 검색 최적화 작업</td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td></tr>
+            <tr><td>도메인 / 호스팅 초기 세팅 지원</td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td></tr>
+            <tr><td>기업 맞춤 UI / UX 디자인</td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td></tr>
+            <tr><td>고퀄리티 홈페이지 제작</td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td></tr>
+            <tr><td>기능 개발 및 커스터마이징</td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td></tr>
+            <tr><td>외부 서비스 연동 (안내 1: 시스템 구축 / 안내 2: 운영 세팅)</td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms none" aria-label="없음">remove</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td><td class="c"><span class="ms ok" aria-label="있음">check</span></td></tr>
+            <tr class="miss"><td><b>랜딩페이지</b></td><td class="c" colspan="4"><span class="tag tag-alert">네 안내 어디에도 없음</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">제작사 안내 이미지 2장에 적힌 항목을 그대로 옮겨 적은 표입니다. 이미지 원본은 싣지 않았습니다. 맞춤형 안내에는 기본형 항목이 포함된다는 말이 따로 없으므로, 포함 여부는 견적서에서 확인해야 합니다.</p>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">02</span>패키지 항목을 중개사 말로 옮기면</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">패키지 항목</th><th scope="col">중개사에게 실제 의미</th><th scope="col">계약 전 확인할 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>반응형</b></td><td>휴대폰에서 매물·폼이 깨지지 않음</td><td>시안을 <b>내 휴대폰으로</b> 열어 보기. 옆으로 밀리는 화면이 없어야 함</td></tr>
+            <tr><td><b>메인 + 서브페이지</b></td><td>홈(확인 창구)</td><td>상황별 랜딩(매수/매도/임대)을 추가할 수 있는지, 1개당 비용</td></tr>
+            <tr><td><b>회사소개 / 서비스 / 문의</b></td><td>사무소 소개</td><td>문의가 메뉴 끝에 숨지 않고 <b>모든 화면에서 한 번에</b> 닿는지</td></tr>
+            <tr><td><b>관리자 페이지</b></td><td class="key-cell"><b>매물을 내가 직접 올리고, 거래가 끝나면 바로 내릴 수 있는지</b> ← 가장 중요</td><td>시연 요청. 법정 표시사항 칸이 필수 입력인지, 갱신일이 자동으로 찍히는지</td></tr>
+            <tr><td><b>문의폼</b></td><td>상담 접수</td><td>접수 알림이 어디로 오는지(문자·카톡·메일), 개인정보 동의와 마케팅 수신 동의가 따로인지, 전송 실패 때 고객에게 뭐라고 보이는지</td></tr>
+            <tr><td><b>기본 SEO 설정</b></td><td>검색엔진에 사이트 등록, 제목·설명 태그</td><td>네이버 서치어드바이저·구글 서치콘솔 등록은 <b>무료로 직접</b> 할 수 있음. 이걸 비싼 옵션으로 사지 말 것</td></tr>
+            <tr><td><b>도메인 / 호스팅 세팅</b></td><td>주소와 서버</td><td><b>도메인 명의는 반드시 내 이름</b>, 연 갱신비, 계약이 끝나면 옮겨 갈 수 있는지</td></tr>
+            <tr><td><b>기능 개발 / 외부 연동</b></td><td>계산기, 카톡 채널, 지도, 공공데이터</td><td>무엇과 연동하는지 <b>이름으로</b> 받기. "네이버 부동산 연동"이라고 하면 공식 연동인지 수작업인지 방식을 확인</td></tr>
+            <tr><td><b>콘텐츠 관리 시스템(CMS)</b></td><td>블로그처럼 글·자료를 직접 올림</td><td>직원 여러 명이 계정을 따로 쓸 수 있는지</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">03</span>두 패키지 어디에도 없는데 중개사에게 꼭 필요한 것</h3>
+      <p class="lead">일반 기업용 제작사는 공인중개사법을 모르는 경우가 많습니다. 아래는 <b>내가 요구사항으로 줘야</b> 들어갑니다.</p>
+      <ol class="num-list">
+        <li><span><b>법정 표시사항 자리</b>: 사무소 명칭·소재지·연락처·등록번호·개업공인중개사 성명(법인은 대표자). 매물마다 인터넷 광고 명시사항 칸도 필요합니다. 중개보조원 이름은 넣지 않습니다.</span></li>
+        <li><span><b>개인정보처리방침 페이지</b>: 문의폼이 있으면 필요합니다.</span></li>
+        <li><span><b>상황별 랜딩</b>: 광고를 돌릴 계획이라면 홈보다 이것이 먼저입니다.</span></li>
+        <li><span><b>성과 측정</b>: 방문자 중 몇 %가 문의했는지, 어느 광고나 영상에서 왔는지.</span></li>
+        <li><span><b>유지보수 조건</b>: 월 비용, 수정 횟수, 응답 시간.</span></li>
+        <li><span><b>소유권</b>: 관리자 계정, 매물·문의 데이터 내보내기, 소스.</span></li>
+        <li><span><b>매물 갱신일 표시</b>: 오래된 매물을 자동으로 숨기거나 표시하는 기능.</span></li>
+      </ol>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">04</span>기본형 vs 맞춤형 — 중개사 상황별 선택</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">내 상황</th><th scope="col">고를 것</th></tr></thead>
+          <tbody>
+            <tr><td>1인 사무소, 블로그·플레이스가 이미 '홈' 역할</td><td>둘 다 아님. <b>랜딩 1개 + 측정</b>부터</td></tr>
+            <tr><td>매물이 많고 여러 명이 올림</td><td>관리자 기능의 질이 핵심. 기본형 관리자를 시연받아 보고, 부족하면 맞춤형</td></tr>
+            <tr><td>계산기·구역 브리핑 같은 '판단 도구'로 차별화</td><td>맞춤형(기능 개발)</td></tr>
+            <tr><td>광고를 곧 시작</td><td>패키지 등급보다 <b>랜딩 + 측정</b>이 먼저</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="memo">
+        <p class="memo-title"><span class="ms" aria-hidden="true">lightbulb</span>판단 원칙</p>
+        <p><b>고객이 직접 쓰는 것</b>(휴대폰 화면, 매물 검색, 계산기, 연락 방식 선택)에는 돈을 쓰고, <b>고객이 알아채지 못하는 것</b>("고퀄리티", 화려한 효과)에는 덜 씁니다.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 class="h-sm"><span class="sub-no">05</span>고객 관점으로 다시 보면</h3>
+      <p class="lead">매수자·매도자 눈에 기본형과 맞춤형의 차이는 거의 보이지 않습니다. 고객이 보는 것은 네 가지입니다. 패키지 등급보다 이 네 가지가 문의를 가릅니다.</p>
+      <div class="grid-4">
+        <div class="card see-card"><span class="mono">01</span><b>휴대폰에서 바로 열리는가</b></div>
+        <div class="card see-card"><span class="mono">02</span><b>매물이 최신인가</b></div>
+        <div class="card see-card"><span class="mono">03</span><b>이 사무소가 진짜인가(등록번호)</b></div>
+        <div class="card see-card"><span class="mono">04</span><b>연락하면 무슨 일이 생기는가</b></div>
+      </div>
+      <a class="link-arrow" href="#agency-questions">견적 받을 때 보낼 질문 (Part 05)<span class="ms" aria-hidden="true">arrow_forward</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 05. AGENCY QUESTIONS -->
+<section class="section section-card" id="agency-questions" aria-labelledby="questions-title">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">Part 05 · Questions for Agencies</span><h2 class="h-lg" id="questions-title">홈페이지·랜딩페이지 제작 견적 요청 시 확인 질문 11개</h2></div>
+      <p>내부 정보 없이 작성했습니다. 제작 업체에 그대로 보내도 됩니다.</p>
+    </div>
+    <ol class="q-list" id="agency-q" data-copy-title="[홈페이지·랜딩페이지 제작 견적 요청 시 확인 질문]">
+      <li><span class="q-no">01</span><span class="q-text">휴대폰 화면(반응형)은 기본 포함인가요, 추가 비용인가요?</span></li>
+      <li><span class="q-no">02</span><span class="q-text">상황별 랜딩페이지는 몇 개 포함되며, 추가 1개당 비용은 얼마인가요?</span></li>
+      <li><span class="q-no">03</span><span class="q-text">관리자 화면에서 매물 등록·수정·거래완료 처리를 제가 직접 할 수 있나요? 시연을 볼 수 있을까요?</span></li>
+      <li><span class="q-no">04</span><span class="q-text">매물마다 법정 표시사항(소재지·면적·가격·종류·거래형태·총층수·사용승인일·방향·방/욕실·입주가능일·주차·관리비) 칸을 필수 입력으로 만들 수 있나요?</span></li>
+      <li><span class="q-no">05</span><span class="q-text">문의가 접수되면 어디로 알림이 오나요(문자·카톡·메일)? 전송에 실패하면 고객 화면에 뭐라고 표시되나요?</span></li>
+      <li><span class="q-no">06</span><span class="q-text">개인정보 수집 동의와 마케팅 수신 동의를 따로 받도록 만들어 주나요? 개인정보처리방침 페이지도 포함인가요?</span></li>
+      <li><span class="q-no">07</span><span class="q-text">방문자 수와 문의 전환(어느 광고·링크에서 왔는지)을 볼 수 있게 설정해 주나요?</span></li>
+      <li><span class="q-no">08</span><span class="q-text">도메인은 제 명의로 등록되나요? 호스팅·도메인 연 갱신비는 얼마인가요?</span></li>
+      <li><span class="q-no">09</span><span class="q-text">계약이 끝나면 매물·문의 데이터와 관리자 계정을 넘겨받을 수 있나요?</span></li>
+      <li><span class="q-no">10</span><span class="q-text">월 유지보수 비용과 포함 범위(수정 횟수·응답 시간)는 어떻게 되나요?</span></li>
+      <li><span class="q-no">11</span><span class="q-text">"SEO 최적화 작업"에 구체적으로 무엇이 들어가나요? (상위노출 보장은 요청하지 않습니다)</span></li>
+    </ol>
+    <div class="copy-row">
+      <button type="button" class="btn btn-secondary btn-sm" data-copy="agency-q" data-status="q-status"><span class="ms" aria-hidden="true">content_copy</span>질문 11개 복사하기</button>
+      <span class="copy-status" id="q-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="edu-band guide-cta">
+      <div>
+        <span class="eyebrow">Workshops for Professionals</span>
+        <h3 class="h-sm">이 가이드를 내 사무소에 적용해 보는 실무교육</h3>
+        <p class="note">쌤태리부동산컨설팅의 공인중개사 실무교육에서 랜딩 문안 작성, 상담 폼 설계, 콘텐츠 기획을 실습합니다. 교육 내용은 일반 정보입니다.</p>
+      </div>
+      <ul class="edu-list">
+        <li><span class="edu-name">공인중개사 AI 실무교육</span><span class="edu-target">공인중개사, 중개보조원, 부동산 실무자</span></li>
+        <li><span class="edu-name">SNS 마케팅 실무교육</span><span class="edu-target">공인중개사, 부동산 실무자</span></li>
+      </ul>
+      <div class="edu-side">
+        <a class="btn btn-accent" href="../../#contact"><span class="ms" aria-hidden="true">school</span>교육 일정 문의</a>
+        <a class="btn btn-on-navy btn-sm" href="../../#education">교육 과정·요금 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../../" aria-label="쌤태리부동산컨설팅 홈으로">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="4" fill="#0F2537"/>
+            <path d="M8 9h11v9H8zM21 9h11v13H21zM8 20h11v11H8zM21 24h11v7H21z" fill="none" stroke="#2E4963" stroke-width="1.5"/>
+            <path d="M21 24h11v7H21z" fill="rgba(197,155,39,0.35)" stroke="#C59B27" stroke-width="1.8"/>
+          </svg>
+          <span class="brand-text"><span class="brand-name">쌤태리부동산컨설팅</span><span class="brand-en">SSAEMTAERI REAL ESTATE CONSULTING</span></span>
+        </a>
+        <p class="body-sm text-sub" style="margin-top:12px">자료로 말하고, 위험부터 밝히며, 숫자로 설명합니다.</p>
+        <dl class="company-info">
+          <div><dt>설립</dt><dd>2026년 · 대표 1인</dd></div>
+          <div><dt>대표</dt><dd><span class="tbd">[확인 필요]</span></dd></div>
+          <div><dt>사업자등록번호</dt><dd><span class="tbd">[확인 필요]</span></dd></div>
+          <div><dt>소재지</dt><dd><span class="tbd">[확인 필요]</span></dd></div>
+          <div><dt>연락처·이메일</dt><dd><span class="tbd">[확인 필요]</span></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>바로가기</h3>
+        <ul class="footer-links">
+          <li><a href="../../#services">재개발 정밀 분석 서비스</a></li>
+          <li><a href="../../#stress-test">비례율·분담금 계산</a></li>
+          <li><a href="../../#pricing">서비스 요금표</a></li>
+          <li><a href="../../#faq">재개발 지식센터 FAQ</a></li>
+          <li><a href="../../#education">공인중개사 실무교육</a></li>
+          <li><a href="../../#contact">기초 상담 신청</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>이 가이드</h3>
+        <ul class="footer-links">
+          <li><a href="#analysis">01 랜딩 vs 홈페이지 분석</a></li>
+          <li><a href="#landing-copy">02 랜딩페이지 문안</a></li>
+          <li><a href="#first-sms">03 첫 연락 문자</a></li>
+          <li><a href="#web-package">04 웹 제작 패키지 읽는 법</a></li>
+          <li><a href="#agency-questions">05 제작 업체 견적 질문</a></li>
+          <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터 <span class="mono">law.go.kr</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="memo memo-alert legal">
+      <p class="memo-title"><span class="ms" aria-hidden="true">policy</span>법적 고지</p>
+      <p>이 가이드의 법령 내용(공인중개사법 제18조의2, 개인정보보호법 제15조, 정보통신망법 제50조)은 2026년 11월 27일 작성 기준 일반 정보이며 개정될 수 있습니다. 게시 전에 국가법령정보센터와 국토교통부 고시 최신본을 확인하세요. 문안과 예시는 공인중개사 실무교육 참고 자료이며, 개별 사안의 법률 자문이 아닙니다.</p>
+    </div>
+    <div class="footer-bottom"><span>© 2026 SSAEMTAERI REAL ESTATE CONSULTING</span><span>가이드 작성 2026-11-27</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function copyText(text, status) {
+    function say(msg) { if (status) status.textContent = msg; }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      say(ok ? "복사했습니다." : "복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { say("복사했습니다."); }, fallback);
+    } else { fallback(); }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var src = document.getElementById(btn.getAttribute("data-copy"));
+      var status = document.getElementById(btn.getAttribute("data-status"));
+      if (!src) return;
+      var text;
+      if (src.tagName === "OL") {
+        var lines = Array.prototype.map.call(src.querySelectorAll(".q-text"), function (el, i) {
+          return (i + 1) + ". " + el.textContent.trim();
+        });
+        var title = src.getAttribute("data-copy-title");
+        text = (title ? title + "\n\n" : "") + lines.join("\n");
+      } else {
+        text = src.textContent.trim();
+      }
+      copyText(text, status);
+    });
+  });
+})();
+</script>
+</body>
+</html>
