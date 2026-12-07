@@ -3,10 +3,10 @@
 외부 음원·생성 모델을 쓰지 않으므로 저작권·라이선스 걱정이 없고, 몇 번을 돌려도 같은 소리가 나온다.
 필요: numpy, scipy, ffmpeg.  실행: python tools/bgm.py
 
-- 템포는 약 116 BPM. 마디 경계 두 곳을 영상에 맞춘다:
-  · 12마디 시작 = "최고 41층"이 착지하는 순간(m05) → 직전 1마디 쉬고 라이저, 그 순간 다시 들어온다
+- 잔잔한 편곡, 약 88 BPM. 마디 경계 두 곳을 영상에 맞춘다:
+  · 12마디 시작 = "최고 41층"이 착지하는 순간 → 그 마디부터 가벼운 리듬이 더해진다
   · 끝 화면으로 컷되는 순간 = 마디 첫 박(마디 수는 두 순간 사이 길이에서 계산) → 한 방과 함께 C–F–G 를 더 가다 C(add9)로 닫는다
-- 코드: Am – F – C – G 반복, 끝은 C(add9)로 밝게 닫는다
+- 코드: C – G – Am – F 반복(패드 · 피아노풍 아르페지오 · 부드러운 베이스, "41층"부터 가벼운 킥), 끝은 C(add9)
 - 내레이션이 나오는 동안은 음악을 낮춘다(덕킹). 말소리 대역(1~4 kHz)은 음악에서 조금 비워 둔다
 """
 import json
@@ -27,11 +27,11 @@ L = {line["id"]: line for line in timing["lines"]}
 
 # ------------------------------------------------------------------ 박자: 두 순간에 마디를 맞춘다 (build.py 와 같은 계산)
 # 12마디 = "최고 41층" (규모가 드러나는 순간, 직전 한 마디는 쉬고 라이저), 끝 화면 = 마지막 줄 끝 + 0.55 s
-stamp_t = next((w["s"] for w in L["l05"]["words"] if "41" in w["w"] or "사십일" in w["w"]), L["l05"]["start"] + 0.4)
+stamp_t = next((w["s"] for w in L["l04"]["words"] if "41" in w["w"] or "사십일" in w["w"]), L["l04"]["start"] + 0.4)
 end_card = L[timing["lines"][-1]["id"]]["end"] + 0.55
-BETWEEN = max(1, round((end_card - stamp_t) / 2.07))  # 도장 → 끝 화면 사이 마디 수 (약 116 BPM 이 되게)
+BETWEEN = max(1, round((end_card - stamp_t) / 2.73))  # "41층" → 끝 화면 사이 마디 수 (약 88 BPM, 잔잔하게)
 BAR = (end_card - stamp_t) / BETWEEN  # 12마디 → 끝 화면 마디
-TOTAL = max(90.0, float(math.ceil(end_card + 7.0)))  # build.py 와 같은 식(1분 30초)
+TOTAL = max(60.0, float(math.ceil(end_card + 6.0)))  # build.py 와 같은 식(60초)
 N = int(SR * TOTAL)
 T0 = stamp_t - 12 * BAR  # 0마디 시작(0보다 조금 이르다)
 BEAT = BAR / 4
@@ -151,7 +151,7 @@ def bass_note(m, dur, vel=1.0):
     return np.tanh(1.3 * x * e) * vel
 
 
-def pad_chord(notes, dur):
+def pad_chord(notes, dur, attack=0.25):
     t = tt(dur + 0.6)
     outL, outR = np.zeros_like(t), np.zeros_like(t)
     for m in notes:
@@ -161,7 +161,7 @@ def pad_chord(notes, dur):
             x = saw(fr, t, fmax=2600, phase=rng.uniform(0, 2 * np.pi))
             outL += x * np.cos((pan + 1) * np.pi / 4)
             outR += x * np.sin((pan + 1) * np.pi / 4)
-    e = env_adsr(len(t), 0.25, 0.6)
+    e = env_adsr(len(t), attack, 0.6)
     return np.stack([outL * e, outR * e]) / (len(notes) * 2.0)
 
 
@@ -188,91 +188,69 @@ def impact():
     return np.tanh(1.4 * boom) * 0.9 + crash
 
 
-# ------------------------------------------------------------------ 편곡
+# ------------------------------------------------------------------ 편곡 — 잔잔하게 흐르도록
+# 패드 · 피아노풍 아르페지오 · 부드러운 베이스. 앞부분은 드럼 없이, "41층" 마디부터 가벼운 킥과 셰이커만 더한다.
+def epiano(m, vel=1.0, dur=1.8):
+    t = tt(dur)
+    f = mtof(m)
+    x = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / 0.25)
+         + 0.12 * np.sin(2 * np.pi * 3 * f * t) * np.exp(-t / 0.12))
+    e = (1 - np.exp(-t / 0.004)) * np.exp(-t / 0.75) * env_adsr(len(t), 0.002, 0.2)
+    return x * e * vel * 0.5
+
+
+def soft_bass(m, dur, vel=1.0):
+    t = tt(dur + 0.15)
+    f = mtof(m)
+    x = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * 2 * f * t)
+    return x * env_adsr(len(t), 0.03, 0.25) * np.exp(-t / 1.8) * vel
+
+
 CHORDS = {  # (베이스, 패드 화음, 아르페지오 음)
-    "Am": (33, [57, 60, 64, 71], [69, 72, 76, 79]),
-    "F": (29, [53, 57, 60, 67], [65, 69, 72, 76]),
-    "C": (36, [55, 60, 64, 74], [67, 72, 76, 79]),
-    "G": (31, [55, 59, 62, 69], [67, 71, 74, 78]),
+    "C": (36, [52, 55, 60, 64, 71], [60, 64, 67, 71, 74]),   # Cmaj7(9)
+    "G": (31, [50, 55, 59, 62, 69], [59, 62, 67, 69, 74]),   # G6/9
+    "Am": (33, [52, 57, 60, 64, 67], [57, 60, 64, 67, 71]),  # Am7
+    "F": (29, [53, 57, 60, 64, 67], [57, 60, 65, 69, 72]),   # Fmaj7
 }
-CYCLE = ["Am", "F", "C", "G"]
+CYCLE = ["C", "G", "Am", "F"]
 LAST_BAR = 12 + BETWEEN  # 끝 화면으로 컷되는 마디
-# 끝 화면 동안 C–F–G 로 몇 마디 더 가다가, 영상 끝 약 2초 전 마디 첫 박에 C(add9)로 닫는다
-OUTRO = max(1, int((TOTAL - at(LAST_BAR) - 1.8) // BAR))
+OUTRO = max(1, int((TOTAL - at(LAST_BAR) - 2.2) // BAR))
 FINAL_BAR = LAST_BAR + OUTRO
 chord_of = {b: CYCLE[b % 4] for b in range(FINAL_BAR)}
-chord_of[LAST_BAR - 2], chord_of[LAST_BAR - 1] = "F", "G"
+chord_of[LAST_BAR - 1] = "G"
 for k in range(OUTRO):
-    chord_of[LAST_BAR + k] = ["C", "F", "G"][k % 3]
-
-BREAK = {11}  # 도장 직전 한 마디: 킥·베이스를 빼고 라이저
-BUILD = {LAST_BAR - 1}  # 끝 화면 직전 한 마디: 스네어 롤 + 라이저
-INTRO = {0, 1}
-LIFT = set(range(12, 20)) | set(range(LAST_BAR, FINAL_BAR))  # 판정 뒤와 끝 화면 — 오픈 하이햇, 16분 아르페지오로 조금 더 힘 있게
+    chord_of[LAST_BAR + k] = ["F", "G"][k % 2]
 kicks = []
 
 for b in range(FINAL_BAR):
-    ch = chord_of[b]
-    root, padn, arpn = CHORDS[ch]
-    # 패드
-    place_t = at(b)
-    pc = pad_chord(padn, BAR)
-    i = int(round(place_t * SR))
+    root, padn, arpn = CHORDS[chord_of[b]]
+    pc = pad_chord(padn, BAR, attack=0.7)
+    i = int(round(at(b) * SR))
     j0 = max(0, -i)
     seg = pc[:, j0: max(j0, min(pc.shape[1], N - i))]
     if seg.shape[1]:
         pad[:, max(i, 0): max(i, 0) + seg.shape[1]] += seg
-    # 아르페지오: 8분음표, LIFT 구간은 16분
-    pattern = [0, 2, 1, 3, 2, 1, 3, 2] if b not in LIFT else [0, 2, 1, 3, 2, 1, 3, 2, 0, 2, 1, 3, 2, 3, 1, 2]
-    stepw = 16 // len(pattern)
-    for k, p in enumerate(pattern):
-        v = (0.9 if k % 4 == 0 else 0.6) * (0.55 if b in INTRO else 1.0)
-        place(arp, pluck(arpn[p], v), at(b, k * stepw), pan=(-0.35 if k % 2 else 0.35))
-    if b in BREAK:
-        place(fx, riser(BAR), at(b), 0.5)
-        for s in range(8, 16):  # 뒤 반 마디 스네어 롤
-            place(drums, snare_roll_hit(0.25 + 0.55 * (s - 8) / 7), at(b, s), 0.55)
-        continue
-    # 베이스: 8분음표 근음, 마디 끝은 옥타브 위로 튕긴다
-    if b not in INTRO:
-        for s in range(0, 16, 2):
-            m = root + (12 if s in (6, 14) else 0)
-            place(bass, bass_note(m, STEP * 2 * 0.92, 0.95 if s % 4 == 0 else 0.75), at(b, s))
-    else:
-        place(bass, bass_note(root, BAR * 0.95, 0.6), at(b))
-    # 드럼
-    kick_steps = [0, 8] if b in INTRO else [0, 4, 8, 12]
-    for s in kick_steps:
-        place(drums, kick(1.0), at(b, s))
-        kicks.append(at(b, s))
-    if b not in INTRO:
-        for s in (4, 12):
-            place(drums, clap(0.55), at(b, s), pan=0.05)
-    for s in range(16):
-        if s % 4 == 2:
-            place(drums, hat(0.42), at(b, s), pan=0.25)
-        elif s % 2 == 1 and b not in INTRO:
-            place(drums, hat(0.14), at(b, s), pan=0.3)
-    if b in LIFT and b % 2 == 1:
-        place(drums, hat(0.22, open_=True), at(b, 14), pan=0.3)
-    if b in BUILD:
-        place(fx, riser(BAR), at(b), 0.6)
-        for s in range(16):  # 앞 반 마디는 8분, 뒤 반 마디는 16분
-            if s >= 8 or s % 2 == 0:
-                place(drums, snare_roll_hit(0.2 + 0.6 * s / 15), at(b, s), 0.6)
+    # 피아노풍 8분 아르페지오(가볍게, 박마다 세기를 달리)
+    for k, p in enumerate([0, 2, 4, 2, 1, 3, 4, 3]):
+        v = (0.75 if k % 4 == 0 else 0.5) * (0.6 if b < 2 else 1.0)
+        place(arp, epiano(arpn[p], v), at(b, k * 2), pan=(-0.3 if k % 2 else 0.3))
+    place(bass, soft_bass(root, BAR * 0.5, 0.7), at(b))
+    place(bass, soft_bass(root + 7, BAR * 0.45, 0.45), at(b, 8))
+    if b >= 12:  # "41층" 부터 가벼운 리듬
+        for s in (0, 8):
+            place(drums, kick(0.42), at(b, s))
+            kicks.append(at(b, s))
+        for s in range(2, 16, 4):
+            place(drums, hat(0.1), at(b, s), pan=0.25)
 
-# 끝 화면으로 컷되는 순간 한 방, 마지막 마디 첫 박에 C(add9) 화음으로 닫고 울림을 남긴다
-place(fx, impact(), at(LAST_BAR), 0.55)
+# 끝 화면: 큰 소리 없이 C(add9)로 부드럽게 닫는다
 t_end = at(FINAL_BAR)
-place(drums, kick(1.0), t_end)
-place(drums, hat(0.3, open_=True), t_end, pan=0.3)
-final = pad_chord([48, 55, 60, 64, 67, 74], TOTAL - t_end + 0.2) * 1.5
+final = pad_chord([48, 55, 60, 64, 67, 74], TOTAL - t_end + 0.2, attack=0.4) * 1.3
 i = int(round(t_end * SR))
 pad[:, i: i + min(final.shape[1], N - i)] += final[:, : N - i]
-place(bass, bass_note(36, 2.5, 0.9), t_end)
-for k, m in enumerate([72, 76, 79, 84]):  # 마지막 아르페지오 한 번
-    place(arp, pluck(m, 0.7 - 0.1 * k), t_end + k * STEP * 2, pan=(-0.3 if k % 2 else 0.3))
-kicks.append(t_end)
+place(bass, soft_bass(36, 2.5, 0.8), t_end)
+for k, m in enumerate([60, 64, 67, 72, 76]):
+    place(arp, epiano(m, 0.7 - 0.08 * k, 2.4), t_end + k * STEP * 2, pan=(-0.3 if k % 2 else 0.3))
 
 # ------------------------------------------------------------------ 사이드체인(킥이 칠 때 패드·베이스·아르페지오가 숨을 쉰다)
 sc = np.ones(N)
@@ -281,7 +259,7 @@ for kt in kicks:
     if 0 <= i < N:
         n = min(int(0.32 * SR), N - i)
         u = np.arange(n) / SR
-        sc[i:i + n] = np.minimum(sc[i:i + n], 1 - 0.55 * np.exp(-u / 0.11))
+        sc[i:i + n] = np.minimum(sc[i:i + n], 1 - 0.2 * np.exp(-u / 0.15))
 pad *= sc
 bass *= sc ** 0.7
 arp *= sc ** 0.5
@@ -309,12 +287,12 @@ def pingpong(x, delay, fb=0.35, mix=0.22):
     return x + out * mix
 
 
-pad = reverb(lp(pad, 3200), 2.2, 0.35)
-arp = reverb(pingpong(hp(arp, 250), BEAT * 0.75), 1.4, 0.22)
+pad = reverb(lp(pad, 2600), 2.8, 0.45)
+arp = reverb(pingpong(hp(arp, 200), BEAT * 0.75), 2.2, 0.35)
 drums_wet = reverb(drums, 0.9, 0.12)
 bass = lp(bass, 900)
 
-mix = 1.0 * drums_wet + 0.85 * bass + 0.55 * pad + 0.4 * arp + 0.5 * fx
+mix = 0.55 * drums_wet + 0.6 * bass + 0.75 * pad + 0.6 * arp + 0.5 * fx  # 잔잔하게: 패드·피아노가 앞, 리듬은 뒤
 
 
 # ------------------------------------------------------------------ 말소리 자리 비우기: 2.5 kHz 를 넓게 -4 dB, 저역 정리

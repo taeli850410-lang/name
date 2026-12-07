@@ -32,8 +32,9 @@
     #m05-note { top: 1296px; font-size: 28px; font-weight: 700; color: #cfdcd3; letter-spacing: 0; }
     #m05-k { left: 96px; top: 300px; font-size: 56px; font-weight: 800; color: #cfdcd3; }
     #m05-f { left: 84px; top: 370px; font-size: 250px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
-    #m05-d { left: 96px; top: 650px; font-size: 140px; font-weight: 900; line-height: 1; }
-    #m05-h { left: 92px; top: 830px; font-size: 160px; font-weight: 900; line-height: 1; }
+    #m05-d { left: 92px; top: 880px; }
+    #m05-d .chip { font-size: 60px; }
+    #m05-h { left: 92px; top: 660px; font-size: 160px; font-weight: 900; line-height: 1; }
     #m05-h small { font-size: 80px; margin-left: 8px; }
     #m05-bars { position: absolute; left: 760px; top: 350px; width: 240px; height: 300px; }
     #m05-bars i { position: absolute; bottom: 0; width: 34px; border-radius: 6px 6px 0 0; background: #c8ec5a; transform-origin: 50% 100%; }
@@ -46,7 +47,7 @@
       <div class="abs" id="m05-k">최고</div>
       <div class="abs lime" id="m05-f">41층</div>
       <div id="m05-bars"><i style="left: 0; height: 150px"></i><i style="left: 50px; height: 230px"></i><i style="left: 100px; height: 300px"></i><i style="left: 150px; height: 260px"></i><i style="left: 200px; height: 180px"></i></div>
-      <div class="abs" id="m05-d">13개 동</div>
+      <div class="abs" id="m05-d"><span class="chip outl">용도지역 <span style="color:#f3f7f0">2종 → 3종</span> 상향</span></div>
       <div class="abs" id="m05-h"><span class="odo" data-odo="1,729">1,729</span><small>세대</small></div>
     </div>
   </div>
@@ -60,7 +61,7 @@
       K.slam(tl, document.getElementById("m05-f"), {{f41}}, 1.7);
       K.shake(tl, document.getElementById("m05-cam"), {{f41}} + 0.05, 16);
       tl.fromTo("#m05-bars i", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.06 }, {{f41}} + 0.1);
-      K.slam(tl, document.getElementById("m05-d"), {{d13}}, 1.4);
+      K.slam(tl, document.getElementById("m05-d"), {{up}}, 1.3);
       K.words(tl, [document.getElementById("m05-h")], {{hh}} - 0.05);
       K.roll(tl, document.querySelector("#m05-h .odo"), {{hh}}, 1.2);
       window.__timelines["m05"] = tl;

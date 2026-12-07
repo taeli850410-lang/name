@@ -22,7 +22,7 @@ timing = json.load(open(os.path.join(HERE, "timing.json"), encoding="utf-8"))
 L = {line["id"]: line for line in timing["lines"]}
 # 끝 화면(명함·매물 표시)은 마지막 말이 끝나고 0.55 s 뒤에 컷되어 약 8초 선다. bgm.py 도 같은 식을 쓴다.
 END_CARD_AT = L[timing["lines"][-1]["id"]]["end"] + 0.55
-TOTAL = max(90.0, float(math.ceil(END_CARD_AT + 7.0)))  # 의뢰인 요청 1분 30초
+TOTAL = max(60.0, float(math.ceil(END_CARD_AT + 6.0)))  # 의뢰인 요청 60초 (말이 길면 끝 화면 6초를 지키려 늘어난다)
 
 
 def fmt(x: float) -> str:
@@ -98,9 +98,8 @@ T = lambda lid, sub, occ=1: CLK[lid].at(sub, occ)  # noqa: E731
 
 # ------------------------------------------------------------------ 장면 컷
 # 장면은 그 장면 첫 말소리보다 0.1 s 먼저 컷된다 (그림이 말을 살짝 앞선다).
-SCENE_FIRST_LINE = [("m01", None), ("m02", "l02"), ("m03", "l03"), ("m04", "l04"), ("m05", "l05"), ("m06", "l06"),
-                    ("m07", "l06b"), ("m08", "l07"), ("m09", "l08"), ("m10", "l09"), ("m11", "l11"), ("m12", "l12"),
-                    ("m13", "l15"), ("m14", "l16")]
+SCENE_FIRST_LINE = [("m01", None), ("m02", "l02"), ("m03", "l03"), ("m05", "l04"), ("m08", "l05"), ("m09", "l06"),
+                    ("m11", "l07"), ("m12", "l08"), ("m14", "l10")]
 starts = [0.0 if lid is None else round(L[lid]["start"] - 0.1, 3) for _, lid in SCENE_FIRST_LINE]
 scenes = []
 for i, (sid, _) in enumerate(SCENE_FIRST_LINE):
@@ -115,18 +114,14 @@ A["m01"] = dict(w2=T("l01", "바로"), w3=T("l01", "앞"), chip=T("l01", "다세
                 b_start=T("l01", "매매가") - 0.1, big=T("l01", "11억대"))
 A["m02"] = dict(big=T("l02", "4억대"), b_start=T("l02", "멈췄던") - 0.1, run=T("l02", "다시"), q=L["l02b"]["start"])
 A["m03"] = dict(area=T("l03", "7만"), sin=T("l03", "신속통합기획"))
-A["m04"] = dict(c1=T("l04", "용도지역은"), up=T("l04", "3종"), far=T("l04", "용적률은"), p300=T("l04", "300%"))
-A["m05"] = dict(f41=T("l05", "41층"), d13=T("l05", "13개"), hh=T("l05", "1,729세대"))
-A["m06"] = dict(s=T("l06", "학교와"), m=T("l06", "지하철"), r=T("l06", "성내천을"), all=T("l06", "단지로"))
-A["m07"] = dict(k=T("l06b", "복합용지로"), g=T("l06b", "생활가로가"))
-A["m08"] = dict(st=T("l07", "마천역까지"), m1=T("l07", "1분"), sc=T("l07", "서울마천초등학교는"), m52=T("l07", "52미터"))
-A["m09"] = dict(g=T("l08", "4,300"), sk=T("l08", "선큰광장이"))
-A["m10"] = dict(w15=T("l09", "15미터"), b_start=L["l10"]["start"] - 0.1, y28=T("l10", "2028년"))
-A["m11"] = dict(now=T("l11", "조합설립인가를"), nx1=T("l11b", "시공사"), nx2=T("l11b", "사업시행인가로"))
-A["m12"] = dict(r1n=T("l12", "송파시그니처롯데캐슬"), r1=T("l12", "22억"), r2n=L["l13"]["start"], r2=T("l13", "19억"),
-                r3n=L["l14"]["start"], r3=T("l14", "18억대"))
-A["m13"] = dict(k=T("l15", "추정치이고"), s2=T("l15", "사업"))
-A["m14"] = dict(k1=T("l16", "자세한"), k2=T("l16", "알고"), big=T("l16", "연락주세요"), b_start=END_CARD_AT)
+A["m05"] = dict(f41=T("l04", "41층"), hh=T("l04", "1,729세대"), up=T("l04", "3종"))
+A["m08"] = dict(st=T("l05", "마천역은"), m1=T("l05", "1분"), sc=T("l05", "마천초등학교는"), m52=T("l05", "바로"))
+A["m09"] = dict(g=T("l06", "4,300"), sk=T("l06", "선큰광장"), b_start=T("l06", "성내천까지") - 0.1, walk=T("l06", "산책길이"))
+A["m11"] = dict(now=T("l07", "조합설립인가를"))
+A["m11"].update(nx1=A["m11"]["now"] + 0.9, nx2=A["m11"]["now"] + 1.3)
+A["m12"] = dict(r1n=L["l08"]["start"], r2n=L["l08"]["start"] + 0.1, r2=T("l08", "19억"), r1=T("l08", "22억"),
+                r3n=L["l09"]["start"], r3=T("l09", "18억대"))
+A["m14"] = dict(k1=T("l10", "자세한"), k2=T("l10", "알고"), big=T("l10", "연락주세요"), b_start=END_CARD_AT)
 
 CUES = {}
 for sid, cues in A.items():
@@ -139,11 +134,10 @@ c2 = CUES["m02"]
 c2["spin"] = round(DUR["m02"] - c2["run"], 3)  # 바늘은 "다시" 부터 장면 끝까지 돈다
 
 # ------------------------------------------------------------------ 하드컷 플래시
-INNER_CUTS = {"m01": [("b_start", "#ffffff")], "m02": [("b_start", "#c8ec5a")], "m10": [("b_start", "#ffffff")],
+INNER_CUTS = {"m01": [("b_start", "#ffffff")], "m02": [("b_start", "#c8ec5a")], "m09": [("b_start", "#ffffff")],
               "m14": [("b_start", "#ffffff")]}
-SCENE_FLASH = {"m02": "#ffffff", "m03": "#c8ec5a", "m04": "#ffffff", "m05": "#c8ec5a", "m06": "#ffffff", "m07": "#ffffff",
-               "m08": "#c8ec5a", "m09": "#ffffff", "m10": "#ffffff", "m11": "#c8ec5a", "m12": "#ffffff", "m13": "#c8ec5a",
-               "m14": "#c8ec5a"}
+SCENE_FLASH = {"m02": "#ffffff", "m03": "#c8ec5a", "m05": "#ffffff", "m08": "#c8ec5a", "m09": "#ffffff", "m11": "#c8ec5a",
+               "m12": "#ffffff", "m14": "#c8ec5a"}
 flashes = [(S[sid], color) for sid, color in SCENE_FLASH.items()]
 for sid, cuts in INNER_CUTS.items():
     flashes += [(round(S[sid] + CUES[sid][k], 3), color) for k, color in cuts]
@@ -157,24 +151,16 @@ PEAK = {"whoosh": 0.162, "whoosh-short": 0.162, "impact-bass-1": 0.073, "impact-
         "pop": 0.12, "glitch-1": 0.478, "riser": 3.472}
 C = CUES
 SFX = [
-    ("pop", "m01", C["m01"]["chip"], 0.34), ("whoosh-short", "m01", C["m01"]["b_start"], 0.32), ("impact-bass-1", "m01", C["m01"]["big"], 0.5),
-    ("whoosh", "m02", 0.0, 0.3), ("impact-bass-1", "m02", C["m02"]["big"], 0.45), ("whoosh", "m02", C["m02"]["b_start"], 0.28),
-    ("glitch-1", "m02", C["m02"]["run"], 0.2),
-    ("whoosh-short", "m03", 0.0, 0.3), ("pop", "m03", C["m03"]["sin"], 0.4),
-    ("whoosh", "m04", 0.0, 0.3), ("pop", "m04", C["m04"]["up"], 0.38), ("pop", "m04", C["m04"]["p300"], 0.4),
-    ("whoosh-short", "m05", 0.0, 0.3), ("riser", "m05", C["m05"]["f41"], 0.2), ("impact-bass-1", "m05", C["m05"]["f41"], 0.5),
-    ("pop", "m05", C["m05"]["d13"], 0.34),
-    ("whoosh", "m06", 0.0, 0.3), ("pop", "m06", C["m06"]["s"], 0.3), ("pop", "m06", C["m06"]["m"], 0.3), ("pop", "m06", C["m06"]["r"], 0.3),
-    ("whoosh-short", "m07", 0.0, 0.3), ("pop", "m07", C["m07"]["g"], 0.34),
-    ("whoosh", "m08", 0.0, 0.3), ("pop", "m08", C["m08"]["st"], 0.3), ("pop", "m08", C["m08"]["m52"], 0.34),
-    ("whoosh-short", "m09", 0.0, 0.3), ("pop", "m09", C["m09"]["sk"], 0.34),
-    ("whoosh", "m10", 0.0, 0.3), ("pop", "m10", C["m10"]["w15"], 0.36), ("whoosh", "m10", C["m10"]["b_start"], 0.3),
-    ("pop", "m10", C["m10"]["y28"], 0.36),
-    ("whoosh-short", "m11", 0.0, 0.3), ("pop", "m11", C["m11"]["now"], 0.4),
-    ("whoosh", "m12", 0.0, 0.3), ("pop", "m12", C["m12"]["r1"] + 0.2, 0.32), ("pop", "m12", C["m12"]["r2"] + 0.2, 0.32),
-    ("impact-bass-2", "m12", C["m12"]["r3"], 0.42),
-    ("whoosh-short", "m13", 0.0, 0.3),
-    ("whoosh-short", "m14", 0.0, 0.3), ("impact-bass-2", "m14", C["m14"]["big"], 0.5),
+    ("pop", "m01", C["m01"]["chip"], 0.3), ("whoosh-short", "m01", C["m01"]["b_start"], 0.3), ("impact-bass-1", "m01", C["m01"]["big"], 0.4),
+    ("whoosh", "m02", 0.0, 0.26), ("impact-bass-1", "m02", C["m02"]["big"], 0.36), ("whoosh", "m02", C["m02"]["b_start"], 0.24),
+    ("whoosh-short", "m03", 0.0, 0.26), ("pop", "m03", C["m03"]["sin"], 0.34),
+    ("whoosh", "m05", 0.0, 0.26), ("impact-bass-1", "m05", C["m05"]["f41"], 0.4), ("pop", "m05", C["m05"]["up"], 0.32),
+    ("whoosh-short", "m08", 0.0, 0.26), ("pop", "m08", C["m08"]["st"], 0.28), ("pop", "m08", C["m08"]["m52"], 0.3),
+    ("whoosh", "m09", 0.0, 0.26), ("pop", "m09", C["m09"]["sk"], 0.3), ("whoosh-short", "m09", C["m09"]["b_start"], 0.26),
+    ("whoosh-short", "m11", 0.0, 0.26), ("pop", "m11", C["m11"]["now"], 0.34),
+    ("whoosh", "m12", 0.0, 0.26), ("pop", "m12", C["m12"]["r2"] + 0.2, 0.28), ("pop", "m12", C["m12"]["r1"] + 0.2, 0.28),
+    ("impact-bass-2", "m12", C["m12"]["r3"], 0.36),
+    ("whoosh-short", "m14", 0.0, 0.26), ("impact-bass-2", "m14", C["m14"]["big"], 0.4),
 ]
 
 
@@ -231,7 +217,7 @@ def highlight(text: str) -> str:
 
 
 # 화면 글자가 내레이션과 똑같은 줄은 자막을 달지 않는다 (마지막 "자세한 정보를 알고 싶으시면 연락주세요"가 두 번 보이지 않게)
-NO_CAPTION = {"l02b", "l15", "l16"}  # 화면 큰 글자와 거의 같은 문장은 자막을 달지 않는다
+NO_CAPTION = {"l02b", "l10"}  # 화면 큰 글자와 거의 같은 문장은 자막을 달지 않는다
 groups = []
 for line in timing["lines"]:
     if line["id"] not in NO_CAPTION:
@@ -361,7 +347,7 @@ audio = [
 # 배경음악(tools/bgm.py 가 코드로 작곡). 내레이션 자리는 파일 안에서 이미 -9 dB 덕킹돼 있다.
 # 0.3 ≈ -10.5 dB → 말하는 동안 음악이 목소리보다 약 13 dB 아래(렌더러가 모노 내레이션을 +3 dB 로 올리는 것까지 따짐),
 # 끝 화면에서는 덕킹이 풀려 음악이 올라온다.
-BGM_VOL = 0.3
+BGM_VOL = 0.24  # 잔잔하게: 말하는 동안 목소리보다 약 15 dB 아래
 audio.append(
     f'      <audio id="bgm" class="clip" src="assets/bgm/bgm.mp3" data-start="0" '
     f'data-duration="{fmt(TOTAL)}" data-track-index="10" data-volume="{fmt(BGM_VOL)}"></audio>'
