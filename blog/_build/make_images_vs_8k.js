@@ -2,6 +2,7 @@
 // 인포그래픽 6장은 받은 원고 그림과 같은 문구·같은 디자인으로 HTML에서 다시 그려 벡터 선명도로 뽑고,
 // 표지는 고해상도 사진(COVER_PHOTO)을 배경으로 글자를 다시 얹는다.
 // 사용법: FONT_DIR=<Pretendard woff2 폴더> COVER_PHOTO=<사진 파일> NODE_PATH=$(npm root -g) node make_images_vs_8k.js <출력 폴더>
+// WIDTH=1080 을 주면 긴 변 8K 대신 가로 1080px로 뽑는다(블로그 원본 크기, 확대 없이 1배로 렌더링).
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -10,7 +11,7 @@ const OUT = path.resolve(process.argv[2] || '.');
 const FONT_DIR = process.env.FONT_DIR, COVER = process.env.COVER_PHOTO;
 if (!FONT_DIR) { console.error('FONT_DIR 가 필요합니다'); process.exit(1); }
 fs.mkdirSync(OUT, { recursive: true });
-const LONG = 7680;
+const LONG = 7680, WIDTH = Number(process.env.WIDTH) || 0;
 
 const NAVY = '#1e3a5f', TEAL = '#0f766e', ORANGE = '#b45309', INK = '#16202e', SUB = '#5a6372', MUTED = '#8a93a3', LINE = '#e3e7ee', BG = '#f6f7fa';
 const RED = '#e05252', REDBG = '#fde4e4', YEL = '#d4a017', YELBG = '#fff6cc';
@@ -212,7 +213,7 @@ if (COVER) {
     await pg.goto('file://' + tmp); await pg.evaluate(() => document.fonts.ready);
     const b = await (await pg.$('.card')).boundingBox();
     await ctx.close();
-    const scale = LONG / Math.max(b.width, b.height);
+    const scale = WIDTH ? WIDTH / b.width : LONG / Math.max(b.width, b.height);
     ctx = await browser.newContext({ viewport: { width: 1080, height: Math.ceil(b.height) }, deviceScaleFactor: scale });
     pg = await ctx.newPage();
     await pg.goto('file://' + tmp); await pg.evaluate(() => document.fonts.ready);
