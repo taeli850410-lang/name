@@ -540,4 +540,19 @@ with tab5:
 
     for c in checks.check_office(office):
         st.write(f"{ICON[c.level]} {c.message}")
+
+    st.divider()
+    st.markdown("**네이버 연결 점검**")
+    st.caption("크롬 창을 열어 글쓰기 화면의 제목 칸·본문 칸·저장 버튼을 찾을 수 있는지만 봅니다. 글을 넣거나 저장하지 않습니다. "
+               "처음에는 열린 크롬 창에서 직접 네이버에 로그인해 주세요 (한 번 하면 기억됩니다).")
+    if not settings.get("blog_id"):
+        st.caption("블로그 아이디를 저장하면 점검할 수 있습니다.")
+    elif st.button("네이버 화면 점검 (첫 로그인도 여기서)", key="check_in_settings"):
+        with st.status("화면 요소를 점검하는 중... 크롬 창을 확인해 주세요", expanded=True) as status:
+            box = st.empty()
+            res = run_draft_process(["--check"], box, timeout_sec=420)
+            if res and res["result"] == "checked" and "못 찾음" not in res["message"]:
+                status.update(label="준비 완료: 제목 칸·본문 칸·저장 버튼을 모두 찾았습니다.", state="complete")
+            else:
+                status.update(label=(res or {}).get("message", "결과를 받지 못했습니다. 크롬 창을 확인해 주세요."), state="error")
     st.caption(f"규칙 파일: {config.RULES_DIR} (글자수·금지어: ranking_rules.yaml, 네이버 화면 요소: naver_editor.yaml, 핫이슈: sources.yaml, 주제어 사전: terms.yaml)")

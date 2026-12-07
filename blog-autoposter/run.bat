@@ -6,4 +6,6 @@ if not exist .venv\Scripts\python.exe (
   pause
   exit /b 1
 )
-.venv\Scripts\python -m streamlit run app\main.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+echo Starting... the program opens in your browser in a few seconds. Keep this window open while you use it.
+start "" cmd /c "timeout /t 5 /nobreak >nul & start http://127.0.0.1:8501"
+.venv\Scripts\python -m streamlit run app\main.py

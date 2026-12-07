@@ -3,6 +3,8 @@ toolbarMode = "minimal"
 
 [server]
 address = "127.0.0.1"
+# 첫 실행 때 검은 창에서 이메일을 묻지 않도록 headless 로 켜고, 브라우저는 run.bat 이 엽니다.
+headless = true
 
 [browser]
 gatherUsageStats = false
