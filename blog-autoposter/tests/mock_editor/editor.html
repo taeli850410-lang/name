@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>시험용 글쓰기 화면</title>
+<style>
+  body { font-family: sans-serif; margin: 0; }
+  header { display: flex; gap: 8px; justify-content: flex-end; padding: 8px; border-bottom: 1px solid #ddd; }
+  .se-content { width: 700px; margin: 24px auto; }
+  .se-module-text { position: relative; min-height: 32px; margin-bottom: 16px; }
+  .se-placeholder { position: absolute; left: 0; top: 0; color: #aaa; pointer-events: none; }
+  .se-text-paragraph { min-height: 28px; outline: 1px dashed #eee; margin: 0; }
+  .se-popup-alert-confirm { position: fixed; inset: 30% 30%; background: #fff; border: 1px solid #333; padding: 16px; }
+  #toast { position: fixed; bottom: 16px; left: 50%; display: none; background: #333; color: #fff; padding: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <button type="button" class="save_btn__mock1" data-click-area="tpb.save"><span class="text__mock">저장</span></button>
+  <button type="button" class="save_count_btn__mock2" data-click-area="tpb.savelist" id="cnt">25</button>
+  <button type="button" class="publish_btn__mock3" data-click-area="tpb.publish"><span class="text__mock">발행</span></button>
+</header>
+
+<div class="se-help-panel" id="help">도움말 <button type="button" class="se-help-panel-close-button">닫기</button></div>
+
+<div class="se-content">
+  <div class="se-documentTitle">
+    <div class="se-module-text">
+      <span class="se-placeholder __se_placeholder se-fs32" id="ph-title">제목</span>
+      <p class="se-text-paragraph" contenteditable="true" id="title"></p>
+    </div>
+  </div>
+  <div class="se-component se-text">
+    <div class="se-module-text">
+      <span class="se-placeholder __se_placeholder" id="ph-body">글감과 함께 나의 일상을 기록해보세요!</span>
+      <div class="se-text-paragraph" contenteditable="true" id="body"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  window.__published = false;
+  window.__saved = 0;
+
+  function syncPlaceholders() {
+    document.getElementById('ph-title').style.display = document.getElementById('title').innerText.trim() ? 'none' : '';
+    document.getElementById('ph-body').style.display = document.getElementById('body').innerText.trim() ? 'none' : '';
+  }
+  document.addEventListener('input', syncPlaceholders);
+
+  document.querySelector('.publish_btn__mock3').onclick = () => { window.__published = true; };
+  document.querySelector('.save_btn__mock1').onclick = () => {
+    window.__saved += 1;
+    const cnt = document.getElementById('cnt');
+    cnt.textContent = String(Number(cnt.textContent) + 1);
+    const t = document.getElementById('toast');
+    t.textContent = '임시저장 되었습니다.';
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3000);
+  };
+  document.querySelector('.se-help-panel-close-button').onclick = () => { document.getElementById('help').remove(); };
+
+  if (q.get('nopaste') === '1') {
+    // 실제 붙여넣기를 막아 '글자만 입력' 경로를 시험
+    document.addEventListener('paste', e => { e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  } else {
+    document.getElementById('body').addEventListener('paste', e => {
+      const html = e.clipboardData.getData('text/html');
+      const text = e.clipboardData.getData('text/plain');
+      if (!html && !text) return;
+      e.preventDefault();
+      const target = document.getElementById('body');
+      if (html) target.insertAdjacentHTML('beforeend', html);
+      else target.insertAdjacentText('beforeend', text);
+      syncPlaceholders();
+    });
+  }
+
+  if (q.get('prefilled') === '1') {
+    document.getElementById('body').innerText = '예전에 쓰던 글';
+    syncPlaceholders();
+  }
+
+  if (q.get('resume')) {
+    const pop = document.createElement('div');
+    pop.className = 'se-popup-alert-confirm';
+    pop.innerHTML = '작성 중인 글이 있습니다. 이어서 작성하시겠습니까? ' +
+      '<button class="se-popup-button-cancel">취소</button><button class="se-popup-button-confirm">확인</button>';
+    pop.querySelectorAll('button').forEach(b => b.onclick = () => pop.remove());
+    document.body.appendChild(pop);
+    if (q.get('resume') === 'autoclose') setTimeout(() => pop.remove(), 1500);
+  }
+</script>
+</body>
+</html>

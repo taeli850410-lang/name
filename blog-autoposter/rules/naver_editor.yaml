@@ -1,0 +1,80 @@
+# 네이버 블로그 스마트에디터 ONE 화면 요소 목록
+# 네이버가 화면을 바꿔서 임시저장이 멈추면 이 파일만 고치면 됩니다.
+# 각 항목은 위에서부터 차례로 찾고, 처음 찾은 것을 씁니다.
+# 'python -m app.core.naver_draft --check' 로 어떤 항목이 지금 화면에서 찾아지는지 확인할 수 있습니다.
+
+version: "2026.12"
+
+# {blog_id} 는 설정 화면에 넣은 블로그 아이디로 바뀝니다.
+write_url: "https://blog.naver.com/PostWriteForm.naver?blogId={blog_id}&Redirect=Write"
+
+# 글쓰기 화면이 iframe 안에 들어 있는 경우 (blog.naver.com/아이디?Redirect=Write 로 들어갈 때)
+frames:
+  - "iframe#mainFrame"
+
+# 편집기가 다 열렸는지 판단하는 요소
+editor_ready:
+  - ".se-content"
+  - ".se-documentTitle"
+
+# 제목 입력칸 (위에서부터 시도. 마지막 두 줄은 빈 칸 안내 글자 '제목'을 누르는 방법)
+title:
+  - ".se-documentTitle .se-text-paragraph"
+  - ".se-section-documentTitle .se-text-paragraph"
+  - ".se-title-text"
+  - ".se-documentTitle .se-placeholder"
+  - ".se-placeholder.se-fs32"
+
+# 제목 영역 전체 (제목이 들어갔는지 확인할 때 씀)
+title_container:
+  - ".se-documentTitle"
+  - ".se-section-documentTitle"
+
+# 본문 첫 줄
+body:
+  - ".se-component.se-text .se-text-paragraph"
+  - ".se-section-text .se-text-paragraph"
+  - ".se-content [contenteditable='true']"
+  - ".se-component.se-text .se-placeholder"
+
+# 본문 전체를 감싸는 영역 (붙여넣기가 됐는지 글자 길이로 확인)
+body_container:
+  - ".se-content"
+
+# 상단 '저장' 버튼 (임시저장). '발행' 버튼은 절대 넣지 않습니다.
+save_button:
+  - "button[data-click-area='tpb.save']"
+  - "button[class*='save_btn']:not([class*='count'])"
+  - "button:text-is('저장')"
+
+# '저장' 옆 임시저장 글 개수 (저장 후 숫자가 1 늘었는지 확인)
+save_count:
+  - "button[class*='save_count']"
+  - "[class*='save_count']"
+
+# 저장 뒤 화면에 잠깐 뜨는 안내 문구 중 하나라도 보이면 저장 완료로 봅니다.
+save_done_texts:
+  - "임시저장"
+  - "저장되었습니다"
+  - "저장 되었습니다"
+
+# '작성 중인 글이 있습니다' 이어쓰기 안내 창
+resume_popup:
+  - ".se-popup-alert-confirm"
+  - ".se-popup-alert"
+
+# 처음 들어가면 뜨는 도움말 패널 닫기 버튼 (닫아도 글에는 영향 없음)
+help_close:
+  - ".se-help-panel-close-button"
+
+# 로그인 화면 주소에 들어 있는 글자
+login_url_markers:
+  - "nid.naver.com"
+
+# 이 글자가 주소나 화면에 보이면 보호조치·보안 화면으로 보고 즉시 멈춥니다.
+blocked_url_markers:
+  - "nid.naver.com/user2/help"
+  - "/login/ext/protect"
+blocked_text_markers:
+  - "보호조치"
+  - "비정상적인 활동"
