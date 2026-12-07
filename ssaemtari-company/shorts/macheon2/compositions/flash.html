@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #root #flash-sheet { position: absolute; inset: 0; background: #ffffff; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="flash" data-width="1080" data-height="1920">
+    <div id="flash-sheet" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      // 하드컷마다 한 번: 0.92 → 0, 4 프레임. 초당 3번을 넘지 않는다(광과민 기준).
+      var tl = gsap.timeline({ paused: true });
+      tl.set("#flash-sheet", { opacity: 0 }, 0);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#ffffff" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 2.87);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#ffffff" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 5.06);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#c8ec5a" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 7.14);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#c8ec5a" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 9.992);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#ffffff" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 17.562);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#c8ec5a" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 24.035);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#ffffff" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 28.832);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#ffffff" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 32.992);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#c8ec5a" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 35.971);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#ffffff" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 39.805);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#c8ec5a" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 49.788);
+      tl.fromTo("#flash-sheet", { opacity: 0.92, backgroundColor: "#ffffff" }, { opacity: 0, duration: 0.13, ease: "power2.out", immediateRender: false }, 53.058);
+      window.__timelines["flash"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,123 @@
+<!-- 템플릿: 이중 중괄호 자리는 tools/build.py 가 말소리 단어 시각으로 채운다. compositions/ 쪽은 생성물이다. -->
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; font-weight: 900; src: url("assets/fonts/Pretendard-Black.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 700; src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Pretendard", sans-serif; color: #f7f7f2; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; word-break: keep-all; }
+    #root .bg { position: absolute; inset: 0; background: #0b0d0c; }
+    #root .cam { position: absolute; inset: 0; }
+    #root .line { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+    #root .y { color: #ffd400; }
+    #root .muted { color: #9a9aa3; }
+    #root .odo { display: inline-block; line-height: 1; white-space: nowrap; }
+    #root .odo-win { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+    #root .odo-strip { display: inline-flex; flex-direction: column; }
+    #root .odo-strip span, #root .odo-ch { display: block; height: 1em; line-height: 1em; }
+    #root .odo-ch { display: inline-block; vertical-align: top; }
+    /* A — 연락 안내(노란 화면) */
+    #m14-a-bg { position: absolute; inset: 0; background: #c8ec5a; }
+    #m14-a-cam { color: #0c1a12; }
+    #m14-a-k { top: 330px; font-size: 76px; font-weight: 800; }
+    #m14-a-k span { display: inline-block; margin: 0 0.12em; }
+    #m14-a-big { top: 440px; font-size: 196px; font-weight: 900; line-height: 1; letter-spacing: -0.05em; }
+    #m14-a-tel { top: 700px; }
+    #m14-a-tel span { display: inline-block; background: #0c1a12; color: #c8ec5a; font-size: 100px; font-weight: 900; line-height: 1;
+      padding: 26px 46px 30px; border-radius: 28px; letter-spacing: -0.01em; }
+    #m14-a-co { top: 908px; font-size: 50px; font-weight: 900; }
+    #m14-a-ag { top: 978px; font-size: 42px; font-weight: 700; }
+
+    /* B — 끝 화면: 명함 + 매물 표시 사항 + 고지. 아래쪽 오른편은 앱 버튼 자리라 오른쪽 여백을 넓게 둔다 */
+    #m14-b { --gold: #c9ab6c; }
+    #m14-b-office { position: absolute; left: 90px; right: 90px; top: 252px; }
+    #m14-b-co { font-size: 46px; font-weight: 900; line-height: 1.2; color: var(--gold); white-space: nowrap; }
+    #m14-b-rule { height: 3px; margin-top: 14px; background: var(--gold); transform-origin: 0 50%; }
+    #m14-b-name { display: flex; align-items: baseline; gap: 30px; margin-top: 14px; }
+    #m14-b-name b { font-size: 76px; font-weight: 900; line-height: 1.1; letter-spacing: 0.22em; }
+    #m14-b-name span { font-size: 40px; font-weight: 700; }
+    #m14-b-contact { display: grid; grid-template-columns: 170px 1fr; row-gap: 2px; margin-top: 12px; align-items: baseline; }
+    #m14-b-contact .k { font-size: 30px; font-weight: 700; color: #c9c9cf; }
+    #m14-b-contact .v { font-size: 38px; font-weight: 800; letter-spacing: 0; }
+    #m14-b-contact .v.mail { font-size: 34px; }
+    #m14-b-addr { margin-top: 12px; font-size: 30px; font-weight: 700; }
+    #m14-b-reg { margin-top: 8px; font-size: 28px; font-weight: 700; color: #c9c9cf; }
+    #m14-b-fr { margin-top: 8px; font-size: 28px; font-weight: 500; color: #9a9aa3; letter-spacing: 0; }
+
+    #m14-b-prop { position: absolute; left: 90px; right: 130px; top: 790px; }
+    #m14-b-t { font-size: 38px; font-weight: 900; color: var(--gold); }
+    #m14-b-rule2 { height: 2px; margin-top: 12px; background: #3a3a42; }
+    #m14-b-list { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+    #m14-b-list .r { display: grid; grid-template-columns: 160px 1fr; align-items: baseline; }
+    #m14-b-list .k { font-size: 28px; font-weight: 700; color: #9a9aa3; }
+    #m14-b-list .v { font-size: 30px; font-weight: 800; line-height: 1.3; }
+    #m14-b-note { margin-top: 12px; font-size: 28px; font-weight: 500; color: #9a9aa3; line-height: 1.4; letter-spacing: -0.03em; }
+    #m14-b-blog { margin-top: 6px; font-size: 28px; font-weight: 700; color: #c9c9cf; }
+  </style>
+  <div id="root" data-composition-id="m14" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+
+    <div id="m14-a" class="clip" data-start="0" data-duration="3.27">
+      <div id="m14-a-bg"></div>
+      <div class="cam" id="m14-a-cam">
+        <div class="line" id="m14-a-k"><span>자세한 정보를</span><span>알고 싶으시면</span></div>
+        <div class="line" id="m14-a-big">연락주세요</div>
+        <div class="line" id="m14-a-tel"><span>010-4286-0252</span></div>
+        <div class="line" id="m14-a-co">(주)센츄리21부동산중개법인</div>
+        <div class="line" id="m14-a-ag">이태리 공인중개사</div>
+      </div>
+    </div>
+
+    <div id="m14-b" class="clip" data-start="3.27" data-duration="6.942">
+      <div class="cam" id="m14-b-cam">
+        <div id="m14-b-office">
+          <div id="m14-b-co">(주)센츄리21부동산중개법인</div>
+          <div id="m14-b-rule"></div>
+          <div id="m14-b-name"><b>이태리</b><span>공인중개사</span></div>
+          <div id="m14-b-contact">
+            <span class="k">Mobile</span><span class="v">010-4286-0252</span>
+            <span class="k">Direct</span><span class="v">02-2027-7073</span>
+            <span class="k">E-mail</span><span class="v mail">taeli850410@gmail.com</span>
+          </div>
+          <div id="m14-b-addr">서울특별시 강남구 테헤란로87길 21 동성빌딩 11층</div>
+          <div id="m14-b-reg">등록번호 11680-2017-00222 · 대표 공인중개사 김동현</div>
+          <div id="m14-b-fr">Each office is independently owned and operated.</div>
+        </div>
+
+        <div id="m14-b-prop">
+          <div id="m14-b-t">매물 정보</div>
+          <div id="m14-b-rule2"></div>
+          <div id="m14-b-list">
+            <div class="r"><span class="k">소재지</span><span class="v">서울 송파구 마천동 (마천2구역)</span></div>
+            <div class="r"><span class="k">종류</span><span class="v">다세대</span></div>
+            <div class="r"><span class="k">거래</span><span class="v">매매 11억대 · 프리미엄 4억대</span></div>
+            <div class="r"><span class="k">사업</span><span class="v">주택정비형 재개발 · 조합설립인가 진행 중</span></div>
+            <div class="r"><span class="k">계획(안)</span><span class="v">1,729세대 · 최고 41층 · 13개 동</span></div>
+          </div>
+          <div id="m14-b-note">※ 계획(안)·조감도는 서울시 신속통합기획 가이드라인(마천동 183 일대) 자료로, 정비계획 과정에서 바뀔 수 있습니다. 시세: 재개발닷컴. 총투자금은 추정치이며 이자·취득세 등 미포함.</div>
+          <div id="m14-b-blog">쌤태리부동산컨설팅 블로그 · blog.naver.com/christy0410</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var K = window.KIT;
+      var kk = document.querySelectorAll("#m14-a-k span");
+      K.words(tl, [kk[0]], 0.1);
+      K.words(tl, [kk[1]], 1.14);
+      K.slam(tl, document.getElementById("m14-a-big"), 2, 1.9);
+      K.shake(tl, document.getElementById("m14-a-cam"), 2 + 0.04, 22);
+      // 전화번호가 찍히고, 사무소·이름이 뒤따른다
+      K.pop(tl, document.getElementById("m14-a-tel"), 2 + 0.15, 1.3);
+      K.words(tl, document.querySelectorAll("#m14-a-co, #m14-a-ag"), 2 + 0.35, 0.1);
+      // B — 끝 화면. 명함이 먼저, 매물 표시 사항이 이어서. 3초 넘게 그대로 선다
+      K.words(tl, [document.getElementById("m14-b-co")], 3.27 + 0.05);
+      tl.fromTo("#m14-b-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 3.27 + 0.08);
+      K.words(tl, document.querySelectorAll("#m14-b-name, #m14-b-contact, #m14-b-addr, #m14-b-reg, #m14-b-fr"), 3.27 + 0.14, 0.05);
+      K.words(tl, document.querySelectorAll("#m14-b-t, #m14-b-rule2, #m14-b-list .r, #m14-b-note, #m14-b-blog"), 3.27 + 0.4, 0.04);
+      window.__timelines["m14"] = tl;
+    })();
+  </script>
+</template>

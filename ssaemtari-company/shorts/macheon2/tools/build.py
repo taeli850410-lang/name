@@ -112,10 +112,10 @@ DUR = {sid: du for sid, _, du in scenes}
 A = {}
 A["m01"] = dict(w2=T("l01", "바로"), w3=T("l01", "앞"), chip=T("l01", "다세대"),
                 b_start=T("l01", "매매가") - 0.1, big=T("l01", "11억대"))
-A["m02"] = dict(big=T("l02", "4억대"), b_start=T("l02", "멈췄던") - 0.1, run=T("l02", "다시"), q=L["l02b"]["start"])
+A["m02"] = dict(big=T("l02", "4억대"), b_start=T("l02", "멈췄던") - 0.1, run=T("l02", "다시"))
 A["m03"] = dict(area=T("l03", "7만"), sin=T("l03", "신속통합기획"))
 A["m05"] = dict(f41=T("l04", "41층"), hh=T("l04", "1,729세대"), up=T("l04", "3종"))
-A["m08"] = dict(st=T("l05", "마천역은"), m1=T("l05", "1분"), sc=T("l05", "마천초등학교는"), m52=T("l05", "바로"))
+A["m08"] = dict(st=T("l05", "마천역은"), m1=T("l05", "1분"), sc=T("l05", "마천초등학교는"), m52=T("l05", "마천초등학교는") + 0.3)
 A["m09"] = dict(g=T("l06", "4,300"), sk=T("l06", "선큰광장"), b_start=T("l06", "성내천까지") - 0.1, walk=T("l06", "산책길이"))
 A["m11"] = dict(now=T("l07", "조합설립인가를"))
 A["m11"].update(nx1=A["m11"]["now"] + 0.9, nx2=A["m11"]["now"] + 1.3)
@@ -217,7 +217,7 @@ def highlight(text: str) -> str:
 
 
 # 화면 글자가 내레이션과 똑같은 줄은 자막을 달지 않는다 (마지막 "자세한 정보를 알고 싶으시면 연락주세요"가 두 번 보이지 않게)
-NO_CAPTION = {"l02b", "l10"}  # 화면 큰 글자와 거의 같은 문장은 자막을 달지 않는다
+NO_CAPTION = {"l10"}  # 화면 큰 글자와 거의 같은 문장은 자막을 달지 않는다
 groups = []
 for line in timing["lines"]:
     if line["id"] not in NO_CAPTION:

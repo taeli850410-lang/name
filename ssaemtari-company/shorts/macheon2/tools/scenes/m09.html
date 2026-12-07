@@ -74,7 +74,7 @@
       tl.fromTo("#m09-b-img", { scale: 1.0 }, { scale: 1.08, duration: {{b_dur}}, ease: "none" }, {{b_start}});
       K.words(tl, [document.getElementById("m09-b-k")], {{b_start}} + 0.08);
       K.slam(tl, document.getElementById("m09-b-big"), {{walk}}, 1.5);
-      K.pop(tl, document.getElementById("m09-b-chip"), {{walk}} + 0.5, 1.3);
+      K.pop(tl, document.getElementById("m09-b-chip"), {{b_start}} + 0.35, 1.3);
       window.__timelines["m09"] = tl;
     })();
   </script>

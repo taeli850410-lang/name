@@ -1,0 +1,84 @@
+<!-- 템플릿: 이중 중괄호 자리는 tools/build.py 가 말소리 단어 시각으로, 이중 대괄호 자리는 office.json 으로 채운다. compositions/ 쪽은 생성물이다. -->
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; font-weight: 900; src: url("assets/fonts/Pretendard-Black.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 700; src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Pretendard", sans-serif; color: #f3f7f0; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; word-break: keep-all; }
+    #root .bg { position: absolute; inset: 0; background: #0c1a12; }
+    #root .cam { position: absolute; inset: 0; }
+    #root .line { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+    #root .abs { position: absolute; white-space: nowrap; }
+    #root .lime { color: #c8ec5a; }
+    #root .hot { color: #ff8a3d; }
+    #root .muted { color: #98ad9f; }
+    #root .odo { display: inline-block; line-height: 1; white-space: nowrap; }
+    #root .odo-win { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+    #root .odo-strip { display: inline-flex; flex-direction: column; }
+    #root .odo-strip span, #root .odo-ch { display: block; height: 1em; line-height: 1em; }
+    #root .odo-ch { display: inline-block; vertical-align: top; }
+    #root .ph { position: absolute; overflow: hidden; background: #14281c; }
+    #root .ph img { position: absolute; display: block; }
+    #root .phnote { position: absolute; left: 30px; bottom: 16px; font-size: 28px; font-weight: 700; color: #e6eee8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); white-space: nowrap; }
+    #root .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(transparent, rgba(12, 26, 18, 0.9)); }
+    #root .chip { display: inline-block; padding: 10px 26px; border-radius: 999px; font-weight: 900; white-space: nowrap; }
+    #root .chip.lime { background: #c8ec5a; color: #0c1a12; }
+    #root .chip.outl { border: 3px solid #c8ec5a; color: #c8ec5a; background: rgba(12, 26, 18, 0.85); }
+    #root .chip.dark { background: #0c1a12; color: #c8ec5a; }
+    #m01-a-ph { inset: 0; }
+    #m01-a-img { left: -1141px; top: 0; width: 2902px; height: 1920px; transform-origin: 1681px 1060px; }
+    #m01-a-dim { position: absolute; inset: 0; background: linear-gradient(rgba(12, 26, 18, 0.8), rgba(12, 26, 18, 0.45) 45%, rgba(12, 26, 18, 0.88) 78%); }
+    #m01-a-note { top: 1296px; font-size: 28px; font-weight: 700; color: #cfdcd3; letter-spacing: 0; }
+    #m01-a-k { top: 360px; font-size: 52px; font-weight: 800; color: #cfdcd3; }
+    #m01-a-big { top: 440px; font-size: 250px; font-weight: 900; line-height: 1; letter-spacing: -0.05em; }
+    #m01-a-sub { top: 712px; font-size: 128px; font-weight: 900; line-height: 1; }
+    #m01-a-sub span { display: inline-block; margin: 0 0.1em; }
+    #m01-a-chip { top: 892px; }
+    #m01-a-chip .chip { font-size: 64px; }
+    #m01-b-bg { position: absolute; inset: 0; background: #c8ec5a; }
+    #m01-b-cam { color: #0c1a12; }
+    #m01-b-k { top: 420px; font-size: 84px; font-weight: 900; }
+    #m01-b-big { top: 530px; font-size: 300px; font-weight: 900; line-height: 1; letter-spacing: -0.05em; }
+    #m01-b-sub { top: 880px; font-size: 52px; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="m01" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+    <div id="m01-a" class="clip" data-start="0" data-duration="2.87">
+      <div class="ph" id="m01-a-ph"><img id="m01-a-img" src="assets/photos/entrance.jpg" alt="마천2구역 진입마당 계획안" /><div id="m01-a-dim"></div></div>
+      <div class="line" id="m01-a-note">계획(안) 예시 · 서울시 신속통합기획 가이드라인</div>
+      <div class="cam" id="m01-a-cam">
+        <div class="line" id="m01-a-k">송파구 마천동</div>
+        <div class="line lime" id="m01-a-big">마천역</div>
+        <div class="line" id="m01-a-sub"><span>바로</span><span>앞</span></div>
+        <div class="line" id="m01-a-chip"><span class="chip lime">다세대</span></div>
+      </div>
+    </div>
+    <div id="m01-b" class="clip" data-start="2.87" data-duration="2.19">
+      <div id="m01-b-bg"></div>
+      <div class="cam" id="m01-b-cam">
+        <div class="line" id="m01-b-k">매매가</div>
+        <div class="line" id="m01-b-big">11억대</div>
+        <div class="line" id="m01-b-sub">마천2구역 · 다세대</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var K = window.KIT;
+      // A — 첫 프레임이 썸네일: 계획안 사진 위에 "마천역" 이 서 있다
+      tl.fromTo("#m01-a-img", { scale: 1.0 }, { scale: 1.08, duration: 2.87, ease: "none" }, 0);
+      var sub = document.querySelectorAll("#m01-a-sub span");
+      K.words(tl, [sub[0]], 0.87);
+      K.words(tl, [sub[1]], 1.15);
+      K.pop(tl, document.getElementById("m01-a-chip"), 1.85, 1.3);
+      // B — 라임 화면 하드컷, "십일억대" 에 착지
+      K.words(tl, [document.getElementById("m01-b-k")], 2.87 + 0.05);
+      K.slam(tl, document.getElementById("m01-b-big"), 3.41, 1.8);
+      K.shake(tl, document.getElementById("m01-b-cam"), 3.41 + 0.05, 22);
+      K.words(tl, [document.getElementById("m01-b-sub")], 3.41 + 0.35);
+      window.__timelines["m01"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; font-weight: 700; src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Pretendard", sans-serif; pointer-events: none; }
+    #root #chrome-tag { position: absolute; left: 56px; top: 172px; font-size: 28px; font-weight: 700; color: #c8ec5a;
+      background: rgba(12, 26, 18, 0.9); border: 2px solid #c8ec5a; padding: 6px 16px; border-radius: 10px; letter-spacing: -0.01em; }
+    #root .ghost { position: absolute; left: 0; right: 0; top: 1400px; text-align: center; font-size: 400px; font-weight: 700; line-height: 1;
+      color: transparent; -webkit-text-stroke: 3px rgba(152, 173, 159, 0.22); letter-spacing: -0.04em; }
+    #root .gin { display: inline-block; }
+    #root #chrome-bar { position: absolute; left: 0; right: 0; top: 1360px; height: 6px; background: rgba(255, 255, 255, 0.14); }
+    #root #chrome-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #c8ec5a; transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="chrome" data-width="1080" data-height="1920">
+    <div id="chrome-tag">마천2구역 · 다세대 매물</div>
+    <div id="ghost-01" class="ghost clip" data-start="0" data-duration="5.06" data-layout-ignore><span class="gin">01</span></div>
+    <div id="ghost-02" class="ghost clip" data-start="5.06" data-duration="4.932" data-layout-ignore><span class="gin">02</span></div>
+    <div id="ghost-03" class="ghost clip" data-start="9.992" data-duration="7.57" data-layout-ignore><span class="gin">03</span></div>
+    <div id="ghost-04" class="ghost clip" data-start="17.562" data-duration="6.473" data-layout-ignore><span class="gin">04</span></div>
+    <div id="ghost-05" class="ghost clip" data-start="24.035" data-duration="4.797" data-layout-ignore><span class="gin">05</span></div>
+    <div id="ghost-06" class="ghost clip" data-start="28.832" data-duration="7.139" data-layout-ignore><span class="gin">06</span></div>
+    <div id="ghost-07" class="ghost clip" data-start="35.971" data-duration="3.834" data-layout-ignore><span class="gin">07</span></div>
+    <div id="ghost-08" class="ghost clip" data-start="39.805" data-duration="9.983" data-layout-ignore><span class="gin">08</span></div>
+    <div id="ghost-09" class="ghost clip" data-start="49.788" data-duration="10.212" data-layout-ignore><span class="gin">09</span></div>
+    <div id="chrome-bar" data-layout-ignore><div id="chrome-fill"></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#chrome-fill", { scaleX: 0 }, { scaleX: 1, duration: 60, ease: "none" }, 0);
+      tl.fromTo("#ghost-01 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 0);
+      tl.fromTo("#ghost-02 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 5.06);
+      tl.fromTo("#ghost-03 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 9.992);
+      tl.fromTo("#ghost-04 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 17.562);
+      tl.fromTo("#ghost-05 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 24.035);
+      tl.fromTo("#ghost-06 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 28.832);
+      tl.fromTo("#ghost-07 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 35.971);
+      tl.fromTo("#ghost-08 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 39.805);
+      tl.fromTo("#ghost-09 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 49.788);
+      window.__timelines["chrome"] = tl;
+    })();
+  </script>
+</template>

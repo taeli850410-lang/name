@@ -1,0 +1,73 @@
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Pretendard", sans-serif; }
+    #root .cap { position: absolute; left: 70px; right: 70px; top: 1150px; text-align: center; word-break: keep-all; }
+    #root .cap-in { display: inline; font-size: 50px; font-weight: 800; line-height: 1.42; color: #ffffff; letter-spacing: -0.02em;
+      background: #0c1a12; padding: 8px 22px; border-radius: 14px;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    #root .hl { color: #c8ec5a; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-01" class="cap clip" data-start="0.12" data-duration="1.69"><span class="cap-in">마천역 바로 앞,</span></div>
+    <div id="cap-02" class="cap clip" data-start="1.81" data-duration="1.56"><span class="cap-in">다세대 한 채가 매매가</span></div>
+    <div id="cap-03" class="cap clip" data-start="3.37" data-duration="1.38"><span class="cap-in"><span class="hl">11억대에</span> 나왔습니다.</span></div>
+    <div id="cap-04" class="cap clip" data-start="5.12" data-duration="2.08"><span class="cap-in">프리미엄은 <span class="hl">4억대.</span></span></div>
+    <div id="cap-05" class="cap clip" data-start="7.2" data-duration="1.22"><span class="cap-in">멈췄던 시계가 다시</span></div>
+    <div id="cap-06" class="cap clip" data-start="8.42" data-duration="1.632"><span class="cap-in">도는 <span class="hl">마천2구역입니다.</span></span></div>
+    <div id="cap-07" class="cap clip" data-start="10.052" data-duration="3.02"><span class="cap-in">송파구 마천동 <span class="hl">183번지</span> 일대,</span></div>
+    <div id="cap-08" class="cap clip" data-start="13.072" data-duration="3.2"><span class="cap-in">약 <span class="hl">7만</span> <span class="hl">5천㎡가</span> 신속통합기획으로</span></div>
+    <div id="cap-09" class="cap clip" data-start="16.272" data-duration="1.31"><span class="cap-in">다시 태어납니다.</span></div>
+    <div id="cap-10" class="cap clip" data-start="17.622" data-duration="2.02"><span class="cap-in">최고 <span class="hl">41층,</span></span></div>
+    <div id="cap-11" class="cap clip" data-start="19.642" data-duration="1.92"><span class="cap-in"><span class="hl">1,729세대</span> 규모로,</span></div>
+    <div id="cap-12" class="cap clip" data-start="21.562" data-duration="1.32"><span class="cap-in">용도지역도 <span class="hl">3종으로</span></span></div>
+    <div id="cap-13" class="cap clip" data-start="22.882" data-duration="1.19"><span class="cap-in">올라갑니다.</span></div>
+    <div id="cap-14" class="cap clip" data-start="24.095" data-duration="2.34"><span class="cap-in">마천역은 걸어서 <span class="hl">1분,</span></span></div>
+    <div id="cap-15" class="cap clip" data-start="26.435" data-duration="2.39"><span class="cap-in">마천초등학교는 바로 옆입니다.</span></div>
+    <div id="cap-16" class="cap clip" data-start="28.892" data-duration="2.16"><span class="cap-in">역 앞엔 <span class="hl">4,300㎡</span></span></div>
+    <div id="cap-17" class="cap clip" data-start="31.052" data-duration="2"><span class="cap-in">녹지와 선큰광장,</span></div>
+    <div id="cap-18" class="cap clip" data-start="33.052" data-duration="1.3"><span class="cap-in">성내천까지 이어지는</span></div>
+    <div id="cap-19" class="cap clip" data-start="34.352" data-duration="1.61"><span class="cap-in">산책길이 생깁니다.</span></div>
+    <div id="cap-20" class="cap clip" data-start="36.031" data-duration="1.14"><span class="cap-in">사업은 지금,</span></div>
+    <div id="cap-21" class="cap clip" data-start="37.171" data-duration="1.28"><span class="cap-in">조합설립인가를</span></div>
+    <div id="cap-22" class="cap clip" data-start="38.451" data-duration="1.02"><span class="cap-in">진행하고 있습니다.</span></div>
+    <div id="cap-23" class="cap clip" data-start="39.865" data-duration="1.02"><span class="cap-in">주변 신축</span></div>
+    <div id="cap-24" class="cap clip" data-start="40.885" data-duration="3.759"><span class="cap-in"><span class="hl">84㎡는</span> <span class="hl">19억에서</span> <span class="hl">22억</span> 원.</span></div>
+    <div id="cap-25" class="cap clip" data-start="44.644" data-duration="2.38"><span class="cap-in">이 매물로 같은 평형에 입주하면,</span></div>
+    <div id="cap-26" class="cap clip" data-start="47.024" data-duration="1.54"><span class="cap-in">총투자금은 <span class="hl">18억대로</span></span></div>
+    <div id="cap-27" class="cap clip" data-start="48.564" data-duration="1.1"><span class="cap-in">추산됩니다.</span></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cap-01 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 0.12);
+      tl.fromTo("#cap-02 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 1.81);
+      tl.fromTo("#cap-03 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 3.37);
+      tl.fromTo("#cap-04 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 5.12);
+      tl.fromTo("#cap-05 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 7.2);
+      tl.fromTo("#cap-06 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 8.42);
+      tl.fromTo("#cap-07 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 10.052);
+      tl.fromTo("#cap-08 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 13.072);
+      tl.fromTo("#cap-09 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 16.272);
+      tl.fromTo("#cap-10 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 17.622);
+      tl.fromTo("#cap-11 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 19.642);
+      tl.fromTo("#cap-12 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 21.562);
+      tl.fromTo("#cap-13 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 22.882);
+      tl.fromTo("#cap-14 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 24.095);
+      tl.fromTo("#cap-15 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 26.435);
+      tl.fromTo("#cap-16 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 28.892);
+      tl.fromTo("#cap-17 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 31.052);
+      tl.fromTo("#cap-18 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 33.052);
+      tl.fromTo("#cap-19 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 34.352);
+      tl.fromTo("#cap-20 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 36.031);
+      tl.fromTo("#cap-21 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 37.171);
+      tl.fromTo("#cap-22 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 38.451);
+      tl.fromTo("#cap-23 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 39.865);
+      tl.fromTo("#cap-24 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 40.885);
+      tl.fromTo("#cap-25 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 44.644);
+      tl.fromTo("#cap-26 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 47.024);
+      tl.fromTo("#cap-27 .cap-in", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power2.out" }, 48.564);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>
