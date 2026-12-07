@@ -37,6 +37,8 @@
 | `assets/video/cta.mp4` | 의뢰인 제작 영상(지도 → 와이어프레임 → 완성 조감도), H.264 1280×720 로 바꾸고 소리를 뺌 |
 | `assets/photos/` | 가이드라인 PDF 그림(위치도 · 종합구상도 · 건축배치 · 진입마당 · 선큰광장 · 성내천변) |
 | `renders/macheon2-shorts.mp4` | 완성 영상 |
+| `youtube.md` | 유튜브 제목 · 설명 · 해시태그 3개 |
+| `thumbnail/thumbnail_9x16.jpg` · `thumbnail_16x9.jpg` | 썸네일(쇼츠 1080×1920 · 일반 1280×720). `thumb_*.html` 을 고치고 `node tools/thumbnail.mjs` |
 | `renders/card-11eok-4eok.mp4` | 매물 카드 영상(의뢰인 제공) 숫자만 11억대 · 4억대로 바꾼 사본 |
 
 ## 다시 만들기
