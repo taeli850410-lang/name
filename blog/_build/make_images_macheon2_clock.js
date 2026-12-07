@@ -1,0 +1,183 @@
+// 마천2구역 '멈췄던 시계' 글의 인포그래픽 5장 (초록 톤, 가로 1080px PNG). 숫자는 content_macheon2_clock.js 와 같다.
+// 사용법: FONT_DIR=<Pretendard woff2 폴더> NODE_PATH=$(npm root -g) node make_images_macheon2_clock.js <출력 폴더>
+// 연락처가 들어가는 상담 배너는 만들지 않는다.
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const OUT = path.resolve(process.argv[2] || '.');
+const FONT_DIR = process.env.FONT_DIR;
+if (!FONT_DIR) { console.error('FONT_DIR 가 필요합니다'); process.exit(1); }
+fs.mkdirSync(OUT, { recursive: true });
+
+const INK = '#1d2b1f', SUB = '#4b5a4d', MUTED = '#7d8a7f', GREEN = '#2f9e44', DG = '#1e6b31', LG = '#e6f4e2', OR = '#e8590c', GRID = '#e3ebe0', OTHER = '#b9c7b5';
+const font = w => `@font-face{font-family:P;font-weight:${w};src:url(file://${FONT_DIR}/Pretendard-${{ 400: 'Regular', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold' }[w]}.woff2) format('woff2')}`;
+const CSS = [400, 600, 700, 800].map(font).join('\n') + `
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P,sans-serif;color:${INK};-webkit-font-smoothing:antialiased;width:720px;background:#fff;word-break:keep-all}
+.card{width:720px;padding:38px 38px 24px;background:linear-gradient(165deg,#eef8e8 0%,#f6fbef 55%,#fffbea 100%);position:relative}
+.kicker{display:inline-block;background:#fff;color:${DG};font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;box-shadow:0 1px 3px rgba(30,80,30,.12)}
+h1{font-size:34px;line-height:1.28;font-weight:800;margin:16px 0 8px;letter-spacing:-.6px}
+h1 em{font-style:normal;color:${GREEN}}
+.sub{font-size:15px;color:${SUB};line-height:1.6}
+.panel{background:#fff;border-radius:18px;padding:22px 24px;margin-top:18px;box-shadow:0 2px 12px rgba(30,80,30,.08)}
+.ptitle{font-size:15px;font-weight:700;margin-bottom:14px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:16px;font-size:11.5px;color:${MUTED};line-height:1.55}
+.brand{text-align:right;white-space:nowrap}
+.brand b{display:block;font-weight:800;color:${DG};font-size:13.5px}
+.brand span{display:inline-block;margin-top:5px;background:#fff;border:2px solid ${INK};border-radius:999px;padding:3px 11px;font-size:12px;font-weight:800;color:#d6336c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.stat{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 2px 12px rgba(30,80,30,.08)}
+.stat .l{font-size:13px;color:${SUB};font-weight:600}
+.stat .v{font-size:26px;font-weight:800;margin:3px 0 1px;letter-spacing:-.5px}
+.stat .d{font-size:12px;color:${MUTED}}
+.note{background:#f4f8f1;border-radius:12px;padding:12px 14px;font-size:13px;color:${SUB};line-height:1.6;margin-top:14px}
+`;
+const foot = src => `<div class="foot"><div>${src}</div><div class="brand"><b>쌤태리 부동산 컨설팅</b><span>매도 문의도 환영!</span></div></div>`;
+const page = inner => `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>${CSS}</style></head><body>${inner}</body></html>`;
+const clock = (s = 120) => `<svg width="${s}" height="${s}" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#fff" stroke="${GREEN}" stroke-width="8"/>
+  ${[...Array(12)].map((_, i) => { const a = i * Math.PI / 6; return `<line x1="${60 + 40 * Math.sin(a)}" y1="${60 - 40 * Math.cos(a)}" x2="${60 + 46 * Math.sin(a)}" y2="${60 - 46 * Math.cos(a)}" stroke="${DG}" stroke-width="${i % 3 ? 2 : 4}" stroke-linecap="round"/>`; }).join('')}
+  <line x1="60" y1="60" x2="60" y2="26" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><line x1="60" y1="60" x2="84" y2="70" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="60" cy="60" r="6" fill="${OR}"/><path d="M104 40 a50 50 0 0 1 4 26" fill="none" stroke="${OR}" stroke-width="6" stroke-linecap="round"/><path d="M100 64 l8 6 l5 -9" fill="none" stroke="${OR}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function hbars(rows, max, { labelW = 210, barH = 22, gap = 16, W = 300 } = {}) {
+  return rows.map(r => `<div style="display:flex;align-items:center;margin-bottom:${gap}px">
+    <div style="width:${labelW}px;flex:none;padding-right:12px"><div style="font-size:14.5px;font-weight:${r.focus ? 800 : 600}">${r.name}</div>${r.desc ? `<div style="font-size:11.5px;color:${MUTED};margin-top:1px">${r.desc}</div>` : ''}</div>
+    <div style="position:relative;width:${W}px;height:${barH}px">
+      <div style="position:absolute;left:0;top:0;height:${barH}px;width:${(r.v / max) * W}px;background:${r.color || (r.focus ? OR : OTHER)};border-radius:0 4px 4px 0"></div>
+      ${r.v2 ? `<div style="position:absolute;left:${(r.v / max) * W + 2}px;top:0;height:${barH}px;width:${((r.v2 - r.v) / max) * W - 2}px;background:${r.color || OTHER};opacity:.45;border-radius:0 4px 4px 0"></div>` : ''}
+      <div style="position:absolute;top:50%;transform:translateY(-50%);left:${((r.v2 || r.v) / max) * W + 8}px;font-size:15px;font-weight:${r.focus ? 800 : 700};white-space:nowrap">${r.label}</div>
+    </div></div>`).join('');
+}
+
+const IMAGES = {};
+
+// 1. 대표 이미지
+IMAGES['m2c_01_thumb'] = `<div class="card" style="height:720px;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+    <div><span class="kicker">송파구 마천동 · 거여·마천 뉴타운</span><br><span class="kicker" style="margin-top:8px;background:${LG}">조합창립총회 마침 · 조합설립인가 추진</span></div>
+    ${clock(108)}
+  </div>
+  <h1 style="font-size:44px;margin-top:20px">마천2구역,<br>멈췄던 시계가<br><em>다시 도는 골목</em></h1>
+  <div class="panel" style="display:flex;align-items:baseline;gap:14px;padding:20px 26px;margin-top:14px">
+    <div style="font-size:18px;font-weight:700;color:${SUB}">매매가</div>
+    <div style="font-size:60px;font-weight:800;letter-spacing:-1.5px;color:${OR}">11.5억</div>
+    <div style="font-size:16px;font-weight:700;color:${SUB}">다세대 · 2005년 · 5층 중 2층</div>
+  </div>
+  <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="stat"><div class="l">마천역</div><div class="v">도보 4분</div><div class="d">5호선 · 위례선 출발역</div></div>
+    <div class="stat"><div class="l">대지지분</div><div class="v">9.95평</div><div class="d">비슷한 매물 6개 중 2위</div></div>
+    <div class="stat"><div class="l">새 단지</div><div class="v">1,729세대</div><div class="d">최고 41층 13개 동</div></div>
+  </div>
+  <div style="flex:1"></div>
+  ${foot('매물 현황 2026년 12월 기준 · 매물은 실시간 확인이 필요합니다')}
+</div>`;
+
+// 2. 사업 단계
+{
+  const stages = ['구역 지정', '추진위 승인', '조합설립', '사업시행', '관리처분', '이주·착공', '준공·입주'];
+  const now = 2;
+  const ev = [
+    ['2014.12', '재정비촉진구역 해제', '한 번 멈춘 시계', MUTED],
+    ['2022.12', '신속통합기획 후보지 선정', '권리산정기준일 2022.1.28 (보도)', GREEN],
+    ['2025.05', '재정비촉진계획 변경 고시', '최고 41층 · 1,729세대', GREEN],
+    ['2026.04', '조합설립추진위원회 승인', '', GREEN],
+    ['지금', '조합창립총회', '669명 참석 · 초대 조합장 선출 · 11개 안건 가결', OR],
+    ['목표', '연내 조합설립인가 → 2027 상반기 시공사 선정', '조합 계획 (보도 기준)', MUTED],
+  ];
+  IMAGES['m2c_02_stage'] = `<div class="card">
+    <span class="kicker">사업 진행 · 2026년 12월 기준</span>
+    <h1>멈췄던 시계,<br><em>다시 돌기 시작했습니다</em></h1>
+    <div class="sub">2014년 구역 해제 → 2022년 신통기획으로 재출발 → 이제 조합 설립 앞</div>
+    <div class="panel">
+      <div class="ptitle">재개발 7단계 중 지금 위치</div>
+      <div style="position:relative;display:flex;justify-content:space-between;margin:4px 6px 0">
+        <div style="position:absolute;left:14px;right:14px;top:13px;height:4px;background:${GRID};border-radius:2px"></div>
+        <div style="position:absolute;left:14px;top:13px;height:4px;width:${(now / 6) * 100}%;background:${GREEN};border-radius:2px"></div>
+        ${stages.map((s, i) => `<div style="position:relative;width:80px;text-align:center">
+          <div style="margin:0 auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;
+            ${i < now ? `background:${GREEN};color:#fff` : i === now ? `background:#fff;color:${OR};border:3px solid ${OR}` : `background:#fff;color:${MUTED};border:2px solid ${GRID}`}">${i < now ? '✓' : i + 1}</div>
+          <div style="font-size:12.5px;font-weight:${i === now ? 800 : 600};color:${i === now ? OR : i < now ? INK : MUTED};margin-top:6px">${s}</div>
+          ${i === now ? `<div style="font-size:11px;font-weight:800;color:#fff;background:${OR};border-radius:999px;padding:2px 8px;display:inline-block;margin-top:4px">지금</div>` : ''}</div>`).join('')}
+      </div>
+    </div>
+    <div class="panel">
+      ${ev.map(([d, t, x, c], i) => `<div style="display:flex;gap:14px;align-items:flex-start;${i ? `border-top:1px solid ${GRID};padding-top:11px;` : ''}margin-bottom:11px">
+        <div style="flex:none;width:64px;font-size:14px;font-weight:800;color:${c === OR ? OR : DG}">${d}</div>
+        <div><div style="font-size:15.5px;font-weight:${c === OR ? 800 : 700};color:${c === MUTED && i === 0 ? SUB : INK}">${t}</div>${x ? `<div style="font-size:12.5px;color:${MUTED};margin-top:2px">${x}</div>` : ''}</div></div>`).join('')}
+    </div>
+    ${foot('자료: 서울특별시고시 제2025-269호, 하우징헤럴드·디벨로퍼뉴스·MTN 보도.<br>목표 일정은 조합 계획이며 바뀔 수 있습니다.')}
+  </div>`;
+}
+
+// 3. 입지
+{
+  const rows = [['마천역 (5호선)', '매물에서 걸어서 약 4분 · 위례선 트램 출발역'], ['서울마천초등학교', '구역 안 · 구역 기준 52m'], ['거여역 (5호선)', '구역 기준 걸어서 약 10분 (825m)'], ['마천중앙시장', '약 350m'], ['스타필드시티 위례', '약 1.9km'], ['잠실 · 강남', '대중교통 약 28분 · 33분']];
+  IMAGES['m2c_03_location'] = `<div class="card">
+    <span class="kicker">입지 · 신속통합기획 계획</span>
+    <h1>역 앞 골목이<br><em>광장과 산책길</em>이 됩니다</h1>
+    <div class="sub">마천역 출구와 이어지는 광장, 성내천까지 걷는 길을 계획에 담았습니다</div>
+    <div class="panel">
+      ${rows.map(([a, b], i) => `<div style="display:flex;gap:14px;align-items:center;${i ? `border-top:1px solid ${GRID};` : ''}padding:11px 0">
+        <div style="flex:none;width:30px;height:30px;border-radius:50%;background:${i < 2 ? GREEN : LG};color:${i < 2 ? '#fff' : DG};font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center">${i + 1}</div>
+        <div style="flex:none;width:170px;font-size:15.5px;font-weight:800">${a}</div><div style="font-size:14px;color:${SUB}">${b}</div></div>`).join('')}
+    </div>
+    <div class="grid2" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="stat"><div class="l">새 단지</div><div class="v">1,729세대</div><div class="d">2025.5 서울시 고시</div></div>
+      <div class="stat"><div class="l">높이</div><div class="v">최고 41층</div><div class="d">13개 동</div></div>
+      <div class="stat"><div class="l">구역 안 시설</div><div class="v">역 · 학교</div><div class="d">마천역 · 마천초</div></div>
+    </div>
+    ${foot('구역 기준 거리: 재개발닷컴(2026.12 조회) · 매물 기준: 카카오맵 도보 길찾기.<br>위례선 트램은 공정률 97%, 개통은 2027년으로 연기(2026.10.28 보도).')}
+  </div>`;
+}
+
+// 4. 주목할 이유
+{
+  const reasons = [['대지지분 2위', '9.95평, 구역 안 비슷한 매물 6개 중 두 번째로 넓습니다'], ['같은 값대보다 땅이 넓다', '11.2억 매물보다 3,000만 원 비싸지만 대지지분 1.33평 더, 대지 평당 호가 약 11% 낮음'], ['12억 매물보다 유리', '2015년식 12억 매물보다 대지지분·전용 넓고 프리미엄 1.4억 넘게 낮음'], ['가격과 연식의 균형', '가장 싼 매물은 1984년식, 추천매물은 21년 늦은 2005년식']];
+  IMAGES['m2c_04_reasons'] = `<div class="card">
+    <span class="kicker">추천매물 · 마천역 도보 4분</span>
+    <h1>추천매물이<br><em>눈에 띄는 4가지 이유</em></h1>
+    <div class="panel">
+      ${reasons.map(([t, d], i) => `<div style="display:flex;gap:14px;align-items:flex-start;${i ? `border-top:1px solid ${GRID};padding-top:14px;` : ''}margin-bottom:14px">
+        <div style="flex:none;width:34px;height:34px;border-radius:10px;background:${i === 0 ? OR : GREEN};color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center">${i + 1}</div>
+        <div><div style="font-size:17px;font-weight:800">${t}</div><div style="font-size:13.5px;color:${SUB};margin-top:3px;line-height:1.5">${d}</div></div></div>`).join('')}
+    </div>
+    <div class="note">정리하면, 가장 싼 매물이라기보다 대지지분·가격·면적이 고르게 괜찮은 <b style="color:${DG}">'균형형' 매물</b>입니다.</div>
+    ${foot('중개사무소 매물 비교 자료(2026년 11월) 기준 · 감정가는 추정치')}
+  </div>`;
+}
+
+// 5. 새 아파트 시세 비교
+IMAGES['m2c_05_price'] = `<div class="card">
+  <span class="kicker">같은 평형을 받는다고 놓으면 · 84㎡</span>
+  <h1>새 아파트까지 드는 돈,<br><em>옆 신축과 나란히</em></h1>
+  <div class="panel">
+    <div class="ptitle">단위: 억 원 · 추천매물은 총투자금(프리미엄 + 조합원 분양가)</div>
+    ${hbars([
+      { name: '송파시그니처롯데캐슬', desc: '84㎡ · 2026.10~11 실거래 6건', v: 21, v2: 22, label: '21억~22억', color: '#7fbf8a' },
+      { name: 'e편한세상송파파크센트럴', desc: '84㎡ · 2026.10 실거래', v: 19.2, label: '19.2억', color: '#7fbf8a' },
+      { name: '★ 추천매물', desc: '조합원 분양가 15억 가정', v: 19.49, label: '약 19.5억', focus: true },
+      { name: '★ 추천매물', desc: '조합원 분양가 14억 가정', v: 18.49, label: '약 18.5억', focus: true, color: '#f4a261' },
+    ], 25, { labelW: 220, W: 290 })}
+    <div class="note" style="margin-top:4px">분양가 15억 가정이면 롯데캐슬 84㎡보다 약 1.5억~2.5억 낮고, e편한세상 84㎡ 최근 거래와는 비슷합니다. 분양가가 1억 오르면 총투자금도 1억 오릅니다.</div>
+  </div>
+  ${foot('신축: 국토교통부 실거래(중개거래). 추천매물: 매매가 11.5억, 추정 감정가 7억65만 원 기준.<br>조합원 분양가는 아직 정해지지 않은 가정입니다.')}
+</div>`;
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 720, height: 800 }, deviceScaleFactor: 1.5 });
+  const pg = await ctx.newPage();
+  const tmp = path.join(OUT, '_tmp.html');
+  for (const [name, html] of Object.entries(IMAGES)) {
+    fs.writeFileSync(tmp, page(html));
+    await pg.goto('file://' + tmp);
+    await pg.evaluate(() => document.fonts.ready);
+    const el = await pg.$('.card');
+    const box = await el.boundingBox();
+    await el.screenshot({ path: path.join(OUT, name + '.png') });
+    console.log(name, Math.round(box.width * 1.5) + 'x' + Math.round(box.height * 1.5));
+  }
+  fs.unlinkSync(tmp);
+  await browser.close();
+})();

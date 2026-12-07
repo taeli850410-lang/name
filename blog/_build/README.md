@@ -16,3 +16,4 @@ NODE_PATH=$(npm root -g) node shot.js "$PWD/../macheon2-tistory/macheon2_tistory
 - 인포그래픽 만들기(이촌 글 예): Pretendard 폰트를 받은 뒤 `FONT_DIR=<woff2 폴더> NODE_PATH=$(npm root -g) node make_images_ichon.js ../ichon-beron-tistory/images` — 가로 1080px PNG가 나옵니다. 원고에서는 `image: { ..., made: true }`로 넣습니다.
   폰트 받기: `npm pack pretendard@1.3.9 && tar xzf pretendard-1.3.9.tgz` → `package/dist/web/static/woff2`
 - 재개발 vs 도심복합 글 이미지(기본 긴 변 7,680px, `WIDTH=1080`이면 가로 1080px): `FONT_DIR=<woff2 폴더> COVER_PHOTO=<표지 사진> NODE_PATH=$(npm root -g) node make_images_vs_8k.js ../redev-vs-dosim-tistory/images` — 표지 사진 원본은 `../redev-vs-dosim-tistory/images/src/`(AI 생성, 2,048px)에 있고, 8K로 키워서 넘깁니다.
+- 마천2 '멈췄던 시계' 글 인포그래픽(초록 톤, 가로 1080px): `FONT_DIR=<woff2 폴더> NODE_PATH=$(npm root -g) node make_images_macheon2_clock.js ../macheon2-clock-tistory/images`
