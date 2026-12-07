@@ -33,7 +33,7 @@
 | `tools/build.py` | 장면 · 자막 · 플래시 · 효과음 · 배경음악 · `index.html` |
 | `tools/scenes/m*.html` | 장면 템플릿 9개 |
 | `office.json` | 끝 화면 중개사무소 표시 사항 |
-| `assets/photos/` | 가이드라인 PDF 그림, 재개발닷컴 화면 일부 |
+| `assets/photos/` | 가이드라인 PDF 그림(위치도 · 종합구상도 · 건축배치 · 진입마당 · 선큰광장 · 성내천변) |
 | `renders/macheon2-shorts.mp4` | 완성 영상 |
 | `renders/card-11eok-4eok.mp4` | 매물 카드 영상(의뢰인 제공) 숫자만 11억대 · 4억대로 바꾼 사본 |
 
