@@ -38,10 +38,18 @@
 
 ## 설치 (Windows, 무료 방식)
 
-1. **파이썬 설치**: https://www.python.org/downloads 에서 노란 Download 버튼 → 받은 파일 실행 → 첫 화면 아래 **`Add python.exe to PATH` 체크** → Install Now.
-2. **프로그램 받기**: https://github.com/taeli850410-lang/name/archive/refs/heads/claude/practical-gates-pcwh4f.zip 을 열어 ZIP 을 받고 압축을 풉니다. 안에 있는 **`blog-autoposter`** 폴더를 바탕화면 같은 편한 곳에 옮깁니다.
+1. **파이썬 설치**: https://www.python.org/downloads 에서 노란 Download 버튼 → 받은 파일 실행 → 설치 화면에 **`Add python.exe to PATH`** 칸이 있으면 체크 → Install Now.
+2. **프로그램 받기**: https://github.com/taeli850410-lang/name/archive/refs/heads/claude/practical-gates-pcwh4f.zip 을 열어 ZIP 을 받습니다. ZIP 파일을 오른쪽 클릭 → **'압축 풀기'(모두 압축 풀기)** → '압축 풀기'. 풀린 폴더 안의 **`blog-autoposter`** 폴더를 씁니다. (ZIP 을 더블클릭해서 안에 보이는 install.bat 을 바로 누르면 설치가 안 됩니다.)
 3. **설치**: `blog-autoposter` 폴더의 **`install.bat`** 더블클릭 → 'Windows의 PC 보호' 창이 뜨면 '추가 정보' → '실행' → 몇 분 뒤 `Done` 이 나오면 아무 키나 누릅니다. (처음 한 번만)
 4. **실행**: **`run.bat`** 더블클릭 → 몇 초 뒤 브라우저에 프로그램이 열립니다. 검은 창은 쓰는 동안 닫지 마세요.
+
+설치가 실패하면 검은 창에 `[ERROR]` 와 이유가 나옵니다. 그 화면을 캡처하거나, 같은 폴더에 생긴 `install_log.txt` 를 보내 주세요.
+
+| 검은 창의 안내 | 할 일 |
+|---|---|
+| `requirements.txt not found` | ZIP 을 '압축 풀기' 한 뒤 풀린 폴더의 install.bat 을 실행 |
+| `Python not found` | 1번 파이썬 설치 후 install.bat 다시 실행 |
+| `Package install failed` | 인터넷 연결 확인 후 다시 실행. 그래도 안 되면 화면 캡처 전달 |
 
 무료 방식은 Claude 키가 필요 없습니다. `.env` 파일은 그대로 두면 됩니다.
 네이버 검색 API 키(핫이슈의 네이버 뉴스, 무료)는 나중에 원할 때 `.env` 에 넣으면 됩니다. 없어도 보도자료 핫이슈는 보입니다.
@@ -93,6 +101,7 @@
 ## 파일 위치
 
 - `data/app.db` : 설정·원고·임시저장 기록
+- `%LOCALAPPDATA%\blog-autoposter\venv` : 프로그램 실행용 파이썬 환경(Windows). 문제가 생기면 이 폴더를 지우고 install.bat 을 다시 실행
 - `data/naver_profile/` : 프로그램용 크롬 로그인 정보(지우면 다시 로그인)
 - `export/posts/` : 원고 Markdown·HTML (웹사이트 문구 재료)
 - `export/faq.jsonl` : 자주 묻는 질문 (챗봇 지식)

@@ -5,3 +5,4 @@ export/
 __pycache__/
 .pytest_cache/
 *.pyc
+install_log.txt
