@@ -59,7 +59,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "draft_enabled": False,            # 네이버 임시저장 자동화 (기본 꺼짐)
     "daily_limit": 3,
     "browser_channel": "chrome",       # chrome / msedge
-    "write_effort": "high",            # 본문 작성 effort
+    "ai_mode": "chat",                 # chat: Claude 채팅 복사·붙여넣기(무료) / api: Claude API 자동(유료)
+    "write_effort": "high",            # 본문 작성 effort (api 방식)
     "interest_keywords": None,         # None 이면 rules/sources.yaml 값 사용
     "ai_notice": False,                # 글 끝에 AI 활용 안내 문구
 }

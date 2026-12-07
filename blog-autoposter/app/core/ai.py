@@ -66,7 +66,7 @@ class WriteRequest:
     past_titles: list[str] = field(default_factory=list)
 
 
-def _prompt(name: str, **values) -> str:
+def render_prompt(name: str, **values) -> str:
     text = (config.PROMPTS_DIR / name).read_text(encoding="utf-8")
     return Template(text).safe_substitute(**values)
 
@@ -98,13 +98,13 @@ def _json_from(message) -> dict:
         raise AIError(f"답변을 읽지 못했습니다: {e}") from e
 
 
-def _banned() -> str:
+def banned_words() -> str:
     return ", ".join(rules.ranking().get("banned_words", []))
 
 
 def suggest(topic: str, post_type: str, source_text: str = "") -> tuple[dict, Usage]:
     """주제 → 대표·보조 키워드, 해시태그, 강조 내용 추천."""
-    system = _prompt("suggest_system.md", banned=_banned())
+    system = render_prompt("suggest_system.md", banned=banned_words())
     user = f"주제: {topic}\n글 유형: {post_type}\n참고 자료:\n{source_text or '없음'}"
     try:
         msg = _client().messages.create(
@@ -121,13 +121,14 @@ def suggest(topic: str, post_type: str, source_text: str = "") -> tuple[dict, Us
     return _json_from(msg), _usage(config.SUGGEST_MODEL, msg.usage)
 
 
-def _write_system(req: WriteRequest) -> str:
+def common_rules(req: WriteRequest) -> str:
+    """API·채팅 두 방식이 함께 쓰는 원고 규칙."""
     r = rules.ranking()
     lo, hi = rules.length_range(req.post_type)
-    return _prompt(
-        "write_system.md",
+    return render_prompt(
+        "common_rules.md",
         honorific_rule=HONORIFIC_RULES[req.honorific],
-        banned=_banned(),
+        banned=banned_words(),
         exaggeration=", ".join(r.get("exaggeration_words", [])),
         photos_min=r.get("photos_min", 3),
         highlights=r.get("highlights", 7),
@@ -138,18 +139,22 @@ def _write_system(req: WriteRequest) -> str:
     )
 
 
-def _write_user(req: WriteRequest) -> str:
+def _write_system(req: WriteRequest) -> str:
+    return render_prompt("write_system.md", common_rules=common_rules(req))
+
+
+def write_user(req: WriteRequest) -> str:
     emphasis = "\n".join(
         f"- [{e.get('kind', '기타')}] {e.get('text', '').strip()}" + (" (확인 필요)" if e.get("needs_check") else "")
         for e in req.emphasis if e.get("text", "").strip()
     ) or "- 없음"
-    return _prompt(
+    return render_prompt(
         "write_user.md",
         topic=req.topic,
         post_type=req.post_type,
-        main_keyword=req.main_keyword,
-        sub_keywords=", ".join(req.sub_keywords),
-        hashtags=", ".join(req.hashtags),
+        main_keyword=req.main_keyword or "정해지지 않음 (주제에 맞게 직접 정해 주세요)",
+        sub_keywords=", ".join(req.sub_keywords) or "정해지지 않음 (4~6개 직접 정해 주세요)",
+        hashtags=", ".join(req.hashtags) or "정해지지 않음 (8~10개 직접 정해 주세요)",
         angle=req.angle or "없음",
         emphasis=emphasis,
         memo=req.memo.strip() or "없음",
@@ -187,12 +192,12 @@ def write_post(req: WriteRequest, effort: str = "high", on_progress: Callable[[i
         raise AIError(f"문체를 확인해 주세요: {req.honorific}")
     if req.post_type == "후기형" and not req.memo.strip():
         raise AIError("후기형 글은 실제 경험 메모가 있어야 씁니다. 경험을 지어내지 않기 위해서입니다.")
-    return _stream_json(_write_system(req), _write_user(req), effort, on_progress)
+    return _stream_json(_write_system(req), write_user(req), effort, on_progress)
 
 
 def revise_post(req: WriteRequest, current: dict, instruction: str, effort: str = "high",
                 on_progress: Callable[[int], None] | None = None) -> tuple[dict, Usage]:
-    user = _write_user(req) + "\n\n" + _prompt(
+    user = write_user(req) + "\n\n" + render_prompt(
         "revise_user.md",
         instruction=instruction.strip(),
         current=json.dumps(current, ensure_ascii=False, indent=1),

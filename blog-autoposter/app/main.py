@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from app import config  # noqa: E402
-from app.core import ai, checks, db, export, hot_issues, render, rules  # noqa: E402
+from app.core import ai, checks, db, export, hot_issues, manual, render, rules  # noqa: E402
 from app.core.schema import EMPHASIS_KINDS  # noqa: E402
 
 st.set_page_config(page_title="부동산 블로그 원고 도우미", page_icon="📝", layout="wide")
@@ -33,11 +33,13 @@ for k, v in {
     "main_keyword": "", "angle": "", "hashtags_text": "",
     "sub_rows": [], "emphasis_rows": [], "kw_ver": 0,
     "post_id": None, "content": None, "last_cost": None, "pick_msg": "", "title_ver": 0,
+    "chat_suggest_answer": "", "chat_answer": "",
 }.items():
     ss.setdefault(k, v)
 
 settings = db.all_settings()
 office = settings["office"]
+CHAT = settings.get("ai_mode", "chat") == "chat"   # 무료 방식 (Claude 채팅에 복사·붙여넣기)
 
 ICON = {"ok": "✅", "warn": "⚠️", "error": "⛔"}
 POSITION_LABEL = {"bottom": "글 아래", "top": "글 위", "both": "위·아래 모두"}
@@ -115,6 +117,15 @@ def load_post(pid: int) -> None:
     ss.emphasis_rows = p["emphasis"]
     ss.kw_ver += 1
     ss.title_ver += 1
+
+
+def apply_suggestion(data: dict) -> None:
+    ss.main_keyword = data["main_keyword"]
+    ss.sub_rows = [{"keyword": s} for s in data["sub_keywords"]]
+    ss.hashtags_text = " ".join(t.lstrip("#").replace(" ", "") for t in data["hashtags"])
+    ss.emphasis_rows = data["emphasis"]
+    ss.angle = data["angle"]
+    ss.kw_ver += 1
 
 
 def pick_issue(issue: hot_issues.Issue) -> None:
@@ -233,16 +244,25 @@ with tab1:
 with tab2:
     st.subheader("키워드와 강조할 내용")
     can_suggest = bool(ss.topic.strip())
-    if st.button("AI 추천 받기", disabled=not can_suggest, help="주제를 먼저 정해 주세요" if not can_suggest else "Claude Sonnet 으로 추천 (약 10~50원)"):
+    if CHAT:
+        with st.expander("Claude 채팅으로 추천 받기 (무료)", expanded=not ss.main_keyword):
+            if not can_suggest:
+                st.info("① 주제에서 주제를 먼저 정해 주세요. 키워드는 아래 칸에 직접 써도 됩니다.")
+            else:
+                st.caption("요청문 오른쪽 위 복사 버튼 → claude.ai 채팅에 붙여넣기 → 답변 전체를 복사해 아래 칸에 붙여넣기")
+                st.code(manual.suggest_prompt(ss.topic, ss.post_type, ss.source_text), language=None, wrap_lines=True, height=220)
+                st.text_area("채팅 답변 붙여넣기", key="chat_suggest_answer", height=150)
+                if st.button("표에 넣기", disabled=not ss.chat_suggest_answer.strip()):
+                    try:
+                        apply_suggestion(manual.parse_suggest(ss.chat_suggest_answer))
+                        st.success("넣었습니다. 아래 표에서 고치거나 줄을 더하고 지울 수 있습니다.")
+                    except manual.ParseError as e:
+                        st.error(str(e))
+    elif st.button("AI 추천 받기", disabled=not can_suggest, help="주제를 먼저 정해 주세요" if not can_suggest else "Claude Sonnet 으로 추천 (약 10~50원)"):
         try:
             with st.spinner("추천을 받는 중..."):
                 data, usage = ai.suggest(ss.topic, ss.post_type, ss.source_text)
-            ss.main_keyword = data["main_keyword"]
-            ss.sub_rows = [{"keyword": s} for s in data["sub_keywords"]]
-            ss.hashtags_text = " ".join(t.lstrip("#").replace(" ", "") for t in data["hashtags"])
-            ss.emphasis_rows = data["emphasis"]
-            ss.angle = data["angle"]
-            ss.kw_ver += 1
+            apply_suggestion(data)
             st.success(f"추천 완료 (비용 약 {usage.cost_krw:,}원). 아래 표에서 고치거나 줄을 더하고 지울 수 있습니다.")
         except ai.AIError as e:
             st.error(str(e))
@@ -280,26 +300,56 @@ with tab3:
     c1, c2, c3 = st.columns(3)
     c1.radio("문체 (존댓말)", list(ai.HONORIFIC_RULES), key="honorific", horizontal=True)
     c2.write(f"사무소 정보 위치: **{POSITION_LABEL[settings.get('office_box_position', 'bottom')]}** (설정에서 변경)")
-    c3.write(f"작성 수준: **{settings.get('write_effort', 'high')}** (설정에서 변경)")
+    if CHAT:
+        c3.write("작성 방식: **Claude 채팅 복사·붙여넣기 (무료)**")
+    else:
+        c3.write(f"작성 방식: **API 자동 (유료)** · 수준 {settings.get('write_effort', 'high')}")
 
-    missing = [n for n, ok in (("주제", ss.topic.strip()), ("대표 키워드", ss.main_keyword.strip())) if not ok]
+    missing = [n for n, ok in (("주제", ss.topic.strip()),) if not ok]
+    if not CHAT and not ss.main_keyword.strip():
+        missing.append("대표 키워드")
     if ss.post_type == "후기형" and not ss.memo.strip():
         missing.append("실제 경험 메모")
-    label = "다시 쓰기 (새 원고)" if ss.content else "원고 만들기"
-    if st.button(label, type="primary", disabled=bool(missing),
-                 help=("먼저 채울 것: " + ", ".join(missing)) if missing else "Claude Opus 로 작성 (약 400~700원)"):
-        prog = st.empty()
-        try:
+
+    if CHAT:
+        if missing:
+            st.info("먼저 채울 것: " + ", ".join(missing))
+        else:
             req = current_request(sub_rows, emphasis_rows)
-            content, usage = ai.write_post(req, effort=settings.get("write_effort", "high"),
-                                           on_progress=lambda n: prog.caption(f"작성 중... {n:,}자 받음"))
-            ss.post_id = None  # 새 원고로 저장
-            ss.post_id = save_current(content, usage.cost_usd, sub_rows, emphasis_rows)
-            ss.content, ss.last_cost = content, usage
-            ss.title_ver += 1
-            prog.success(f"{ss.post_id}번 원고를 만들었습니다. 비용 약 {usage.cost_krw:,}원 (${usage.cost_usd:.3f})")
-        except ai.AIError as e:
-            prog.error(str(e))
+            with st.expander("원고 요청문 (복사해서 Claude 채팅에 붙여넣기)", expanded=not ss.content):
+                st.caption("오른쪽 위 복사 버튼 → claude.ai 새 채팅에 붙여넣기 → 답변 전체를 복사해 아래 칸에 붙여넣기. "
+                           "Claude 구독 안에서 쓰므로 API 요금이 들지 않습니다.")
+                st.code(manual.write_prompt(req), language=None, wrap_lines=True, height=300)
+            st.text_area("채팅 답변 붙여넣기 (원고 전체)", key="chat_answer", height=200)
+            overwrite = bool(ss.post_id) and st.checkbox(
+                f"지금 원고({ss.post_id}번)를 고친 것으로 저장 (새 번호를 만들지 않음)", value=True, key="chat_overwrite")
+            if st.button("원고로 가져오기", type="primary", disabled=not ss.chat_answer.strip()):
+                try:
+                    content = manual.parse_post(ss.chat_answer)
+                    if not overwrite:
+                        ss.post_id = None
+                    ss.post_id = save_current(content, 0.0, sub_rows, emphasis_rows)
+                    ss.content = content
+                    ss.title_ver += 1
+                    st.success(f"{ss.post_id}번 원고로 가져왔습니다. 아래에서 점검 결과를 확인해 주세요.")
+                except manual.ParseError as e:
+                    st.error(str(e))
+    else:
+        label = "다시 쓰기 (새 원고)" if ss.content else "원고 만들기"
+        if st.button(label, type="primary", disabled=bool(missing),
+                     help=("먼저 채울 것: " + ", ".join(missing)) if missing else "Claude Opus 로 작성 (약 400~700원)"):
+            prog = st.empty()
+            try:
+                req = current_request(sub_rows, emphasis_rows)
+                content, usage = ai.write_post(req, effort=settings.get("write_effort", "high"),
+                                               on_progress=lambda n: prog.caption(f"작성 중... {n:,}자 받음"))
+                ss.post_id = None  # 새 원고로 저장
+                ss.post_id = save_current(content, usage.cost_usd, sub_rows, emphasis_rows)
+                ss.content, ss.last_cost = content, usage
+                ss.title_ver += 1
+                prog.success(f"{ss.post_id}번 원고를 만들었습니다. 비용 약 {usage.cost_krw:,}원 (${usage.cost_usd:.3f})")
+            except ai.AIError as e:
+                prog.error(str(e))
 
     content = ss.content
     if content:
@@ -352,7 +402,11 @@ with tab3:
             st.markdown("#### 고쳐 쓰기")
             instr = st.text_area("어떻게 고칠까요?", key="revise_instr",
                                  placeholder="예: 둘째 소제목을 더 짧게, 분담금 표에 '확인 필요' 표시 추가")
-            if st.button("이대로 고쳐 쓰기", disabled=not instr.strip()):
+            if CHAT:
+                if instr.strip():
+                    st.caption("아래 문장을 원고를 받은 같은 채팅에 붙여넣고, 고친 답변을 왼쪽 위 '채팅 답변 붙여넣기'에 다시 넣어 주세요.")
+                    st.code(manual.revise_prompt(instr), language=None, wrap_lines=True)
+            elif st.button("이대로 고쳐 쓰기", disabled=not instr.strip()):
                 prog2 = st.empty()
                 try:
                     req = current_request(sub_rows, emphasis_rows)
@@ -458,8 +512,12 @@ with tab5:
 
         st.divider()
         st.markdown("**원고 작성**")
+        modes = {"chat": "Claude 채팅에 복사·붙여넣기 (무료, Claude 구독 사용)",
+                 "api": "Claude API 자동 (유료, 원고 한 편 약 400~700원)"}
+        ai_mode = st.radio("작성 방식", list(modes), format_func=modes.get,
+                           index=list(modes).index(settings.get("ai_mode", "chat")))
         efforts = ["medium", "high", "xhigh"]
-        effort = st.selectbox("작성 수준 (높을수록 꼼꼼하지만 느리고 비쌈)", efforts,
+        effort = st.selectbox("API 작성 수준 (높을수록 꼼꼼하지만 느리고 비쌈)", efforts,
                               index=efforts.index(settings.get("write_effort", "high")))
         interest_default = settings.get("interest_keywords") or rules.sources().get("interest_keywords", [])
         interest_text = st.text_area("관심 키워드 (핫이슈 점수 1.5배)", value=" ".join(interest_default))
@@ -473,6 +531,7 @@ with tab5:
             db.set_setting("draft_enabled", bool(draft_enabled))
             db.set_setting("daily_limit", int(daily_limit))
             db.set_setting("browser_channel", channel)
+            db.set_setting("ai_mode", ai_mode)
             db.set_setting("write_effort", effort)
             db.set_setting("interest_keywords", split_tags(interest_text))
             db.set_setting("ai_notice", bool(ai_notice))

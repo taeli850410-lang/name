@@ -27,11 +27,12 @@ def _issue(title, ai_allowed):
 
 
 @pytest.fixture
-def app(tmp_env, monkeypatch):
+def app(tmp_env, monkeypatch, request):
     st.cache_data.clear()
     db.set_setting("office", OFFICE)
     db.set_setting("blog_id", "testblog")
     db.set_setting("draft_enabled", True)
+    db.set_setting("ai_mode", request.param if hasattr(request, "param") else "api")
     calls = {}
     monkeypatch.setattr(hot_issues, "collect", lambda interest, n=20: (
         [_issue("[단독] 신림1구역 관리처분인가 확정", False), _issue("국토부, 정비사업 절차 간소화", True)], ["시험 안내"]))
@@ -103,3 +104,37 @@ def test_settings_office_check(app):
     at.run()
     assert not at.exception
     assert any("공인중개사사무소" in (m.value or "") for m in at.markdown)
+
+
+@pytest.mark.parametrize("app", ["chat"], indirect=True)
+def test_chat_mode_free_flow(app):
+    """무료 방식: 요청문을 보여 주고, 채팅 답변을 붙여넣어 원고로 가져옵니다. API 는 부르지 않습니다."""
+    from test_manual import ANSWER
+    at, calls = app
+    assert not any(b.label == "AI 추천 받기" for b in at.button)
+    _button(at, "1. [단독] 신림1구역").click().run()
+    # 요청문이 화면에 보임
+    assert any("대표 키워드:" in c.value for c in at.code)
+    at.text_area(key="chat_suggest_answer").input(
+        "대표 키워드: 신림1구역 관리처분\n보조 키워드: 이주비, 분담금\n해시태그: #신림1구역 #관리처분\n관점: 날짜순\n강조:\n- [일정] 이주 약 6~12개월 (확인 필요)"
+    ).run()
+    _button(at, "표에 넣기").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state["main_keyword"] == "신림1구역 관리처분"
+    assert any("==이렇게==" in c.value for c in at.code)   # 원고 요청문
+
+    at.text_area(key="chat_answer").input(ANSWER).run()
+    _button(at, "원고로 가져오기").click().run()
+    assert not at.exception, at.exception
+    pid = at.session_state["post_id"]
+    post = db.get_post(pid)
+    assert post["content"]["title"].startswith("신림1구역 관리처분 이후")
+    assert post["cost_usd"] == 0
+    assert "suggest" not in calls and "write" not in calls
+
+    # 고친 답변을 다시 가져오면 같은 번호에 저장
+    at.text_area(key="chat_answer").input(ANSWER.replace("조합원이 확인할 일정", "조합원 체크리스트")).run()
+    _button(at, "원고로 가져오기").click().run()
+    assert at.session_state["post_id"] == pid
+    assert db.get_post(pid)["content"]["title"].endswith("조합원 체크리스트")
+    assert any(b.label == "네이버에 임시저장" for b in at.button)

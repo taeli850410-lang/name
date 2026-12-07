@@ -109,7 +109,7 @@ def _req(**kw):
 def test_prompts_have_rules_and_no_office_info(tmp_env):
     db.set_setting("office", OFFICE)
     req = _req()
-    system, user = ai._write_system(req), ai._write_user(req)
+    system, user = ai._write_system(req), ai.write_user(req)
     assert "4,000~5,500" in system and "숫자" in system and "무조건" in system
     assert "합니다" in system
     assert "(확인 필요)" in user
