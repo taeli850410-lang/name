@@ -1,0 +1,81 @@
+<!-- 템플릿: 이중 중괄호 자리는 tools/build.py 가 말소리 단어 시각으로, 이중 대괄호 자리는 office.json 으로 채운다. compositions/ 쪽은 생성물이다. -->
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; font-weight: 900; src: url("assets/fonts/Pretendard-Black.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 700; src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Pretendard", sans-serif; color: #f3f7f0; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; word-break: keep-all; }
+    #root .bg { position: absolute; inset: 0; background: #0c1a12; }
+    #root .cam { position: absolute; inset: 0; }
+    #root .line { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+    #root .abs { position: absolute; white-space: nowrap; }
+    #root .lime { color: #c8ec5a; }
+    #root .hot { color: #ff8a3d; }
+    #root .muted { color: #98ad9f; }
+    #root .odo { display: inline-block; line-height: 1; white-space: nowrap; }
+    #root .odo-win { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+    #root .odo-strip { display: inline-flex; flex-direction: column; }
+    #root .odo-strip span, #root .odo-ch { display: block; height: 1em; line-height: 1em; }
+    #root .odo-ch { display: inline-block; vertical-align: top; }
+    #root .ph { position: absolute; overflow: hidden; background: #14281c; }
+    #root .ph img { position: absolute; display: block; }
+    #root .phnote { position: absolute; left: 30px; bottom: 16px; font-size: 28px; font-weight: 700; color: #e6eee8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); white-space: nowrap; }
+    #root .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(transparent, rgba(12, 26, 18, 0.9)); }
+    #root .chip { display: inline-block; padding: 10px 26px; border-radius: 999px; font-weight: 900; white-space: nowrap; }
+    #root .chip.lime { background: #c8ec5a; color: #0c1a12; }
+    #root .chip.outl { border: 3px solid #c8ec5a; color: #c8ec5a; background: rgba(12, 26, 18, 0.85); }
+    #root .chip.dark { background: #0c1a12; color: #c8ec5a; }
+    #m10-a-t { top: 222px; font-size: 60px; font-weight: 900; }
+    #m10-a-ph { left: 0; top: 310px; width: 1080px; height: 800px; background: #e9e9e6; }
+    #m10-a-layer { position: absolute; left: 0; top: 0; width: 1436px; height: 896px; transform-origin: 0 0; }
+    #m10-a-layer img { left: 0; top: 0; width: 1436px; height: 896px; }
+    #m10-a-svg { position: absolute; left: 0; top: 0; width: 1436px; height: 896px; }
+    #m10-a-chip { position: absolute; left: 330px; top: 560px; }
+    #m10-a-chip .chip { font-size: 52px; }
+    #m10-b-ph { inset: 0; }
+    #m10-b-img { left: -753px; top: 0; width: 2902px; height: 1920px; transform-origin: 1293px 900px; }
+    #m10-b-dim { position: absolute; inset: 0; background: linear-gradient(rgba(12, 26, 18, 0.55), rgba(12, 26, 18, 0.2) 40%, rgba(12, 26, 18, 0.88) 72%); }
+    #m10-b-note { top: 1296px; font-size: 28px; font-weight: 700; color: #cfdcd3; letter-spacing: 0; }
+    #m10-b-big { top: 760px; font-size: 170px; font-weight: 900; line-height: 1; }
+    #m10-b-chip { top: 960px; }
+    #m10-b-chip .chip { font-size: 60px; }
+  </style>
+  <div id="root" data-composition-id="m10" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+    <div id="m10-a" class="clip" data-start="0" data-duration="{{b_start}}">
+      <div class="cam" id="m10-a-cam">
+        <div class="line" id="m10-a-t">마천역 <span class="lime">↔</span> 성내천</div>
+        <div class="ph" id="m10-a-ph">
+          <div id="m10-a-layer"><img src="assets/photos/siteplan.jpg" alt="공공보행통로 계획" />
+            <svg id="m10-a-svg" viewBox="0 0 1436 896" aria-hidden="true"><path id="m10-a-path" d="M528 585 L686 456 L850 446 L985 468" fill="none" stroke="#ff8a3d" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="560" stroke-dashoffset="560" /></svg>
+          </div>
+        </div>
+        <div id="m10-a-chip"><span class="chip dark">공공보행통로 폭 <span style="color:#ff8a3d">15m</span></span></div>
+      </div>
+    </div>
+    <div id="m10-b" class="clip" data-start="{{b_start}}" data-duration="{{b_dur}}">
+      <div class="ph" id="m10-b-ph"><img id="m10-b-img" src="assets/photos/stream.jpg" alt="성내천변 조성안" /><div id="m10-b-dim"></div></div>
+      <div class="line" id="m10-b-note">성내천변 조성안 · 계획(안) 예시</div>
+      <div class="cam" id="m10-b-cam">
+        <div class="line" id="m10-b-big">성내천 복원</div>
+        <div class="line" id="m10-b-chip"><span class="chip lime">2028년 예정</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var K = window.KIT;
+      tl.fromTo("#m10-a-layer", { x: -150 * 0.95, y: -20 * 0.95, scale: 0.95 }, { x: -230 * 1.05, y: -60 * 1.05, scale: 1.05, duration: {{b_start}}, ease: "none" }, 0);
+      K.words(tl, [document.getElementById("m10-a-t")], 0.05);
+      tl.fromTo("#m10-a-path", { attr: { "stroke-dashoffset": 560 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.4, ease: "power2.inOut" }, 0.35);
+      K.pop(tl, document.getElementById("m10-a-chip"), {{w15}}, 1.4);
+      // B — 성내천 사진, "이천이십팔 년" 에 칩
+      tl.fromTo("#m10-b-img", { scale: 1.0 }, { scale: 1.08, duration: {{b_dur}}, ease: "none" }, {{b_start}});
+      K.slam(tl, document.getElementById("m10-b-big"), {{b_start}} + 0.12, 1.4);
+      K.pop(tl, document.getElementById("m10-b-chip"), {{y28}}, 1.4);
+      window.__timelines["m10"] = tl;
+    })();
+  </script>
+</template>

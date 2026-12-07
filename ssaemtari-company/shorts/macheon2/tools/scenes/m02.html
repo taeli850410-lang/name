@@ -1,0 +1,91 @@
+<!-- 템플릿: 이중 중괄호 자리는 tools/build.py 가 말소리 단어 시각으로, 이중 대괄호 자리는 office.json 으로 채운다. compositions/ 쪽은 생성물이다. -->
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; font-weight: 900; src: url("assets/fonts/Pretendard-Black.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 700; src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Pretendard", sans-serif; color: #f3f7f0; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; word-break: keep-all; }
+    #root .bg { position: absolute; inset: 0; background: #0c1a12; }
+    #root .cam { position: absolute; inset: 0; }
+    #root .line { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+    #root .abs { position: absolute; white-space: nowrap; }
+    #root .lime { color: #c8ec5a; }
+    #root .hot { color: #ff8a3d; }
+    #root .muted { color: #98ad9f; }
+    #root .odo { display: inline-block; line-height: 1; white-space: nowrap; }
+    #root .odo-win { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+    #root .odo-strip { display: inline-flex; flex-direction: column; }
+    #root .odo-strip span, #root .odo-ch { display: block; height: 1em; line-height: 1em; }
+    #root .odo-ch { display: inline-block; vertical-align: top; }
+    #root .ph { position: absolute; overflow: hidden; background: #14281c; }
+    #root .ph img { position: absolute; display: block; }
+    #root .phnote { position: absolute; left: 30px; bottom: 16px; font-size: 28px; font-weight: 700; color: #e6eee8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); white-space: nowrap; }
+    #root .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(transparent, rgba(12, 26, 18, 0.9)); }
+    #root .chip { display: inline-block; padding: 10px 26px; border-radius: 999px; font-weight: 900; white-space: nowrap; }
+    #root .chip.lime { background: #c8ec5a; color: #0c1a12; }
+    #root .chip.outl { border: 3px solid #c8ec5a; color: #c8ec5a; background: rgba(12, 26, 18, 0.85); }
+    #root .chip.dark { background: #0c1a12; color: #c8ec5a; }
+    #m02-crown { position: absolute; left: 450px; top: 330px; width: 180px; height: 130px; }
+    #m02-k { top: 500px; font-size: 92px; font-weight: 900; }
+    #m02-big { top: 620px; font-size: 270px; font-weight: 900; line-height: 1; letter-spacing: -0.05em; }
+    #m02-clock { position: absolute; left: 270px; top: 260px; width: 540px; height: 540px; }
+    #m02-face { position: absolute; inset: 0; border-radius: 50%; background: #14281c; border: 16px solid #c8ec5a; box-shadow: 0 0 0 8px rgba(200, 236, 90, 0.15); }
+    #m02-ticks { position: absolute; inset: 0; }
+    #m02-ticks i { position: absolute; left: 263px; top: 34px; width: 14px; height: 44px; border-radius: 7px; background: #98ad9f; transform-origin: 7px 236px; }
+    #m02-hr { position: absolute; left: 259px; top: 130px; width: 22px; height: 150px; border-radius: 11px; background: #f3f7f0; transform-origin: 11px 140px; }
+    #m02-mn { position: absolute; left: 262px; top: 70px; width: 16px; height: 210px; border-radius: 8px; background: #c8ec5a; transform-origin: 8px 200px; }
+    #m02-hub { position: absolute; left: 246px; top: 246px; width: 48px; height: 48px; border-radius: 50%; background: #c8ec5a; }
+    #m02-t1 { top: 870px; font-size: 64px; font-weight: 800; color: #cfdcd3; }
+    #m02-t2 { top: 956px; font-size: 92px; font-weight: 900; }
+    #m02-q1 { top: 870px; font-size: 64px; font-weight: 800; color: #cfdcd3; }
+    #m02-q2 { top: 956px; font-size: 96px; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="m02" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+    <div id="m02-a" class="clip" data-start="0" data-duration="{{b_start}}">
+      <div class="cam" id="m02-a-cam">
+        <svg id="m02-crown" viewBox="0 0 180 130" aria-hidden="true"><path d="M10 40 L50 75 L90 12 L130 75 L170 40 L155 118 L25 118 Z" fill="#f5c84c" stroke="#b8891f" stroke-width="6" stroke-linejoin="round" /><circle cx="90" cy="12" r="11" fill="#f5c84c" /><circle cx="10" cy="40" r="9" fill="#f5c84c" /><circle cx="170" cy="40" r="9" fill="#f5c84c" /></svg>
+        <div class="line" id="m02-k">프리미엄</div>
+        <div class="line lime" id="m02-big">4억대</div>
+      </div>
+    </div>
+    <div id="m02-b" class="clip" data-start="{{b_start}}" data-duration="{{b_dur}}">
+      <div class="cam" id="m02-b-cam">
+        <div id="m02-clock">
+          <div id="m02-face"></div>
+          <div id="m02-ticks"><i style="transform: rotate(0deg)"></i><i style="transform: rotate(30deg)"></i><i style="transform: rotate(60deg)"></i><i style="transform: rotate(90deg)"></i><i style="transform: rotate(120deg)"></i><i style="transform: rotate(150deg)"></i><i style="transform: rotate(180deg)"></i><i style="transform: rotate(210deg)"></i><i style="transform: rotate(240deg)"></i><i style="transform: rotate(270deg)"></i><i style="transform: rotate(300deg)"></i><i style="transform: rotate(330deg)"></i></div>
+          <div id="m02-hr"></div>
+          <div id="m02-mn"></div>
+          <div id="m02-hub"></div>
+        </div>
+        <div class="line" id="m02-t1">멈췄던 시계가</div>
+        <div class="line" id="m02-t2">다시 도는 <span class="lime">마천2구역</span></div>
+        <div class="line" id="m02-q1">이 골목에서 지금</div>
+        <div class="line lime" id="m02-q2">무슨 일이?</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var K = window.KIT;
+      K.pop(tl, document.getElementById("m02-crown"), 0.08, 1.4);
+      K.words(tl, [document.getElementById("m02-k")], 0.12);
+      K.slam(tl, document.getElementById("m02-big"), {{big}}, 1.8);
+      K.shake(tl, document.getElementById("m02-a-cam"), {{big}} + 0.05, 20);
+      // B — 멈춰 있던 바늘이 "다시" 에서 돌기 시작하고, 질문에서 더 빨리 돈다
+      tl.fromTo("#m02-clock", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.5)" }, {{b_start}});
+      tl.set("#m02-hr", { rotation: 300 }, 0);
+      tl.set("#m02-mn", { rotation: 60 }, 0);
+      tl.fromTo("#m02-mn", { rotation: 60 }, { rotation: 60 + 1800, duration: {{spin}}, ease: "power2.in" }, {{run}});
+      tl.fromTo("#m02-hr", { rotation: 300 }, { rotation: 300 + 150, duration: {{spin}}, ease: "power2.in" }, {{run}});
+      K.words(tl, [document.getElementById("m02-t1")], {{b_start}} + 0.05);
+      K.words(tl, [document.getElementById("m02-t2")], {{run}});
+      tl.to("#m02-t1, #m02-t2", { opacity: 0, duration: 0.15 }, {{q}} - 0.05);
+      K.words(tl, [document.getElementById("m02-q1")], {{q}} + 0.05);
+      K.slam(tl, document.getElementById("m02-q2"), {{q}} + 0.5, 1.3);
+      window.__timelines["m02"] = tl;
+    })();
+  </script>
+</template>

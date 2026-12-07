@@ -1,0 +1,69 @@
+<!-- 템플릿: 이중 중괄호 자리는 tools/build.py 가 말소리 단어 시각으로, 이중 대괄호 자리는 office.json 으로 채운다. compositions/ 쪽은 생성물이다. -->
+<template>
+  <style>
+    @font-face { font-family: "Pretendard"; font-weight: 900; src: url("assets/fonts/Pretendard-Black.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 800; src: url("assets/fonts/Pretendard-ExtraBold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 700; src: url("assets/fonts/Pretendard-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "Pretendard"; font-weight: 500; src: url("assets/fonts/Pretendard-Medium.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Pretendard", sans-serif; color: #f3f7f0; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; word-break: keep-all; }
+    #root .bg { position: absolute; inset: 0; background: #0c1a12; }
+    #root .cam { position: absolute; inset: 0; }
+    #root .line { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+    #root .abs { position: absolute; white-space: nowrap; }
+    #root .lime { color: #c8ec5a; }
+    #root .hot { color: #ff8a3d; }
+    #root .muted { color: #98ad9f; }
+    #root .odo { display: inline-block; line-height: 1; white-space: nowrap; }
+    #root .odo-win { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+    #root .odo-strip { display: inline-flex; flex-direction: column; }
+    #root .odo-strip span, #root .odo-ch { display: block; height: 1em; line-height: 1em; }
+    #root .odo-ch { display: inline-block; vertical-align: top; }
+    #root .ph { position: absolute; overflow: hidden; background: #14281c; }
+    #root .ph img { position: absolute; display: block; }
+    #root .phnote { position: absolute; left: 30px; bottom: 16px; font-size: 28px; font-weight: 700; color: #e6eee8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); white-space: nowrap; }
+    #root .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: linear-gradient(transparent, rgba(12, 26, 18, 0.9)); }
+    #root .chip { display: inline-block; padding: 10px 26px; border-radius: 999px; font-weight: 900; white-space: nowrap; }
+    #root .chip.lime { background: #c8ec5a; color: #0c1a12; }
+    #root .chip.outl { border: 3px solid #c8ec5a; color: #c8ec5a; background: rgba(12, 26, 18, 0.85); }
+    #root .chip.dark { background: #0c1a12; color: #c8ec5a; }
+    #m05-ph { inset: 0; }
+    #m05-img { left: -1125px; top: 0; width: 3330px; height: 1920px; transform-origin: 1665px 900px; }
+    #m05-dim { position: absolute; inset: 0; background: linear-gradient(rgba(12, 26, 18, 0.82), rgba(12, 26, 18, 0.6) 50%, rgba(12, 26, 18, 0.9) 80%); }
+    #m05-note { top: 1296px; font-size: 28px; font-weight: 700; color: #cfdcd3; letter-spacing: 0; }
+    #m05-k { left: 96px; top: 300px; font-size: 56px; font-weight: 800; color: #cfdcd3; }
+    #m05-f { left: 84px; top: 370px; font-size: 250px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+    #m05-d { left: 96px; top: 650px; font-size: 140px; font-weight: 900; line-height: 1; }
+    #m05-h { left: 92px; top: 830px; font-size: 160px; font-weight: 900; line-height: 1; }
+    #m05-h small { font-size: 80px; margin-left: 8px; }
+    #m05-bars { position: absolute; left: 760px; top: 350px; width: 240px; height: 300px; }
+    #m05-bars i { position: absolute; bottom: 0; width: 34px; border-radius: 6px 6px 0 0; background: #c8ec5a; transform-origin: 50% 100%; }
+  </style>
+  <div id="root" data-composition-id="m05" data-width="1080" data-height="1920">
+    <div class="bg"></div>
+    <div class="ph" id="m05-ph"><img id="m05-img" src="assets/photos/masterplan.jpg" alt="마천2구역 종합구상도" /><div id="m05-dim"></div></div>
+    <div class="line" id="m05-note">종합구상도 · 계획(안), 정비계획 과정에서 바뀔 수 있음</div>
+    <div class="cam" id="m05-cam">
+      <div class="abs" id="m05-k">최고</div>
+      <div class="abs lime" id="m05-f">41층</div>
+      <div id="m05-bars"><i style="left: 0; height: 150px"></i><i style="left: 50px; height: 230px"></i><i style="left: 100px; height: 300px"></i><i style="left: 150px; height: 260px"></i><i style="left: 200px; height: 180px"></i></div>
+      <div class="abs" id="m05-d">13개 동</div>
+      <div class="abs" id="m05-h"><span class="odo" data-odo="1,729">1,729</span><small>세대</small></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var K = window.KIT;
+      K.odo(document.getElementById("m05-cam"));
+      tl.fromTo("#m05-img", { scale: 1.0 }, { scale: 1.1, duration: {{dur}}, ease: "none" }, 0);
+      K.words(tl, [document.getElementById("m05-k")], 0.05);
+      K.slam(tl, document.getElementById("m05-f"), {{f41}}, 1.7);
+      K.shake(tl, document.getElementById("m05-cam"), {{f41}} + 0.05, 16);
+      tl.fromTo("#m05-bars i", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", stagger: 0.06 }, {{f41}} + 0.1);
+      K.slam(tl, document.getElementById("m05-d"), {{d13}}, 1.4);
+      K.words(tl, [document.getElementById("m05-h")], {{hh}} - 0.05);
+      K.roll(tl, document.querySelector("#m05-h .odo"), {{hh}}, 1.2);
+      window.__timelines["m05"] = tl;
+    })();
+  </script>
+</template>
