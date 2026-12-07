@@ -1,5 +1,6 @@
-// 마천2구역 '멈췄던 시계' 글의 인포그래픽 5장 (초록 톤, 가로 1080px PNG). 숫자는 content_macheon2_clock.js 와 같다.
+// 마천2구역 '멈췄던 시계' 글의 인포그래픽 5장 + 매물 카드 1장 (초록 톤, 가로 1080px PNG). 숫자는 content_macheon2_clock.js 와 같다.
 // 사용법: FONT_DIR=<Pretendard woff2 폴더> NODE_PATH=$(npm root -g) node make_images_macheon2_clock.js <출력 폴더>
+// ONLY=m2c_09_listing_card 처럼 주면 그 이미지만 다시 뽑는다.
 // 연락처가 들어가는 상담 배너는 만들지 않는다.
 const fs = require('fs');
 const path = require('path');
@@ -164,12 +165,32 @@ IMAGES['m2c_05_price'] = `<div class="card">
   ${foot('신축: 국토교통부 실거래(중개거래). 추천매물: 매매가 11.5억, 추정 감정가 7억65만 원 기준.<br>조합원 분양가는 아직 정해지지 않은 가정입니다.')}
 </div>`;
 
+// 9. 매물 카드 (11월 네이버 원고의 '매매가 11.5억 · 프리미엄 4.4억' 카드를 같은 디자인으로 다시 그림)
+{
+  const img = f => `data:image/jpeg;base64,${fs.readFileSync(path.join(__dirname, 'assets', f)).toString('base64')}`;
+  IMAGES['m2c_09_listing_card'] = `<div class="card" style="height:720px;padding:0;background:#cbdc7c;overflow:hidden">
+    <svg style="position:absolute;left:0;top:0" width="720" height="720" viewBox="0 0 720 720"><polygon points="360,29 71,158 71,619 657,619 657,158" fill="#fff"/></svg>
+    <div style="position:absolute;left:28px;top:0;width:200px;height:63px;background:#fff;border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#111">마천2구역</div>
+    <div style="position:absolute;left:0;right:0;top:66px;text-align:center;font-size:54px;font-weight:800;color:#aed28a;letter-spacing:-1px">다세대</div>
+    <div style="position:absolute;left:170px;top:178px;width:401px;height:137px;background:#bdbdbd;border-radius:18px"></div>
+    <div style="position:absolute;left:164px;top:171px;width:401px;height:137px;background:#fff;border:1.5px solid #e4e4e4;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:800;color:#111;letter-spacing:-1px;white-space:pre">매매가  11.5억</div>
+    <div style="position:absolute;left:0;right:0;top:336px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:34px;font-weight:800;color:#111"><span style="font-family:'Noto Color Emoji';font-size:40px">👑</span>프리미엄 4.4억</div>
+    <div style="position:absolute;left:146px;top:404px;width:212px;height:181px;background:url(${img('macheon2_rendering.jpg')}) center/cover"></div>
+    <div style="position:absolute;left:363px;top:404px;width:210px;height:181px;background:url(${img('macheon2_location.jpg')}) center/cover"></div>
+    <div style="position:absolute;left:79px;top:636px;width:289px;height:66px;background:#111;border-radius:34px"></div>
+    <div style="position:absolute;left:73px;top:630px;width:289px;height:66px;background:#fff;border:4px solid #111;border-radius:34px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#111">총 1729세대</div>
+    <div style="position:absolute;left:366px;top:641px;width:286px;height:47px;background:#b4d89b;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:800;color:#fff;text-shadow:0 3px 0 #4e633a,1px 3px 0 #4e633a">조합설립인가 진행중</div>
+  </div>`;
+}
+
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 720, height: 800 }, deviceScaleFactor: 1.5 });
   const pg = await ctx.newPage();
   const tmp = path.join(OUT, '_tmp.html');
+  const only = (process.env.ONLY || '').split(',').filter(Boolean);
   for (const [name, html] of Object.entries(IMAGES)) {
+    if (only.length && !only.includes(name)) continue;
     fs.writeFileSync(tmp, page(html));
     await pg.goto('file://' + tmp);
     await pg.evaluate(() => document.fonts.ready);
