@@ -74,40 +74,40 @@ IMAGES['m2c_01_thumb'] = `<div class="card" style="height:720px;display:flex;fle
   ${foot('매물 현황 2026년 12월 기준 · 매물은 실시간 확인이 필요합니다')}
 </div>`;
 
-// 2. 사업 단계
+// 2. 사업 단계 (네이버 글 '멈췄던 시계, 다시 돌기 시작했습니다'와 같은 구성)
 {
-  const stages = ['구역 지정', '추진위 승인', '조합설립', '사업시행', '관리처분', '이주·착공', '준공·입주'];
+  const stages = ['구역 지정', '추진위 승인', '창립총회', '조합설립인가', '사업시행인가', '관리처분', '착공·입주'];
   const now = 2;
   const ev = [
-    ['2014.12', '재정비촉진구역 해제', '한 번 멈춘 시계', MUTED],
-    ['2022.12', '신속통합기획 후보지 선정', '권리산정기준일 2022.1.28 (보도)', GREEN],
-    ['2025.05', '재정비촉진계획 변경 고시', '최고 41층 · 1,729세대', GREEN],
-    ['2026.04', '조합설립추진위원회 승인', '', GREEN],
-    ['지금', '조합창립총회', '669명 참석 · 초대 조합장 선출 · 11개 안건 가결', OR],
-    ['목표', '연내 조합설립인가 → 2027 상반기 시공사 선정', '조합 계획 (보도 기준)', MUTED],
+    ['2005~2014', '재정비촉진지구 지정 → 구역 해제', '거여·마천 뉴타운으로 지정됐다가 2014년 해제', MUTED],
+    ['2022.12~2024.03', '신속통합기획 후보지 선정 → 기획안 확정', '권리산정기준일 2022.1.28 (보도)', GREEN],
+    ['2025.05', '재정비촉진구역 지정 고시', '약 7만7,000㎡ · 13개 동 · 1,729세대 · 최고 41층', GREEN],
+    ['2026.04.17', '조합설립추진위원회 승인', '', GREEN],
+    ['2026.12.03', '조합 창립총회 · 11개 안건 가결', '토지등소유자 1,029명 중 669명 참석 · 초대 조합장 선출', OR],
+    ['다음 단계', '조합설립인가 → 시공사 선정', '연내 인가 신청, 2027년 상반기 시공사 선정 목표 (보도)', MUTED],
   ];
   IMAGES['m2c_02_stage'] = `<div class="card">
-    <span class="kicker">사업 진행 · 2026년 12월 기준</span>
+    <span class="kicker">마천2구역 · 사업 연혁</span>
     <h1>멈췄던 시계,<br><em>다시 돌기 시작했습니다</em></h1>
-    <div class="sub">2014년 구역 해제 → 2022년 신통기획으로 재출발 → 이제 조합 설립 앞</div>
+    <div class="sub">2005년 지정, 2014년 해제, 그리고 2026년 12월 조합 창립총회까지</div>
     <div class="panel">
-      <div class="ptitle">재개발 7단계 중 지금 위치</div>
+      <div class="ptitle">재개발 일곱 단계 중 지금 위치</div>
       <div style="position:relative;display:flex;justify-content:space-between;margin:4px 6px 0">
         <div style="position:absolute;left:14px;right:14px;top:13px;height:4px;background:${GRID};border-radius:2px"></div>
         <div style="position:absolute;left:14px;top:13px;height:4px;width:${(now / 6) * 100}%;background:${GREEN};border-radius:2px"></div>
-        ${stages.map((s, i) => `<div style="position:relative;width:80px;text-align:center">
+        ${stages.map((x, i) => `<div style="position:relative;width:80px;text-align:center">
           <div style="margin:0 auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;
-            ${i < now ? `background:${GREEN};color:#fff` : i === now ? `background:#fff;color:${OR};border:3px solid ${OR}` : `background:#fff;color:${MUTED};border:2px solid ${GRID}`}">${i < now ? '✓' : i + 1}</div>
-          <div style="font-size:12.5px;font-weight:${i === now ? 800 : 600};color:${i === now ? OR : i < now ? INK : MUTED};margin-top:6px">${s}</div>
-          ${i === now ? `<div style="font-size:11px;font-weight:800;color:#fff;background:${OR};border-radius:999px;padding:2px 8px;display:inline-block;margin-top:4px">지금</div>` : ''}</div>`).join('')}
+            ${i < now ? `background:${GREEN};color:#fff` : i === now ? `background:${GREEN};color:#fff;box-shadow:0 0 0 4px #c9ebc7` : `background:#fff;color:${MUTED};border:2px solid ${GRID}`}">${i < now ? '✓' : i === now ? '●' : i + 1}</div>
+          <div style="font-size:12.5px;font-weight:${i === now ? 800 : 600};color:${i <= now ? INK : MUTED};margin-top:6px">${x}</div>
+          ${i === now ? `<div style="position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:11.5px;font-weight:800;color:#fff;background:${OR};border-radius:999px;padding:3px 10px;white-space:nowrap">지금 여기</div>` : ''}</div>`).join('')}
       </div>
     </div>
     <div class="panel">
       ${ev.map(([d, t, x, c], i) => `<div style="display:flex;gap:14px;align-items:flex-start;${i ? `border-top:1px solid ${GRID};padding-top:11px;` : ''}margin-bottom:11px">
-        <div style="flex:none;width:64px;font-size:14px;font-weight:800;color:${c === OR ? OR : DG}">${d}</div>
-        <div><div style="font-size:15.5px;font-weight:${c === OR ? 800 : 700};color:${c === MUTED && i === 0 ? SUB : INK}">${t}</div>${x ? `<div style="font-size:12.5px;color:${MUTED};margin-top:2px">${x}</div>` : ''}</div></div>`).join('')}
+        <div style="flex:none;width:118px"><span style="display:inline-block;font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 9px;${c === OR ? `background:${GREEN};color:#fff` : i === ev.length - 1 ? `background:${OR};color:#fff` : `background:${LG};color:${DG}`}">${d}</span></div>
+        <div><div style="font-size:15.5px;font-weight:800;color:${i === ev.length - 1 ? OR : INK}">${t}</div>${x ? `<div style="font-size:12.5px;color:${MUTED};margin-top:2px">${x}</div>` : ''}</div></div>`).join('')}
     </div>
-    ${foot('자료: 서울특별시고시 제2025-269호, 하우징헤럴드·디벨로퍼뉴스·MTN 보도.<br>목표 일정은 조합 계획이며 바뀔 수 있습니다.')}
+    ${foot('자료: 서울특별시고시 제2025-269호, 하우징헤럴드·디벨로퍼뉴스·MTN 보도.<br>다음 단계 일정은 조합 목표이며 바뀔 수 있습니다.')}
   </div>`;
 }
 
@@ -148,21 +148,29 @@ IMAGES['m2c_01_thumb'] = `<div class="card" style="height:720px;display:flex;fle
   </div>`;
 }
 
-// 5. 새 아파트 시세 비교
+// 5. 새 아파트 시세 비교 (네이버 글의 가격 그림과 같은 구성: 신축 2곳 + 추천매물 84㎡ 입주 시)
 IMAGES['m2c_05_price'] = `<div class="card">
-  <span class="kicker">같은 평형을 받는다고 놓으면 · 84㎡</span>
+  <span class="kicker">같은 84㎡라면 · 옆 신축과 비교</span>
   <h1>새 아파트까지 드는 돈,<br><em>옆 신축과 나란히</em></h1>
+  <div class="sub">먼저 재개발을 마친 거여·마천 신축 84㎡ 실거래와 추천매물의 총투자금</div>
   <div class="panel">
-    <div class="ptitle">단위: 억 원 · 추천매물은 총투자금(프리미엄 + 조합원 분양가)</div>
     ${hbars([
       { name: '송파시그니처롯데캐슬', desc: '84㎡ · 2026.10~11 실거래 6건', v: 21, v2: 22, label: '21억~22억', color: '#7fbf8a' },
       { name: 'e편한세상송파파크센트럴', desc: '84㎡ · 2026.10 실거래', v: 19.2, label: '19.2억', color: '#7fbf8a' },
-      { name: '★ 추천매물', desc: '조합원 분양가 15억 가정', v: 19.49, label: '약 19.5억', focus: true },
-      { name: '★ 추천매물', desc: '조합원 분양가 14억 가정', v: 18.49, label: '약 18.5억', focus: true, color: '#f4a261' },
+      { name: '추천매물 → 84㎡ 입주 시', desc: '총투자금 · 가정 계산', v: 18.49, label: '약 18.5억', focus: true },
     ], 25, { labelW: 220, W: 290 })}
-    <div class="note" style="margin-top:4px">분양가 15억 가정이면 롯데캐슬 84㎡보다 약 1.5억~2.5억 낮고, e편한세상 84㎡ 최근 거래와는 비슷합니다. 분양가가 1억 오르면 총투자금도 1억 오릅니다.</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:2px">
+      <span style="flex:none;background:${OR};color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px">약 2.5억~3.5억 차이</span>
+      <span style="font-size:13px;color:${SUB}">송파시그니처롯데캐슬 84㎡ 실거래 대비 · 총투자금 기준</span>
+    </div>
   </div>
-  ${foot('신축: 국토교통부 실거래(중개거래). 추천매물: 매매가 11.5억, 추정 감정가 7억65만 원 기준.<br>조합원 분양가는 아직 정해지지 않은 가정입니다.')}
+  <div class="grid2">
+    <div class="stat" style="display:flex;gap:14px;align-items:center"><div style="flex:none;width:46px;height:46px;border-radius:12px;background:${GREEN};color:#fff;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="3" y="14" width="5" height="9" rx="1.5" fill="#fff"/><rect x="10.5" y="8" width="5" height="15" rx="1.5" fill="#fff"/><rect x="18" y="3" width="5" height="20" rx="1.5" fill="#fff"/></svg></div>
+      <div><div class="l">송파시그니처롯데캐슬 84㎡ 실거래</div><div class="v">21억~22억</div><div class="d">2026년 10~11월 · 국토교통부</div></div></div>
+    <div class="stat" style="display:flex;gap:14px;align-items:center"><div style="flex:none;width:46px;height:46px;border-radius:12px;background:${OR};color:#fff;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 12 L13 3 L23 12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="6.5" y="11.5" width="13" height="11" rx="1.5" fill="#fff"/><rect x="11" y="16" width="4" height="6.5" fill="${OR}"/></svg></div>
+      <div><div class="l">추천매물 84㎡ 총투자금 (가정)</div><div class="v">18억4,935만</div><div class="d">조합원 분양가 14억 가정</div></div></div>
+  </div>
+  ${foot('추천매물: 매매가 11.5억 − 추정 감정가 7억65만 원 = 프리미엄 4억4,935만 원 + 84㎡ 조합원 분양가 14억(가정).<br>분양가가 1억 오르면 총투자금도 1억 오릅니다. 신축은 국토교통부 실거래(중개거래).')}
 </div>`;
 
 // 9. 매물 카드 (11월 네이버 원고의 '매매가 11.5억 · 프리미엄 4.4억' 카드를 같은 디자인으로 다시 그림)
