@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""홈페이지(public/index.html)의 서비스·요금·교육·FAQ 블록을 문서에서 다시 만든다.
+"""컨설팅 홈(public/consulting/index.html)의 서비스·요금·교육·FAQ 블록을 문서에서 다시 만든다.
 
 service-policy.md 의 2-1 가격표와 3장 상세 정책, faq.md 100문항을 읽어
-public/index.html 의 <!-- BUILD:이름:START --> ~ <!-- BUILD:이름:END --> 사이를 채운다.
+public/consulting/index.html 의 <!-- BUILD:이름:START --> ~ <!-- BUILD:이름:END --> 사이를 채운다.
 가격이나 FAQ를 고친 뒤 이 스크립트를 다시 실행하면 랜딩페이지가 문서와 같아진다.
 
 사용법:
-    python3 ssaemtari-company/tools/build_landing.py          # public/index.html 갱신
+    python3 ssaemtari-company/tools/build_landing.py          # public/consulting/index.html 갱신
     python3 ssaemtari-company/tools/build_landing.py --check  # 문서와 어긋나 있으면 종료 코드 1
 """
 import argparse
@@ -202,7 +202,7 @@ def faq_list(entries):
 def replace_block(text, name, content):
     pattern = re.compile(rf"(<!-- BUILD:{name}:START -->)(.*?)(<!-- BUILD:{name}:END -->)", re.S)
     if not pattern.search(text):
-        sys.exit(f"public/index.html 에서 BUILD:{name} 표시를 찾을 수 없습니다.")
+        sys.exit(f"public/consulting/index.html 에서 BUILD:{name} 표시를 찾을 수 없습니다.")
     return pattern.sub(lambda m: f"{m.group(1)}\n{content}\n{m.group(3)}", text, count=1)
 
 
@@ -214,7 +214,7 @@ def main():
 
     sp = (root / "service-policy.md").read_text(encoding="utf-8")
     faq_text = (root / "faq.md").read_text(encoding="utf-8")
-    landing = root / "public" / "index.html"
+    landing = root / "public" / "consulting" / "index.html"
     html_text = landing.read_text(encoding="utf-8")
 
     services = price_table(sp, "### 2-1.")
@@ -236,9 +236,9 @@ def main():
 
     if args.check:
         if new != html_text:
-            print("public/index.html 이 문서와 어긋나 있습니다. build_landing.py 를 실행하세요.")
+            print("public/consulting/index.html 이 문서와 어긋나 있습니다. build_landing.py 를 실행하세요.")
             return 1
-        print("public/index.html 이 문서와 같습니다.")
+        print("public/consulting/index.html 이 문서와 같습니다.")
         return 0
     landing.write_text(new, encoding="utf-8")
     print(f"갱신: {landing} (서비스 {len(services)}개, FAQ {len(entries)}개)")

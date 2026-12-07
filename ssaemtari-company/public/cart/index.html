@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>장바구니 · 결제 — 쌤태리</title>
+<meta name="description" content="장바구니와 결제">
+<meta name="theme-color" content="#010100">
+<link rel="canonical" href="https://name-ssaemtari-company.vercel.app/cart/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="쌤태리">
+<meta property="og:title" content="장바구니 · 결제 — 쌤태리"><meta property="og:description" content="장바구니와 결제">
+<meta property="og:url" content="https://name-ssaemtari-company.vercel.app/cart/"><meta property="og:image" content="https://name-ssaemtari-company.vercel.app/assets/img/og.png?v=1577802f"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<script>(function(){try{var t=localStorage.getItem("st-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){}})();</script>
+<link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
+<link rel="stylesheet" href="/assets/css/platform.css?v=2fd72ab3">
+<!-- 만든 곳: tools/platform/build.py + tools/platform/pages/cart.html (직접 고치지 말고 원본을 고친 뒤 다시 만든다) -->
+</head>
+<body data-page="cart">
+<a class="skip-link" href="#main">본문 바로가기</a>
+<div class="progress-top" aria-hidden="true"></div>
+<header class="gh">
+  <div class="container-w gh-in">
+    <a class="logo" href="/" aria-label="쌤태리 처음으로"><span class="logo-mark"><svg viewBox="425 432 1200 1200" aria-hidden="true"><path fill="currentColor" d="M 1015 496 C 1069 492 1136 514 1173 554 C 1187 570 1202 584 1217 599 L 1361 745 L 1515 899 L 1563 948 C 1585 970 1606 984 1608 1017 C 1609 1036 1603 1054 1591 1068 C 1579 1081 1563 1089 1545 1090 C 1512 1091 1499 1076 1477 1054 C 1461 1038 1445 1021 1428 1004 L 1257 832 C 1232 808 1201 774 1176 752 C 1135 789 1091 836 1051 876 L 1005 922 C 993 933 981 945 971 958 C 925 1017 949 1106 1019 1133 C 1048 1144 1074 1147 1102 1160 C 1145 1181 1180 1214 1204 1254 C 1233 1302 1244 1355 1229 1409 C 1213 1464 1178 1509 1128 1539 C 1081 1566 1042 1567 989 1568 L 912 1567 C 864 1567 802 1571 756 1559 C 695 1542 643 1502 612 1447 C 600 1426 588 1396 584 1371 C 582 1359 581 1347 580 1335 C 579 1294 580 1252 580 1211 C 580 1188 577 1117 582 1100 C 588 1081 599 1069 616 1060 C 657 1042 700 1065 709 1108 C 712 1121 711 1135 711 1148 C 711 1205 711 1262 711 1319 C 711 1372 743 1416 795 1428 C 816 1433 836 1432 858 1432 L 916 1432 C 950 1432 985 1432 1020 1432 C 1042 1432 1066 1425 1081 1408 C 1104 1384 1105 1347 1088 1319 C 1061 1275 1012 1280 971 1263 C 882 1225 813 1127 811 1030 C 811 988 820 949 839 913 C 861 872 895 843 927 810 C 976 756 1030 707 1080 654 C 1055 629 1020 621 987 640 C 973 648 952 671 940 684 C 916 707 892 732 869 756 L 627 999 C 610 1016 593 1034 576 1051 C 568 1060 557 1072 547 1079 C 524 1097 488 1094 465 1075 C 452 1064 444 1047 443 1030 C 441 1007 449 989 464 973 C 485 951 507 930 528 909 C 577 859 626 809 675 760 L 823 610 C 884 549 920 503 1015 496z"/><path fill="currentColor" d="M 1398 1053 C 1414 1052 1431 1057 1444 1067 C 1471 1088 1468 1114 1468 1144 L 1469 1192 L 1469 1279 C 1469 1316 1471 1350 1462 1386 C 1454 1418 1440 1449 1419 1475 C 1377 1528 1326 1556 1259 1564 C 1235 1566 1211 1565 1187 1559 C 1196 1551 1206 1543 1215 1533 C 1246 1500 1261 1470 1274 1427 C 1342 1400 1336 1344 1336 1285 L 1336 1173 C 1336 1157 1335 1120 1338 1106 C 1340 1096 1344 1086 1351 1078 C 1363 1062 1379 1056 1398 1053z"/><path class="dot" d="M 1141 924 C 1192 918 1238 955 1244 1006 C 1250 1057 1213 1103 1162 1108 C 1112 1114 1065 1078 1060 1027 C 1054 976 1090 930 1141 924z"/></svg></span><span class="logo-text"><b>쌤태리</b><small>REAL ESTATE AI</small></span></a>
+    <nav aria-label="주 메뉴"><ul class="gnav"><li><a href="/listing">매물 등록 <span class="ms" aria-hidden="true">expand_more</span></a><div class="mega"><a href="/listing?type=apt"><img src="/assets/img/p/cat-apartment.webp?v=2c16ceaf" alt=""><span><b>아파트</b><span>매매 · 전세 · 월세 · 분양권</span></span></a><a href="/listing?type=villa"><img src="/assets/img/p/cat-villa.webp?v=95552076" alt=""><span><b>빌라 · 다세대</b><span>대지지분 함께 입력</span></span></a><a href="/listing?type=store"><img src="/assets/img/p/cat-store.webp?v=00db6925" alt=""><span><b>상가</b><span>권리금 · 업종</span></span></a><a href="/listing?type=building"><img src="/assets/img/p/cat-building.webp?v=dfbb0618" alt=""><span><b>빌딩 · 사옥</b><span>임대 수익률 자동 계산</span></span></a><a href="/listing?type=land"><img src="/assets/img/p/cat-land.webp?v=3ca19228" alt=""><span><b>토지</b><span>지목 · 용도지역 · 도로</span></span></a><a href="/listing?type=redev"><img src="/assets/img/p/cat-redevelop.webp?v=971e09ac" alt=""><span><b>재개발 · 재건축</b><span>구역 · 단계 · 입주권</span></span></a><a class="mega-foot" href="/listing"><span>10가지 유형 모두 보기 · 매물 내놓기</span><span class="ms" aria-hidden="true">arrow_forward</span></a></div></li><li><a href="/marketing">홈페이지 · 마케팅 <span class="ms" aria-hidden="true">expand_more</span></a><div class="mega"><a href="/marketing/product?id=homepage"><img src="/assets/img/p/pillar-marketing.webp?v=a62b638b" alt=""><span><b>홈페이지 제작</b><span>유료 · 중개사무소 · 분양 맞춤</span></span></a><a href="/marketing/product?id=marketing"><img src="/assets/img/p/mk-ads.webp?v=e3b646e0" alt=""><span><b>부동산 마케팅</b><span>영상 · 카드뉴스 · 블로그 대행 · 상담 요망</span></span></a><a class="mega-foot" href="/marketing"><span>홈페이지 · 마케팅 전체 보기</span><span class="ms" aria-hidden="true">arrow_forward</span></a></div></li><li><a href="/ai">AI 도구 · 빅데이터 <span class="ms" aria-hidden="true">expand_more</span></a><div class="mega"><a href="/ai#quiz"><img src="/assets/img/p/ai-quiz.webp?v=d2c66028" alt=""><span><b>재개발 퀴즈</b><span>2027년 1월 출시</span></span></a><a href="/ai#sites"><img src="/assets/img/p/ai-sites.webp?v=e0c79167" alt=""><span><b>유용한 사이트</b><span>등기 · 대장 · 실거래가 바로가기</span></span></a><a class="mega-foot" href="/ai"><span>AI 도구 · 빅데이터 전체 보기</span><span class="ms" aria-hidden="true">arrow_forward</span></a></div></li><li><span class="nav-soon" aria-disabled="true" title="2027년 1월에 엽니다">밸류 AI 캠퍼스<em>1월 출시</em></span></li></ul></nav>
+    <div class="gh-act">
+      <button class="ibtn hide-m" id="theme-btn" type="button" aria-label="화면 밝기 바꾸기"></button>
+      <a class="ibtn cart-btn" href="/cart" aria-label="장바구니"><span class="ms" aria-hidden="true">shopping_cart</span><span class="cart-count" data-n="0">0</span></a>
+      <a class="btn btn-sm hide-m" href="/login"><span class="ms" aria-hidden="true">person</span><span data-login-label>로그인</span></a>
+      <a class="btn btn-primary btn-sm hide-m" href="/listing">매물 내놓기</a>
+      <button class="ibtn burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span class="ms" aria-hidden="true">menu</span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-label="전체 메뉴">
+  <div class="drawer-bg" data-close-drawer></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+    <div style="display:flex;justify-content:space-between;align-items:center"><a class="logo" href="/"><span class="logo-mark"><svg viewBox="425 432 1200 1200" aria-hidden="true"><path fill="currentColor" d="M 1015 496 C 1069 492 1136 514 1173 554 C 1187 570 1202 584 1217 599 L 1361 745 L 1515 899 L 1563 948 C 1585 970 1606 984 1608 1017 C 1609 1036 1603 1054 1591 1068 C 1579 1081 1563 1089 1545 1090 C 1512 1091 1499 1076 1477 1054 C 1461 1038 1445 1021 1428 1004 L 1257 832 C 1232 808 1201 774 1176 752 C 1135 789 1091 836 1051 876 L 1005 922 C 993 933 981 945 971 958 C 925 1017 949 1106 1019 1133 C 1048 1144 1074 1147 1102 1160 C 1145 1181 1180 1214 1204 1254 C 1233 1302 1244 1355 1229 1409 C 1213 1464 1178 1509 1128 1539 C 1081 1566 1042 1567 989 1568 L 912 1567 C 864 1567 802 1571 756 1559 C 695 1542 643 1502 612 1447 C 600 1426 588 1396 584 1371 C 582 1359 581 1347 580 1335 C 579 1294 580 1252 580 1211 C 580 1188 577 1117 582 1100 C 588 1081 599 1069 616 1060 C 657 1042 700 1065 709 1108 C 712 1121 711 1135 711 1148 C 711 1205 711 1262 711 1319 C 711 1372 743 1416 795 1428 C 816 1433 836 1432 858 1432 L 916 1432 C 950 1432 985 1432 1020 1432 C 1042 1432 1066 1425 1081 1408 C 1104 1384 1105 1347 1088 1319 C 1061 1275 1012 1280 971 1263 C 882 1225 813 1127 811 1030 C 811 988 820 949 839 913 C 861 872 895 843 927 810 C 976 756 1030 707 1080 654 C 1055 629 1020 621 987 640 C 973 648 952 671 940 684 C 916 707 892 732 869 756 L 627 999 C 610 1016 593 1034 576 1051 C 568 1060 557 1072 547 1079 C 524 1097 488 1094 465 1075 C 452 1064 444 1047 443 1030 C 441 1007 449 989 464 973 C 485 951 507 930 528 909 C 577 859 626 809 675 760 L 823 610 C 884 549 920 503 1015 496z"/><path fill="currentColor" d="M 1398 1053 C 1414 1052 1431 1057 1444 1067 C 1471 1088 1468 1114 1468 1144 L 1469 1192 L 1469 1279 C 1469 1316 1471 1350 1462 1386 C 1454 1418 1440 1449 1419 1475 C 1377 1528 1326 1556 1259 1564 C 1235 1566 1211 1565 1187 1559 C 1196 1551 1206 1543 1215 1533 C 1246 1500 1261 1470 1274 1427 C 1342 1400 1336 1344 1336 1285 L 1336 1173 C 1336 1157 1335 1120 1338 1106 C 1340 1096 1344 1086 1351 1078 C 1363 1062 1379 1056 1398 1053z"/><path class="dot" d="M 1141 924 C 1192 918 1238 955 1244 1006 C 1250 1057 1213 1103 1162 1108 C 1112 1114 1065 1078 1060 1027 C 1054 976 1090 930 1141 924z"/></svg></span><span class="logo-text"><b>쌤태리</b><small>REAL ESTATE AI</small></span></a><button class="ibtn" type="button" data-close-drawer aria-label="메뉴 닫기"><span class="ms" aria-hidden="true">close</span></button></div>
+    <h4>서비스</h4>
+    <a class="dl" href="/listing"><img src="/assets/img/p/pillar-listing.webp?v=ebbb7bcc" alt="">매물 등록 · 접수</a>
+    <a class="dl" href="/marketing"><img src="/assets/img/p/pillar-marketing.webp?v=a62b638b" alt="">홈페이지 제작 · 마케팅</a>
+    <a class="dl" href="/ai"><img src="/assets/img/p/pillar-ai.webp?v=6759a496" alt="">AI 도구 · 빅데이터</a>
+    <span class="dl is-soon" aria-disabled="true"><img src="/assets/img/p/campus-ai.webp?v=8bb19974" alt="">밸류 AI 캠퍼스<em>1월 출시</em></span>
+    <h4>내 계정</h4>
+    <a class="dl" href="/cart"><span class="ms" aria-hidden="true">shopping_cart</span>장바구니</a>
+    <a class="dl" href="/my"><span class="ms" aria-hidden="true">person</span>마이페이지</a>
+    <a class="dl" href="/consulting/"><span class="ms" aria-hidden="true">balance</span>재개발 투자 상담(기존)</a>
+    <button class="btn" id="theme-btn-m" type="button" onclick="document.getElementById('theme-btn').click()"><span class="ms" aria-hidden="true">dark_mode</span>화면 밝기 바꾸기</button>
+  </div>
+</div>
+<main id="main">
+<section class="section tight">
+  <div class="container-w" id="cart-main">
+    <h1 class="h-lg" style="margin-bottom:24px" data-reveal>장바구니</h1>
+    <div id="cart-empty" class="empty" hidden><span class="ms" aria-hidden="true" style="font-size:40px;color:var(--accent)">shopping_cart</span><p style="margin:10px 0 16px">장바구니가 비어 있습니다.</p><div class="hero-cta" style="justify-content:center"><a class="btn btn-primary" href="/marketing">제작 상품 보기</a><a class="btn" href="/listing">매물 등록하기</a></div></div>
+    <div class="split" id="cart-wrap">
+      <div class="grid" style="gap:20px">
+        <div class="box"><div id="cart-items"></div></div>
+        <form class="box form" id="pay-form" novalidate>
+          <h3>주문자 · 결제</h3>
+          <div class="row2"><div class="field"><label for="p-name">이름<span class="req">*</span></label><input id="p-name" name="name" required autocomplete="name"></div><div class="field"><label for="p-phone">연락처<span class="req">*</span></label><input id="p-phone" name="phone" type="tel" required autocomplete="tel"></div></div>
+          <div class="field"><label for="p-email">이메일 (영수증)</label><input id="p-email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><span class="lb">결제 수단</span><div class="pay-ways seg"><label><input type="radio" name="pay" value="card" checked><span>카드</span></label><label><input type="radio" name="pay" value="bank"><span>계좌이체</span></label><label><input type="radio" name="pay" value="easy"><span>간편결제</span></label></div></div>
+          <label class="check"><input type="checkbox" required><span>주문 내용 · 환불 규정 · 개인정보 제3자 제공(결제대행사)에 동의합니다.</span></label>
+          <p class="dummy-note">데모: 결제대행(PG) 연결 전이라 실제 결제는 일어나지 않습니다.</p>
+        </form>
+      </div>
+      <aside class="sticky grid" style="gap:16px">
+        <div class="box"><h3>결제 금액</h3><dl class="kv" id="sum"></dl>
+          <form id="coupon-form" style="display:flex;gap:8px;margin:16px 0"><label class="visually-hidden" for="coupon">쿠폰</label><input class="in" id="coupon" placeholder="쿠폰 코드 (예: WELCOME10)" style="min-height:46px"><button class="btn" type="submit">적용</button></form>
+          <button class="btn btn-primary lg btn-block" type="submit" form="pay-form" id="pay-btn"><span class="ms" aria-hidden="true">credit_card</span><span id="pay-amt"></span> 결제하기</button>
+        </div>
+        <div class="memo body-sm"><b>세금계산서</b> · 결제 후 마이페이지 주문 내역에서 사업자 정보를 넣으면 발행됩니다.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="gf">
+  <div class="container-w">
+    <div class="gf-top">
+      <div><a class="logo" href="/"><span class="logo-mark"><svg viewBox="425 432 1200 1200" aria-hidden="true"><path fill="currentColor" d="M 1015 496 C 1069 492 1136 514 1173 554 C 1187 570 1202 584 1217 599 L 1361 745 L 1515 899 L 1563 948 C 1585 970 1606 984 1608 1017 C 1609 1036 1603 1054 1591 1068 C 1579 1081 1563 1089 1545 1090 C 1512 1091 1499 1076 1477 1054 C 1461 1038 1445 1021 1428 1004 L 1257 832 C 1232 808 1201 774 1176 752 C 1135 789 1091 836 1051 876 L 1005 922 C 993 933 981 945 971 958 C 925 1017 949 1106 1019 1133 C 1048 1144 1074 1147 1102 1160 C 1145 1181 1180 1214 1204 1254 C 1233 1302 1244 1355 1229 1409 C 1213 1464 1178 1509 1128 1539 C 1081 1566 1042 1567 989 1568 L 912 1567 C 864 1567 802 1571 756 1559 C 695 1542 643 1502 612 1447 C 600 1426 588 1396 584 1371 C 582 1359 581 1347 580 1335 C 579 1294 580 1252 580 1211 C 580 1188 577 1117 582 1100 C 588 1081 599 1069 616 1060 C 657 1042 700 1065 709 1108 C 712 1121 711 1135 711 1148 C 711 1205 711 1262 711 1319 C 711 1372 743 1416 795 1428 C 816 1433 836 1432 858 1432 L 916 1432 C 950 1432 985 1432 1020 1432 C 1042 1432 1066 1425 1081 1408 C 1104 1384 1105 1347 1088 1319 C 1061 1275 1012 1280 971 1263 C 882 1225 813 1127 811 1030 C 811 988 820 949 839 913 C 861 872 895 843 927 810 C 976 756 1030 707 1080 654 C 1055 629 1020 621 987 640 C 973 648 952 671 940 684 C 916 707 892 732 869 756 L 627 999 C 610 1016 593 1034 576 1051 C 568 1060 557 1072 547 1079 C 524 1097 488 1094 465 1075 C 452 1064 444 1047 443 1030 C 441 1007 449 989 464 973 C 485 951 507 930 528 909 C 577 859 626 809 675 760 L 823 610 C 884 549 920 503 1015 496z"/><path fill="currentColor" d="M 1398 1053 C 1414 1052 1431 1057 1444 1067 C 1471 1088 1468 1114 1468 1144 L 1469 1192 L 1469 1279 C 1469 1316 1471 1350 1462 1386 C 1454 1418 1440 1449 1419 1475 C 1377 1528 1326 1556 1259 1564 C 1235 1566 1211 1565 1187 1559 C 1196 1551 1206 1543 1215 1533 C 1246 1500 1261 1470 1274 1427 C 1342 1400 1336 1344 1336 1285 L 1336 1173 C 1336 1157 1335 1120 1338 1106 C 1340 1096 1344 1086 1351 1078 C 1363 1062 1379 1056 1398 1053z"/><path class="dot" d="M 1141 924 C 1192 918 1238 955 1244 1006 C 1250 1057 1213 1103 1162 1108 C 1112 1114 1065 1078 1060 1027 C 1054 976 1090 930 1141 924z"/></svg></span><span class="logo-text"><b>쌤태리</b><small>REAL ESTATE AI</small></span></a>
+        <p style="margin-top:14px;max-width:340px">매물 등록부터 홈페이지 · 콘텐츠 제작, AI 도구까지 — 부동산 일을 한 곳에서.</p></div>
+      <div><h4>서비스</h4><ul><li><a href="/listing">매물 등록</a></li><li><a href="/marketing">홈페이지 · 마케팅</a></li><li><a href="/ai">AI 도구 · 빅데이터</a></li><li><a href="/cart">장바구니</a></li><li><a href="/my">마이페이지</a></li></ul></div>
+      <div><h4>제작 상품</h4><ul><li><a href="/marketing/product?id=homepage">홈페이지 제작</a></li><li><a href="/marketing/product?id=marketing">부동산 마케팅</a></li><li><a href="/marketing#quote">상담 신청</a></li></ul></div>
+      <div><h4>배우기</h4><ul><li><span class="soon-txt">밸류 AI 캠퍼스 (1월 출시)</span></li><li><a href="/ai#quiz">재개발 퀴즈 (1월 출시)</a></li><li><a href="/consulting/">재개발 투자 상담</a></li><li><a href="/guide/landing-vs-homepage/">홈페이지 가이드</a></li></ul></div>
+      <div><h4>안내</h4><ul><li><a href="#">이용약관</a></li><li><a href="#"><b>개인정보처리방침</b></a></li><li><a href="#">환불 규정</a></li><li><a href="#" data-open-office>제휴 · 도입 문의</a></li></ul></div>
+    </div>
+    <div class="gf-biz">
+      <span>쌤태리 · 대표 OOO · 사업자등록번호 000-00-00000 · 통신판매업 신고 제0000-서울-0000호 · 중개사무소 등록번호 00000-0000-00000</span>
+      <span>주소 서울특별시 OO구 OO로 00 · 고객센터 0000-0000 (평일 10:00~18:00)</span>
+      <span>© 2026 SSAEMTAERI. 화면의 숫자 · 매물 · 후기는 뼈대용 예시입니다.</span>
+    </div>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="아래 메뉴"><a href="/"><span class="ms" aria-hidden="true">home</span>홈</a><a href="/listing"><span class="ms" aria-hidden="true">inventory</span>매물 등록</a><a href="/marketing"><span class="ms" aria-hidden="true">campaign</span>마케팅</a><a href="/ai"><span class="ms" aria-hidden="true">analytics</span>AI</a><a href="/my"><span class="ms" aria-hidden="true">person</span>마이</a></nav>
+<div class="modal" id="modal" aria-hidden="false"><div class="modal-bg" data-close-modal></div><div class="modal-card" role="dialog" aria-modal="true" aria-label="자세히"><button class="ibtn x" type="button" data-close-modal aria-label="닫기"><span class="ms" aria-hidden="true">close</span></button><div class="modal-body"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/icons.js?v=2367e1f5"></script>
+<script src="/assets/js/data.js?v=fdf67ccf"></script>
+<script src="/assets/js/platform.js?v=508303b7"></script>
+</body>
+</html>

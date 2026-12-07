@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>랜딩페이지 vs 홈페이지 — 공인중개사 가이드 | 쌤태리부동산컨설팅</title>
 <meta name="description" content="공인중개사 기준으로 다시 본 랜딩페이지와 홈페이지. 고객이 연락을 망설이는 이유, 재개발 매수 검토자용 랜딩 문안, 첫 연락 문자, 웹 제작 패키지 읽는 법, 제작 업체 견적 질문 11개.">
-<meta name="theme-color" content="#F3F3F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C0A22" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#010100">
 <link rel="canonical" href="https://name-ssaemtari-company.vercel.app/guide/landing-vs-homepage/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ko_KR">
@@ -14,7 +13,7 @@
 <meta property="og:url" content="https://name-ssaemtari-company.vercel.app/guide/landing-vs-homepage/">
 <meta property="og:title" content="랜딩페이지 vs 홈페이지 — 공인중개사 가이드">
 <meta property="og:description" content="고객의 질문은 하나입니다. 이 사람한테 연락해도 괜찮을까? 연락하면 무슨 일이 생기지?">
-<meta property="og:image" content="https://name-ssaemtari-company.vercel.app/assets/img/og-guide.png">
+<meta property="og:image" content="https://name-ssaemtari-company.vercel.app/assets/img/og-guide.png?v=828cbbfd">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,16 +22,16 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script>
-  (function () { try { var t = localStorage.getItem("st-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+  (function () { try { var t = localStorage.getItem("st-theme"); document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark"); } catch (e) {} })();
 </script>
 <link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/home.css">
-<link rel="stylesheet" href="/assets/css/guide.css">
+<link rel="stylesheet" href="/assets/css/site.css?v=340b542f">
+<link rel="stylesheet" href="/assets/css/home.css?v=173d6497">
+<link rel="stylesheet" href="/assets/css/guide.css?v=58c94d76">
 <!--
   출처: 랜딩vs홈페이지_중개사가이드_20261130.zip 의 01~05 (06 내부용 문서는 넣지 않음)
   ref/ 이미지 2장은 제작사 자료라 싣지 않고 항목만 표로 옮겼다.
-  디자인: DESIGN.md — 공통 스타일은 /assets/css/site.css · home.css 를 같이 쓴다.
+  디자인: DESIGN.md — 공통 스타일은 /assets/css/site.css?v=340b542f · home.css 를 같이 쓴다.
 -->
 </head>
 <body>
@@ -53,7 +52,7 @@
     </nav>
     <div class="header-tools">
       <button class="ibtn theme-btn" type="button" aria-label="어두운 화면으로 바꾸기" data-theme-toggle><span class="ms" aria-hidden="true">dark_mode</span></button>
-      <a class="btn btn-primary btn-sm header-cta" href="/#contact">교육 일정 문의</a>
+      <a class="btn btn-primary btn-sm header-cta" href="/consulting/#contact">교육 일정 문의</a>
       <button class="ibtn menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle><span class="ms" aria-hidden="true">menu</span></button>
     </div>
   </div>
@@ -64,7 +63,7 @@
     <a href="#web-package">04 웹 제작 패키지<span class="ms" aria-hidden="true">chevron_right</span></a>
     <a href="#agency-questions">05 업체 견적 질문<span class="ms" aria-hidden="true">chevron_right</span></a>
     <a href="/">쌤태리부동산컨설팅 홈<span class="ms" aria-hidden="true">chevron_right</span></a>
-    <a href="/#contact">교육 일정 문의<span class="ms" aria-hidden="true">chevron_right</span></a>
+    <a href="/consulting/#contact">교육 일정 문의<span class="ms" aria-hidden="true">chevron_right</span></a>
   </nav>
 </header>
 
@@ -74,7 +73,7 @@
 <section class="hero guide-hero" aria-labelledby="guide-title">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="container">
-    <a class="back-link" href="/#education"><span class="ms" aria-hidden="true">arrow_back</span>쌤태리부동산컨설팅 · 공인중개사 실무교육</a>
+    <a class="back-link" href="/consulting/#education"><span class="ms" aria-hidden="true">arrow_back</span>쌤태리부동산컨설팅 · 공인중개사 실무교육</a>
     <div><p class="micro-notice"><span class="sdot ok" aria-hidden="true">✓</span>공인중개사 실무 자료 · 작성 2026.11.27 · 법령은 게시 전 최신본 확인</p></div>
     <div class="guide-hero-grid">
       <div class="hero-copy">
@@ -83,7 +82,7 @@
         <p class="body-lg hero-lead">"랜딩이냐, 홈페이지냐"는 만드는 사람의 질문입니다. 고객은 다른 걸 묻습니다. <b>"이 사람한테 연락해도 괜찮을까? 연락하면 무슨 일이 생기지?"</b> 이 가이드는 그 질문에서 출발해 페이지 구성, 바로 쓰는 문안, 제작 견적 받는 법까지 정리했습니다.</p>
       </div>
       <div class="guide-side">
-        <img class="guide-art art" src="/assets/img/guide-pages.webp" width="1380" height="1319" alt="한 장짜리 랜딩페이지와 여러 장짜리 홈페이지, 휴대폰 문자 창을 나란히 놓은 그림" fetchpriority="high" decoding="async">
+        <img class="guide-art art" src="/assets/img/guide-pages.webp?v=579816e8" width="1380" height="1319" alt="한 장짜리 랜딩페이지와 여러 장짜리 홈페이지, 휴대폰 문자 창을 나란히 놓은 그림" fetchpriority="high" decoding="async">
       <nav class="glass toc" aria-label="이 가이드에 담긴 것">
         <p class="toc-title">Contents</p>
         <ol>
@@ -354,7 +353,7 @@
           <span>(계산기 자리) 매매가 · 대지지분 · 공시지가 · 조합원분양가를 넣으면 총 들어가는 돈을 보여 줍니다.</span>
           <q>가정값을 바꾸면 결과가 바뀝니다. 실제 감정평가나 분담금이 아닙니다.</q>
         </div>
-        <a class="link-arrow" href="/#stress-test">계산기 예시: 쌤태리 투자비 계산기<span class="ms" aria-hidden="true">arrow_forward</span></a>
+        <a class="link-arrow" href="/consulting/#stress-test">계산기 예시: 쌤태리 투자비 계산기<span class="ms" aria-hidden="true">arrow_forward</span></a>
       </article>
 
       <article class="card wire" aria-label="상담하면 이렇게 진행됩니다">
@@ -583,7 +582,7 @@
     </div>
 
     <div class="card edu-band guide-cta">
-      <img class="edu-art art" src="/assets/img/edu-lecture.webp" width="420" height="647" alt="" loading="lazy" decoding="async">
+      <img class="edu-art art" src="/assets/img/edu-lecture.webp?v=2a1b4739" width="420" height="647" alt="" loading="lazy" decoding="async">
       <div>
         <span class="eyebrow">Workshops for Professionals</span>
         <h3 class="h-sm">이 가이드를 내 사무소에 적용해 보는 실무교육</h3>
@@ -594,8 +593,8 @@
         <li><span class="edu-name">SNS 마케팅 실무교육</span><span class="edu-target">공인중개사, 부동산 실무자</span></li>
       </ul>
       <div class="edu-side">
-        <a class="btn btn-accent" href="/#contact"><span class="ms" aria-hidden="true">school</span>교육 일정 문의</a>
-        <a class="btn ghost btn-sm" href="/#education">교육 과정·요금 보기</a>
+        <a class="btn btn-accent" href="/consulting/#contact"><span class="ms" aria-hidden="true">school</span>교육 일정 문의</a>
+        <a class="btn ghost btn-sm" href="/consulting/#education">교육 과정·요금 보기</a>
       </div>
     </div>
   </div>
@@ -623,12 +622,12 @@
       <div>
         <h3>바로가기</h3>
         <ul class="footer-links">
-          <li><a href="/#services">재개발 정밀 분석 서비스</a></li>
-          <li><a href="/#stress-test">비례율·분담금 계산</a></li>
-          <li><a href="/#pricing">서비스 요금표</a></li>
-          <li><a href="/#faq">재개발 지식센터 FAQ</a></li>
-          <li><a href="/#education">공인중개사 실무교육</a></li>
-          <li><a href="/#contact">기초 상담 신청</a></li>
+          <li><a href="/consulting/#services">재개발 정밀 분석 서비스</a></li>
+          <li><a href="/consulting/#stress-test">비례율·분담금 계산</a></li>
+          <li><a href="/consulting/#pricing">서비스 요금표</a></li>
+          <li><a href="/consulting/#faq">재개발 지식센터 FAQ</a></li>
+          <li><a href="/consulting/#education">공인중개사 실무교육</a></li>
+          <li><a href="/consulting/#contact">기초 상담 신청</a></li>
         </ul>
       </div>
       <div>
@@ -690,7 +689,7 @@
   });
 })();
 </script>
-<script src="/assets/js/icons.js"></script>
-<script src="/assets/js/site.js"></script>
+<script src="/assets/js/icons.js?v=2367e1f5"></script>
+<script src="/assets/js/site.js?v=3534fe54"></script>
 </body>
 </html>

@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://name-ssaemtari-company.vercel.app/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://name-ssaemtari-company.vercel.app/listing</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://name-ssaemtari-company.vercel.app/marketing</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://name-ssaemtari-company.vercel.app/ai</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://name-ssaemtari-company.vercel.app/consulting/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://name-ssaemtari-company.vercel.app/guide/landing-vs-homepage/</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>

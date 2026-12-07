@@ -55,5 +55,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/pricing",
+      "destination": "/marketing",
+      "permanent": false
+    },
+    {
+      "source": "/campus",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }

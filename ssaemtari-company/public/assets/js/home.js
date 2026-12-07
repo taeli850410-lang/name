@@ -56,6 +56,7 @@
     setText("out-total", eok(totalBase));
     setText("th-base", "기본 시나리오 (비례율 " + ratio + "%)");
     setText("th-bad", "악화 시나리오 (비례율 " + bad + "%)");
+    if (window.stLabelTables) window.stLabelTables();
     setText("c-right-base", won(rightBase));
     setText("c-right-bad", won(rightBad));
     setText("c-right-diff", signed(rightBad - rightBase), rightBad < rightBase ? "cell-up" : "");

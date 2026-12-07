@@ -1,5 +1,18 @@
 # 작업 기록
 
+## 2026-12-07 — 플랫폼 리뉴얼(뼈대) 적용
+- 받은 배포본 `ssaemtari-vercel-7392775.zip` 을 `public/` · `api/` · `vercel.json` 에 반영
+  - 홈(`/`)이 종합 부동산 AI 플랫폼으로 바뀜. 새 쪽: `/listing` · `/marketing`(+`/marketing/product`) · `/ai`(+`/ai/tool`) · `/cart` · `/my` · `/login`
+  - 예전 컨설팅 홈은 `/consulting/` 으로 옮겨짐. 가이드는 그대로
+  - 색: 블랙 · 골드(기본) + 아이보리 밝은 화면. 본문 글자 15→18px
+  - 새 함수 `api/inquiry.js`(매물 등록 · 견적 · 제휴 · 도구 요청 · 알림) — `/api/consult` 와 같은 환경 변수
+  - `vercel.json`: `/pricing` → `/marketing`, `/campus` → `/` 넘김 추가
+- 지운 파일 없음(더한 것 56개, 바뀐 것 나머지)
+- `tools/build_landing.py` 대상 → `public/consulting/index.html`. `--check`: 문서와 같음
+- `tools/check.mjs` 를 새 구조에 맞춤: 3가지 화면(기본 · 어두운 · 밝은) × site.css · platform.css 대비, 컨설팅 BUILD 구간, 12쪽 링크(폴더 주소 · 넘김 주소 인식), 아이콘 → 모두 통과
+- 데모 상태 확인: 로그인은 이름만 기기에 저장(비밀번호 저장 · 전송 없음), 결제는 PG 연결 전 데모(카드 번호 받지 않음), 후기 · 평점 · 숫자 · 제작 사례는 화면에 "뼈대용 예시 · 가상 브랜드" 로 표시됨
+- zip 에 없던 것: 플랫폼 원본(`tools/platform/`), `tools/motion-check.cjs`, `.claude/skills/`, 블랙 · 골드 판 `DESIGN.md`
+
 ## 2026-12-06 — 리뉴얼 2.0 운영 배포
 - Vercel `aiholickr/name-ssaemtari-company` 운영(production)에 CLI로 배포 → https://name-ssaemtari-company.vercel.app
   - 배포 ID `dpl_65fDMBYqus5QewK15uHJYyr95tu3`
