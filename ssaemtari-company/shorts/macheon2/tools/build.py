@@ -21,7 +21,12 @@ FRAME = 1 / 30
 timing = json.load(open(os.path.join(HERE, "timing.json"), encoding="utf-8"))
 L = {line["id"]: line for line in timing["lines"]}
 # 끝 화면(명함·매물 표시)은 마지막 말이 끝나고 0.55 s 뒤에 컷되어 약 8초 선다. bgm.py 도 같은 식을 쓴다.
-END_CARD_AT = L[timing["lines"][-1]["id"]]["end"] + 0.55
+# "연락주세요" 장면에는 의뢰인 영상(assets/video/cta.mp4)이 통째로 흐른다 — 끝 화면은 말이 끝난 뒤, 그리고 그 영상이 끝난 뒤
+import subprocess
+CTA_VIDEO = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                  os.path.join(HERE, "assets/video/cta.mp4")], capture_output=True, text=True, check=True).stdout)
+CTA_AT = L["l10"]["start"] - 0.1 + 0.25  # 장면 컷(첫 말소리 0.1 s 전) + 0.25 s
+END_CARD_AT = max(L[timing["lines"][-1]["id"]]["end"] + 0.55, CTA_AT + CTA_VIDEO)
 TOTAL = max(60.0, float(math.ceil(END_CARD_AT + 6.0)))  # 의뢰인 요청 60초 (말이 길면 끝 화면 6초를 지키려 늘어난다)
 
 
@@ -121,7 +126,7 @@ A["m11"] = dict(now=T("l07", "조합설립인가를"))
 A["m11"].update(nx1=A["m11"]["now"] + 0.9, nx2=A["m11"]["now"] + 1.3)
 A["m12"] = dict(r1n=L["l08"]["start"], r2n=L["l08"]["start"] + 0.1, r2=T("l08", "19억"), r1=T("l08", "22억"),
                 r3n=L["l09"]["start"], r3=T("l09", "18억대"))
-A["m14"] = dict(k1=T("l10", "자세한"), k2=T("l10", "알고"), big=T("l10", "연락주세요"), b_start=END_CARD_AT)
+A["m14"] = dict(k1=T("l10", "자세한"), k2=T("l10", "알고"), big=T("l10", "연락주세요"), vid=CTA_AT, b_start=END_CARD_AT)
 
 CUES = {}
 for sid, cues in A.items():
@@ -130,6 +135,7 @@ for sid, cues in A.items():
         c["b_dur"] = round(DUR[sid] - c["b_start"], 3)
     c["dur"] = DUR[sid]  # 사진이 천천히 다가가는 시간 = 장면 길이
     CUES[sid] = c
+CUES["m14"]["vid_dur"] = round(CTA_VIDEO, 3)
 c2 = CUES["m02"]
 c2["spin"] = round(DUR["m02"] - c2["run"], 3)  # 바늘은 "다시" 부터 장면 끝까지 돈다
 

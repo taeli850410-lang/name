@@ -28,7 +28,9 @@ L = {line["id"]: line for line in timing["lines"]}
 # ------------------------------------------------------------------ 박자: 두 순간에 마디를 맞춘다 (build.py 와 같은 계산)
 # 12마디 = "최고 41층" (규모가 드러나는 순간, 직전 한 마디는 쉬고 라이저), 끝 화면 = 마지막 줄 끝 + 0.55 s
 stamp_t = next((w["s"] for w in L["l04"]["words"] if "41" in w["w"] or "사십일" in w["w"]), L["l04"]["start"] + 0.4)
-end_card = L[timing["lines"][-1]["id"]]["end"] + 0.55
+_cta = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                            os.path.join(HERE, "assets/video/cta.mp4")], capture_output=True, text=True, check=True).stdout)
+end_card = max(L[timing["lines"][-1]["id"]]["end"] + 0.55, L["l10"]["start"] - 0.1 + 0.25 + _cta)  # build.py 와 같은 식
 BETWEEN = max(1, round((end_card - stamp_t) / 2.73))  # "41층" → 끝 화면 사이 마디 수 (약 88 BPM, 잔잔하게)
 BAR = (end_card - stamp_t) / BETWEEN  # 12마디 → 끝 화면 마디
 TOTAL = max(60.0, float(math.ceil(end_card + 6.0)))  # build.py 와 같은 식(60초)

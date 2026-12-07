@@ -20,13 +20,13 @@
     <div id="ghost-06" class="ghost clip" data-start="28.832" data-duration="7.139" data-layout-ignore><span class="gin">06</span></div>
     <div id="ghost-07" class="ghost clip" data-start="35.971" data-duration="3.834" data-layout-ignore><span class="gin">07</span></div>
     <div id="ghost-08" class="ghost clip" data-start="39.805" data-duration="9.983" data-layout-ignore><span class="gin">08</span></div>
-    <div id="ghost-09" class="ghost clip" data-start="49.788" data-duration="10.212" data-layout-ignore><span class="gin">09</span></div>
+    <div id="ghost-09" class="ghost clip" data-start="49.788" data-duration="14.212" data-layout-ignore><span class="gin">09</span></div>
     <div id="chrome-bar" data-layout-ignore><div id="chrome-fill"></div></div>
   </div>
   <script>
     (function () {
       var tl = gsap.timeline({ paused: true });
-      tl.fromTo("#chrome-fill", { scaleX: 0 }, { scaleX: 1, duration: 60, ease: "none" }, 0);
+      tl.fromTo("#chrome-fill", { scaleX: 0 }, { scaleX: 1, duration: 64, ease: "none" }, 0);
       tl.fromTo("#ghost-01 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 0);
       tl.fromTo("#ghost-02 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 5.06);
       tl.fromTo("#ghost-03 .gin", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 9.992);
