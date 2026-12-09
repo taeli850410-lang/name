@@ -68,6 +68,23 @@ jobs:
             echo
           done
 
+      # 시크릿이 있으면 실제 키로 최근 2주치만 받아 본다 (저장 안 함).
+      # 최신순으로 나오면 몇 페이지만 읽고 멈춘다. 아니면 --max-pages 에서 실패하며 페이지별 날짜 범위를 남긴다.
+      - name: 열린데이터광장 — 실제 인증키로 최근 2주치 받아 보기 (저장 안 함)
+        env:
+          SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+        run: |
+          if [ -z "$SEOUL_API_KEY" ]; then
+            echo "::notice::SEOUL_API_KEY 시크릿이 아직 없어 건너뜁니다."
+            exit 0
+          fi
+          set -e
+          node seoul-collector/collect-seoul.js --dataset trades --days 14 --max-pages 30 --dry-run
+          echo
+          node seoul-collector/collect-seoul.js --dataset rents --days 14 --max-pages 60 --dry-run
+          echo
+          node seoul-collector/collect-seoul.js --dataset apts --dry-run
+
       - name: 정보몽땅 — 전체 목록을 받아 결과 파일로 남기기 (저장소에는 안 넣음)
         run: node seoul-collector/collect-cleanup.js --out "$RUNNER_TEMP/cleanup"
 
