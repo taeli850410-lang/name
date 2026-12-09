@@ -6,6 +6,11 @@
   "regions": [
     "icn1"
   ],
+  "functions": {
+    "api/seoul-price.js": {
+      "maxDuration": 60
+    }
+  },
   "headers": [
     {
       "source": "/(.*)",
