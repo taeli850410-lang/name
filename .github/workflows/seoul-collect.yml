@@ -1,0 +1,189 @@
+# 서울 부동산 자료 자동 수집
+#
+# 사람이 안 해도 GitHub 서버가 정해진 시간에 자료를 받아 data/seoul/ 에 CSV 로 넣고 커밋한다.
+#
+#   매일   실거래가·전월세 — 최근 60일 계약분을 다시 받는다 (신고 기한이 30일이라 늦게 올라오는 거래까지)
+#   매주   정비사업 정보몽땅 사업장 목록 전체 (진행단계 바뀐 곳은 changes/ 에 따로 기록)
+#          실거래가 400일·전월세 120일을 다시 받는다 (몇 달 뒤에 들어오는 해제(취소) 표시까지 반영)
+#          아파트 단지정보 전체
+#
+# 실거래가·전월세·단지정보는 서울 열린데이터광장 인증키가 필요하다.
+#   저장소 Settings → Secrets and variables → Actions → New repository secret
+#   이름 SEOUL_API_KEY, 값 = 발급받은 인증키
+# 키가 없으면 그 단계만 건너뛰고(노란 경고) 정보몽땅 수집은 그대로 한다.
+#
+# 예약 실행(schedule)과 실행 버튼(workflow_dispatch)은 이 파일이 기본 브랜치(main)에 있어야 동작한다.
+# 다른 브랜치에 올리면 아래 "동작 확인"만 돈다.
+name: 서울 자료 수집
+
+on:
+  schedule:
+    # 정각을 피한다 — 정각에는 예약이 몰려 GitHub 이 건너뛰는 일이 있었다 (매일 상태 점검 참고).
+    - cron: "23 19 * * *" # 매일 19:23 UTC = 한국시간 새벽 4시 23분
+    - cron: "41 20 * * 0" # 일요일 20:41 UTC = 한국시간 월요일 새벽 5시 41분
+  workflow_dispatch: # Actions 화면에서 버튼으로 즉시 실행
+    inputs:
+      task:
+        description: "daily=실거래·전월세 최근 60일 / weekly=매주 하는 것 전부 / cleanup=정보몽땅만 / backfill=처음 한 번, 2년치"
+        type: choice
+        options: [daily, weekly, cleanup, backfill]
+        default: weekly
+  push: # 수집기 코드를 고치면 실제 사이트로 동작 확인 (저장·커밋은 안 함)
+    paths:
+      - "seoul-collector/**"
+      - ".github/workflows/seoul-collect.yml"
+
+permissions:
+  contents: read
+
+# 두 번 겹쳐 돌면 같은 파일을 동시에 고치게 되므로 한 번에 하나씩만
+concurrency:
+  group: seoul-collect-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ── 코드를 올렸을 때: 시험 + 실제 사이트에 조금만 요청해 보기 ──────────────────
+  check:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 단위 시험
+        working-directory: seoul-collector
+        run: npm test
+
+      - name: 정보몽땅 — 앞 2페이지만 읽어 보기 (화면 구조 출력)
+        run: node seoul-collector/collect-cleanup.js --pages 2 --dry-run --dump-html
+
+      - name: 열린데이터광장 — sample 키로 열 이름 확인
+        run: |
+          set -e
+          for ds in trades rents apts; do
+            node seoul-collector/collect-seoul.js --dataset "$ds" --sample
+            echo
+          done
+
+      - name: 정보몽땅 — 전체 목록을 받아 결과 파일로 남기기 (저장소에는 안 넣음)
+        run: node seoul-collector/collect-cleanup.js --out "$RUNNER_TEMP/cleanup"
+
+      - name: 결과 파일 올리기
+        uses: actions/upload-artifact@v4
+        with:
+          name: cleanup-projects
+          path: ${{ runner.temp }}/cleanup
+          retention-days: 7
+
+  # ── 예약 실행·버튼 실행: 받아서 저장하고 커밋 ───────────────────────────────
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    env:
+      SEOUL_API_KEY: ${{ secrets.SEOUL_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 할 일 정하기
+        id: plan
+        env:
+          TASK_INPUT: ${{ inputs.task }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          task="$TASK_INPUT"
+          if [ -z "$task" ]; then
+            if [ "$SCHEDULE" = "41 20 * * 0" ]; then task=weekly; else task=daily; fi
+          fi
+          case "$task" in
+            daily)    cleanup=no;  trades=60;  rents=60;  apts=no  ;;
+            weekly)   cleanup=yes; trades=400; rents=120; apts=yes ;;
+            cleanup)  cleanup=yes; trades=;    rents=;    apts=no  ;;
+            backfill) cleanup=yes; trades=760; rents=400; apts=yes ;;
+            *) echo "알 수 없는 작업: $task"; exit 1 ;;
+          esac
+          if [ -z "$SEOUL_API_KEY" ] && [ "$task" != cleanup ]; then
+            echo "::warning::SEOUL_API_KEY 가 없어 실거래가·전월세·단지정보는 건너뜁니다. 저장소 Settings → Secrets and variables → Actions 에 넣어 주세요."
+            trades=; rents=; apts=no
+          fi
+          {
+            echo "task=$task"
+            echo "cleanup=$cleanup"
+            echo "trades=$trades"
+            echo "rents=$rents"
+            echo "apts=$apts"
+          } >> "$GITHUB_OUTPUT"
+          echo "작업 $task · 정보몽땅 $cleanup · 실거래 ${trades:+최근 ${trades}일}${trades:-건너뜀} · 전월세 ${rents:+최근 ${rents}일}${rents:-건너뜀} · 단지 $apts"
+
+      # 한 단계가 실패해도 나머지는 받고, 받은 것은 커밋한 뒤 마지막에 빨간불을 켠다.
+      - name: 정비사업 정보몽땅 사업장 목록
+        id: cleanup
+        if: steps.plan.outputs.cleanup == 'yes'
+        continue-on-error: true
+        run: node seoul-collector/collect-cleanup.js
+
+      - name: 실거래가
+        id: trades
+        if: steps.plan.outputs.trades != ''
+        continue-on-error: true
+        run: node seoul-collector/collect-seoul.js --dataset trades --days "${{ steps.plan.outputs.trades }}"
+
+      - name: 전월세 (아파트)
+        id: rents
+        if: steps.plan.outputs.rents != ''
+        continue-on-error: true
+        run: node seoul-collector/collect-seoul.js --dataset rents --days "${{ steps.plan.outputs.rents }}"
+
+      - name: 아파트 단지정보
+        id: apts
+        if: steps.plan.outputs.apts == 'yes'
+        continue-on-error: true
+        run: node seoul-collector/collect-seoul.js --dataset apts
+
+      - name: 바뀐 자료 커밋
+        if: always() && steps.plan.outcome == 'success'
+        env:
+          TASK: ${{ steps.plan.outputs.task }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/seoul
+          git add data/seoul
+          if git diff --cached --quiet; then
+            echo "바뀐 자료가 없습니다."
+            exit 0
+          fi
+          git diff --cached --stat | tail -15
+          git commit -q -m "서울 자료 수집 ($TASK, $(TZ=Asia/Seoul date +%F))"
+          # 그 사이 누가 올렸으면 위에 얹어서 다시 올린다
+          for i in 1 2 3 4; do
+            if git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "올렸습니다."
+              exit 0
+            fi
+            sleep $((i * 15))
+          done
+          echo "올리지 못했습니다."
+          exit 1
+
+      - name: 결과 확인
+        if: always()
+        run: |
+          failed=""
+          [ "${{ steps.cleanup.outcome }}" = failure ] && failed="$failed 정보몽땅"
+          [ "${{ steps.trades.outcome }}" = failure ] && failed="$failed 실거래가"
+          [ "${{ steps.rents.outcome }}" = failure ] && failed="$failed 전월세"
+          [ "${{ steps.apts.outcome }}" = failure ] && failed="$failed 단지정보"
+          if [ -n "$failed" ]; then
+            echo "실패한 수집:$failed — 위 단계의 ❌ 줄을 보세요. 실패한 자료는 지난번 것이 그대로 남아 있습니다."
+            exit 1
+          fi
+          echo "모두 정상"

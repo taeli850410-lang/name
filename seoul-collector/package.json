@@ -1,0 +1,19 @@
+{
+  "name": "seoul-collector",
+  "version": "1.0.0",
+  "private": true,
+  "description": "서울 실거래가·전월세·아파트 단지(열린데이터광장)와 정비사업 정보몽땅 사업장 목록을 모아 CSV 로 남기는 수집기",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.js'",
+    "cleanup": "node collect-cleanup.js",
+    "cleanup:check": "node collect-cleanup.js --pages 2 --dry-run --dump-html",
+    "trades": "node collect-seoul.js --dataset trades",
+    "rents": "node collect-seoul.js --dataset rents",
+    "apts": "node collect-seoul.js --dataset apts",
+    "sample": "node collect-seoul.js --dataset trades --sample && node collect-seoul.js --dataset rents --sample && node collect-seoul.js --dataset apts --sample"
+  }
+}
