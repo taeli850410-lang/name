@@ -25,13 +25,20 @@ function send(res, status, body, cache) {
 const CACHE_DATA = "public, max-age=0, s-maxage=21600, stale-while-revalidate=86400"; // 6시간
 const CACHE_CLEANUP = "public, max-age=0, s-maxage=86400, stale-while-revalidate=172800"; // 하루
 
+// 대시보드에서 이름 앞뒤에 빈칸이 붙거나 소문자로 넣는 일이 있어 이름을 느슨하게 맞춘다. 값의 앞뒤 빈칸도 뗀다.
+function readKey() {
+  const want = "SEOUL_API_KEY";
+  const name = Object.keys(process.env).find((n) => n.trim().toUpperCase().replace(/[\s-]+/g, "_") === want);
+  return name ? String(process.env[name]).trim() : "";
+}
+
 export default async function handler(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, { error: "GET 만 됩니다." });
   const q = new URL(req.url, "http://local").searchParams;
   const kind = q.get("kind") || "trade";
   const gu = q.get("gu") || "";
   const type = q.get("type") || "아파트";
-  const key = process.env.SEOUL_API_KEY;
+  const key = readKey();
   const today = todayKst();
   const started = Date.now();
 
@@ -42,7 +49,13 @@ export default async function handler(req, res) {
       return send(res, 200, { gu, guName: GU[gu], asOf: today, source: "정비사업 정보몽땅", ...data }, CACHE_CLEANUP);
     }
 
-    if (!key) return send(res, 503, { error: "SEOUL_API_KEY 환경 변수가 없습니다.", code: "NO_KEY" });
+    if (!key) return send(res, 503, {
+      error: "SEOUL_API_KEY 환경 변수가 없습니다.",
+      code: "NO_KEY",
+      // 값은 절대 내보내지 않는다. 어느 환경에서 돌고 있는지와 비슷한 이름만 알려 준다.
+      env: process.env.VERCEL_ENV || "",
+      similar: Object.keys(process.env).filter((n) => /seoul|api_?key|인증/i.test(n)).slice(0, 10),
+    });
 
     if (kind === "probe") return send(res, 200, await probe(key, today));
 
