@@ -5,6 +5,8 @@
 //   POST /cleanup/bsnssttus/lscrMainIndx.do   cpage=<페이지번호>
 // 자치구를 지정하지 않으면 서울 전체가 나오고, 한 페이지에 10곳씩이다.
 // (2026-12-09 확인: 전체 1,198곳 — 추진주체구성전 119 / 추진위원회 219 / 조합 806 / 조합청산 54)
+// 화면의 엑셀다운로드 버튼은 같은 검색 조건을 /cleanup/bsnssttus/lsubBsnsSttusExcel.do 로 보낸다.
+// 엑셀 파일을 풀려면 외부 라이브러리가 필요해서 여기서는 목록 화면(약 120페이지)을 읽는다.
 //
 // 표의 칸 순서가 바뀌어도 읽히도록 머리글 이름으로 칸을 찾는다.
 // 꼭 있어야 하는 칸이 없으면 "화면 구조가 바뀌었다"고 보고 멈춘다 —
@@ -83,14 +85,24 @@ function cellsOf(rowHtml, tag) {
   return out;
 }
 
-// 이동 칸(사업장 홈페이지 링크)에서 사업장을 가리키는 값을 꺼낸다.
-// 화면마다 cafeId=… 이거나 onclick 함수의 첫 인자라서 둘 다 본다.
-function extractRef(cellHtml) {
-  if (!cellHtml) return '';
-  const byQuery = cellHtml.match(/cafeId=([A-Za-z0-9_-]+)/);
-  if (byQuery) return byQuery[1];
-  const byOnclick = cellHtml.match(/on[cC]lick\s*=\s*["'][^"']*?\(\s*['"]?([A-Za-z0-9_-]+)['"]?/);
-  return byOnclick ? byOnclick[1] : '';
+// 이동 칸에서 사업장 홈페이지·지도 링크가 가리키는 값을 꺼낸다.
+// 2026-12-09 실제 화면:
+//   <a href="javascript:cafeOpenPopup('gaepo3');">사업장</a>
+//   <a href="javascript:mapOpenPopup('11000AGZ201211160062');">지도</a>
+// 화면이 cafeId=… 주소나 onclick 으로 바뀌어도 읽히게 함수 이름으로 고른다.
+function extractRefs(cellHtml) {
+  const html = cellHtml || '';
+  const calls = [...html.matchAll(/([A-Za-z_$][\w$]*)\(\s*['"]([A-Za-z0-9_.-]+)['"]/g)].map((m) => ({
+    fn: m[1],
+    arg: m[2],
+  }));
+  const byQuery = html.match(/cafeId=([A-Za-z0-9_.-]+)/);
+  const cafe = calls.find((c) => /cafe/i.test(c.fn)) || calls.find((c) => !/map/i.test(c.fn));
+  const map = calls.find((c) => /map/i.test(c.fn));
+  return {
+    사업장ID: byQuery ? byQuery[1] : cafe ? cafe.arg : '',
+    구역지도ID: map ? map.arg : '',
+  };
 }
 
 function parseListPage(html) {
@@ -145,7 +157,7 @@ function parseListPage(html) {
       공개적시성: text('공개적시성'),
       자료충실도: text('자료충실도'),
       이동: text('이동'),
-      사업장ID: extractRef(moveHtml),
+      ...extractRefs(moveHtml),
     });
   }
 
@@ -157,6 +169,7 @@ function normalizeRow(raw) {
   const jibun = parseJibun(raw.대표지번);
   return {
     사업장ID: raw.사업장ID || '',
+    구역지도ID: raw.구역지도ID || '',
     자치구코드: GU_CODES[raw.자치구] || '',
     자치구: raw.자치구,
     사업구분: raw.사업구분,
@@ -205,5 +218,5 @@ function diffSnapshots(previous, current) {
 }
 
 module.exports = {
-  LIST_URL, fetchListPage, parseListPage, normalizeRow, markDuplicates, diffSnapshots, rowKey, htmlToText, findListTable,
+  LIST_URL, fetchListPage, parseListPage, extractRefs, normalizeRow, markDuplicates, diffSnapshots, rowKey, htmlToText, findListTable,
 };

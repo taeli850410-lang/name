@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { parseListPage, normalizeRow, markDuplicates, diffSnapshots } = require('../lib/cleanup');
+const { parseListPage, normalizeRow, markDuplicates, diffSnapshots, extractRefs } = require('../lib/cleanup');
 const { toCsv, parseCsv } = require('../lib/csv');
 
 const html = fs.readFileSync(path.join(__dirname, 'fixtures', 'cleanup-list.html'), 'utf8');
@@ -22,9 +22,13 @@ test('정보몽땅 목록: 머리글 이름으로 칸을 찾아 행을 읽는다
   assert.equal(rows[0].대표지번, '개포동 138');
   assert.equal(rows[0].진행단계, '조합해산');
   assert.equal(rows[0].공개적시성, '100.0%');
-  assert.equal(rows[0].사업장ID, 'gaepo3'); // cafeId=… 에서
-  assert.equal(rows[1].사업장ID, 'gaepo2a'); // onclick 첫 인자에서
+  assert.equal(rows[0].사업장ID, 'gaepo3');
+  assert.equal(rows[0].구역지도ID, '11000AGZ201211160062');
+  assert.equal(rows[1].사업장ID, 'gaepo2');
+  assert.equal(rows[1].구역지도ID, '');
+  assert.equal(rows[2].사업장ID, 'gaepo2old'); // 이름·지번이 같아도 다른 사업장
   assert.equal(rows[4].진행단계, '');
+  assert.equal(rows[4].사업장ID, '');
 });
 
 test('정보몽땅 목록: 저장 형태로 바꾸기', () => {
@@ -32,7 +36,7 @@ test('정보몽땅 목록: 저장 형태로 바꾸기', () => {
   assert.deepEqual(
     { ...rows[0] },
     {
-      사업장ID: 'gaepo3', 자치구코드: '11680', 자치구: '강남구', 사업구분: '재건축',
+      사업장ID: 'gaepo3', 구역지도ID: '11000AGZ201211160062', 자치구코드: '11680', 자치구: '강남구', 사업구분: '재건축',
       사업장명: '개포주공3단지아파트 재건축정비사업 조합', 대표지번: '개포동 138',
       법정동: '개포동', 산: '', 본번: '138', 부번: '0', 진행단계: '조합해산', 운영상태: '운영',
       공개자료수: 1908, 공개적시성: 100, 자료충실도: 100,
@@ -58,11 +62,21 @@ test('정보몽땅 목록: 꼭 필요한 칸이 사라지면 멈춘다', () => {
 test('정보몽땅 목록: 칸 순서가 바뀌어도 읽힌다', () => {
   // 자치구와 사업구분 칸을 맞바꾼 화면
   const swapped = html
-    .replace('<th scope="col">자치구</th><th scope="col">사업구분</th>', '<th scope="col">사업구분</th><th scope="col">자치구</th>')
-    .replace('<td>1198</td><td>강남구</td><td>재건축</td>', '<td>1198</td><td>재건축</td><td>강남구</td>');
+    .replace('<th scope="col">자치구</th> <th scope="col">사업구분</th>', '<th scope="col">사업구분</th> <th scope="col">자치구</th>')
+    .replace('<td>1198</td> <td>강남구</td> <td>재건축</td>', '<td>1198</td> <td>재건축</td> <td>강남구</td>');
   const { rows } = parseListPage(swapped);
   assert.equal(rows[0].자치구, '강남구');
   assert.equal(rows[0].사업구분, '재건축');
+});
+
+test('정보몽땅 링크: 화면이 바뀌어도 사업장ID 를 찾는다', () => {
+  assert.deepEqual(extractRefs(`<a href="javascript:cafeOpenPopup('gaepo3');">사업장</a>`), { 사업장ID: 'gaepo3', 구역지도ID: '' });
+  assert.deepEqual(extractRefs('<a href="/sures/assc/index.do?cafeId=abc_1">사업장</a>'), { 사업장ID: 'abc_1', 구역지도ID: '' });
+  assert.deepEqual(
+    extractRefs(`<a href="#" onclick="mapOpenPopup('Z1');">지도</a> <a href="#" onclick="fn_goCafe('x-2');return false;">사업장</a>`),
+    { 사업장ID: 'x-2', 구역지도ID: 'Z1' },
+  );
+  assert.deepEqual(extractRefs(''), { 사업장ID: '', 구역지도ID: '' });
 });
 
 test('정보몽땅 목록: 검색 결과 없음 안내 행은 건너뛴다', () => {

@@ -27,7 +27,7 @@ const {
 } = require('./lib/cleanup');
 
 const COLUMNS = [
-  '사업장ID', '자치구코드', '자치구', '사업구분', '사업장명', '대표지번', '법정동', '산', '본번', '부번',
+  '사업장ID', '구역지도ID', '자치구코드', '자치구', '사업구분', '사업장명', '대표지번', '법정동', '산', '본번', '부번',
   '진행단계', '운영상태', '공개자료수', '공개적시성', '자료충실도', '중복의심',
 ];
 
@@ -80,6 +80,7 @@ async function main() {
   );
 
   printSample(rows);
+  const quality = checkQuality(rows);
 
   if (!pageLimit && rows.length < first.total * 0.98) {
     throw new Error(
@@ -96,6 +97,10 @@ async function main() {
     단계별합계: first.stageTotals,
     중복의심행: rows.filter((r) => r.중복의심).length,
     사업장ID있음: rows.filter((r) => r.사업장ID).length,
+    구역지도ID있음: rows.filter((r) => r.구역지도ID).length,
+    번지못나눈행: quality.noLot.length,
+    진행단계별: quality.stages,
+    사업구분별: quality.kinds,
   };
 
   if (dryRun || pageLimit) {
@@ -133,6 +138,30 @@ function printSample(rows) {
   for (const r of rows.slice(0, 3)) {
     console.log(`  ${r.자치구} | ${r.사업구분} | ${r.사업장명} | ${r.대표지번} → ${r.법정동} ${r.산 ? '산' : ''}${r.본번}-${r.부번} | ${r.진행단계 || '(단계 없음)'} | ID=${r.사업장ID || '-'}`);
   }
+}
+
+// 받은 자료가 멀쩡한지 숫자로 보여 준다 (실행 기록에 남는다).
+function checkQuality(rows) {
+  const countBy = (key) => {
+    const m = {};
+    for (const r of rows) m[r[key] || '(빈칸)'] = (m[r[key] || '(빈칸)'] || 0) + 1;
+    return Object.fromEntries(Object.entries(m).sort((a, b) => b[1] - a[1]));
+  };
+  const noLot = rows.filter((r) => !r.본번);
+  const noGu = rows.filter((r) => !r.자치구코드);
+  const noId = rows.filter((r) => !r.사업장ID);
+  const ids = rows.map((r) => r.사업장ID).filter(Boolean);
+  const dupIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+  const stages = countBy('진행단계');
+  const kinds = countBy('사업구분');
+
+  console.log('\n자료 점검:');
+  console.log(`  사업장ID 없는 행 ${noId.length} · 같은 사업장ID 가 두 번 이상 ${new Set(dupIds).size}개 · 자치구코드 못 찾은 행 ${noGu.length}`);
+  console.log(`  대표지번에서 번지를 못 나눈 행 ${noLot.length}${noLot.length ? ` — 예: ${noLot.slice(0, 8).map((r) => `"${r.대표지번}"`).join(', ')}` : ''}`);
+  console.log(`  진행단계별: ${JSON.stringify(stages)}`);
+  console.log(`  사업구분별: ${JSON.stringify(kinds)}`);
+  if (noGu.length) console.log(`  자치구 이름 예: ${[...new Set(noGu.map((r) => r.자치구))].slice(0, 5).join(', ')}`);
+  return { noLot, stages, kinds };
 }
 
 function summaryMarkdown(meta, diff) {
