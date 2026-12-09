@@ -48,7 +48,11 @@ export default async function handler(req, res) {
   // 화면(price.js)이 만드는 모양 그대로가 아니면 받지 않는다.
   const want = canonicalQuery(kind, gu, type);
   const raw = req.url.split("?")[1] || "";
-  if (raw !== want) return send(res, 400, { error: "주소 형식이 다릅니다.", use: `/api/seoul-price?${want}` });
+  if (raw !== want) {
+    // 무엇이 달랐는지 보이도록 받은 모양을 돌려준다. Vercel 이 붙이는 토큰 값은 가린다.
+    const got = raw.slice(0, 300).replace(/((?:^|&)(?:_vercel|x-vercel)[^=&]*=)[^&]*/gi, "$1…");
+    return send(res, 400, { error: "주소 형식이 다릅니다.", use: `/api/seoul-price?${want}`, got });
+  }
   const key = readKey();
   const today = todayKst();
   const started = Date.now();
