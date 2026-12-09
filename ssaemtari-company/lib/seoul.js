@@ -22,7 +22,9 @@ export const TYPES = ["아파트", "오피스텔", "연립다세대", "단독다
 
 export const PARAM_ORDER = {
   tbLnOpendataRtmsV: ["RCPT_YR", "CGG_CD", "CGG_NM", "STDG_CD", "LOTNO_SE", "LOTNO_SE_NM", "MNO", "SNO", "BLDG_NM", "CTRT_DAY", "BLDG_USG"],
-  tbLnOpendataRentV: ["RCPT_YR", "CGG_CD", "CGG_NM", "STDG_CD", "LOTNO_SE", "LOTNO_SE_NM", "MNO", "SNO", "BLDG_NM", "CTRT_DAY", "BLDG_USG"],
+  // 전월세는 선택 인자가 10개이고 건물용도가 10번째다(2026-12 kind=pos 로 확인: 아파트 → 서초구 23,981건 중 11,435건).
+  // 전월세 구분(전세 · 월세)으로는 거를 수 없다.
+  tbLnOpendataRentV: ["RCPT_YR", "CGG_CD", "CGG_NM", "STDG_CD", "LOTNO_SE", "LOTNO_SE_NM", "MNO", "SNO", "BLDG_NM", "BLDG_USG"],
 };
 
 export class FilterMismatch extends Error {}
