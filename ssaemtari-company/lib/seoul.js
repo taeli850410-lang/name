@@ -84,6 +84,13 @@ export async function fetchPage(service, key, start, end, filters = {}) {
   return parseResponse(service, text);
 }
 
+// 인자 자리를 시험할 때만 쓴다: segs 를 순서 그대로 붙인다(빈 값은 %20).
+export async function fetchRaw(service, key, start, end, segs) {
+  const tail = segs.map((v) => `${v === "" || v == null ? "%20" : encodeURIComponent(String(v))}/`).join("");
+  const text = await getText(`${BASE}/${encodeURIComponent(key)}/json/${service}/${start}/${end}/${tail}`, `${service} ${start}~${end}`);
+  return parseResponse(service, text);
+}
+
 const norm = (k, v) => {
   const s = String(v ?? "").trim();
   return (k === "MNO" || k === "SNO") && /^\d+$/.test(s) ? String(Number(s)) : s;
@@ -106,26 +113,37 @@ async function pool(items, size, fn) {
 }
 
 // 조건에 맞는 행을 전부 받는다. 조건이 먹지 않으면(다른 값이 섞여 오면) FilterMismatch.
-export async function fetchFiltered(service, key, filters, { concurrency = 8, maxRows = 80000 } = {}) {
+// stopBefore(YYYYMMDD)를 주면, 받은 행이 계약일 최신순으로 정렬돼 있는 동안에 한해
+// 마지막 행의 계약일이 그보다 앞서면 더 받지 않는다(작년 접수분에서 최근 몇 주치만 필요할 때).
+const isDesc = (rows) => rows.every((r, i) => i === 0 || String(rows[i - 1].CTRT_DAY) >= String(r.CTRT_DAY));
+export async function fetchFiltered(service, key, filters, { concurrency = 8, maxRows = 160000, stopBefore = "" } = {}) {
   const first = await fetchPage(service, key, 1, PAGE, filters);
   if (first.rows.some((r) => !rowMatches(r, filters))) throw new FilterMismatch(`${service}: 조건이 적용되지 않음`);
-  if (first.total > maxRows) throw new Error(`${service}: ${first.total}건 — 한 번에 받기에 너무 많습니다`);
-  const pages = [];
-  for (let p = 2; p <= Math.ceil(first.total / PAGE); p++) pages.push(p);
-  const rest = await pool(pages, concurrency, async (p) => (await fetchPage(service, key, (p - 1) * PAGE + 1, p * PAGE, filters)).rows);
-  const rows = first.rows.concat(...rest);
+  const lastPage = Math.ceil(first.total / PAGE);
+  if (!stopBefore && first.total > maxRows) throw new Error(`${service}: ${first.total}건 — 한 번에 받기에 너무 많습니다`);
+  let rows = first.rows;
+  let stopped = false;
+  const done = () => stopBefore && rows.length && isDesc(rows) && String(rows[rows.length - 1].CTRT_DAY) < stopBefore;
+  for (let p = 2; p <= lastPage && !(stopped = done()); p += concurrency) {
+    const batch = [];
+    for (let q = p; q < p + concurrency && q <= lastPage; q++) batch.push(q);
+    const got = await pool(batch, concurrency, async (q) => (await fetchPage(service, key, (q - 1) * PAGE + 1, q * PAGE, filters)).rows);
+    rows = rows.concat(...got);
+    if (rows.length > maxRows) throw new Error(`${service}: ${first.total}건 — 한 번에 받기에 너무 많습니다`);
+  }
   if (rows.some((r) => !rowMatches(r, filters))) throw new FilterMismatch(`${service}: 조건이 적용되지 않음`);
-  return { total: first.total, rows };
+  return { total: first.total, rows, early: stopped || done() };
 }
 
 // 한 자치구 · 접수연도의 행. 건물용도 조건은 위치가 확실하지 않아서, 먹지 않으면(오류 · 다른 값 · 0건인데
 // 조건 없이 받으면 있음) 빼고 받아서 거른다. 결과는 인스턴스가 살아 있는 동안 기억한다.
 const usgWorks = {};
-async function fetchGuYear(service, key, { year, gu, usg }) {
+async function fetchGuYear(service, key, { year, gu, usg, stopBefore = "" }) {
   const base = { RCPT_YR: String(year), CGG_CD: gu };
+  const opt = { stopBefore };
   if (usg && usgWorks[service] !== false) {
     try {
-      const r = await fetchFiltered(service, key, { ...base, BLDG_USG: usg });
+      const r = await fetchFiltered(service, key, { ...base, BLDG_USG: usg }, opt);
       if (r.total > 0 || usgWorks[service] === true) {
         usgWorks[service] = true;
         return r;
@@ -134,19 +152,21 @@ async function fetchGuYear(service, key, { year, gu, usg }) {
       usgWorks[service] = false;
     }
   }
-  const r = await fetchFiltered(service, key, base);
+  const r = await fetchFiltered(service, key, base, opt);
   const rows = usg ? r.rows.filter((x) => x.BLDG_USG === usg) : r.rows;
   if (usg && rows.length && usgWorks[service] !== true) usgWorks[service] = false;
-  return { total: r.total, rows };
+  return { total: r.total, rows, early: r.early };
 }
 
 // 최근 12개월 계약분이 들어 있는 접수연도(올해 · 작년)를 자치구 조건으로 받는다.
 // 접수연도 조건이 먹지 않으면 자치구 조건만으로 받는다.
 export async function fetchGuWindow(service, key, { gu, usg, today }) {
   const y = Number(today.slice(0, 4));
+  // 작년 접수분은 창 시작일보다 두 달 앞서는 계약이 나오면 그만 받는다(신고 기한 30일 + 여유).
+  const stop = minusMonths(today, 14);
   try {
-    const parts = await Promise.all([y, y - 1].map((year) => fetchGuYear(service, key, { year, gu, usg })));
-    return { rows: parts.flatMap((p) => p.rows), mode: "year+gu", usgFilter: usgWorks[service] === true };
+    const parts = await Promise.all([y, y - 1].map((year) => fetchGuYear(service, key, { year, gu, usg, stopBefore: year < y ? stop : "" })));
+    return { rows: parts.flatMap((p) => p.rows), mode: "year+gu", usgFilter: usgWorks[service] === true, early: parts.map((p) => !!p.early) };
   } catch (err) {
     if (!(err instanceof FilterMismatch)) throw err;
   }
