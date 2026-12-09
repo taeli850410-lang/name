@@ -29,7 +29,12 @@ function onEdit(e) {
 }
 
 // 구역별 탭의 매물 표를 '매물DB' 한 표로 다시 만든다. 상태 열은 매물번호 기준으로 이어받는다.
+// 처음 들어오는 매물의 상태: C열 구분이 완료·중복·보류면 그 말 그대로, 아니면 '판매중'.
 // 건물(동·호수) · 중개업소 열은 DB에 옮기지 않는다.
+function firstStatus_(gubun) {
+  const g = String(gubun).trim();
+  return ['완료', '중복', '보류'].includes(g) ? g : '판매중';
+}
 function rebuildListingDB() {
   const ss = SpreadsheetApp.getActive();
   const head = ['구역', '매물번호', '등록일', '지번', '매물종류', '사용승인', '대지(평)', '전용(평)', '매매가', '보증금',
@@ -52,7 +57,7 @@ function rebuildListingDB() {
       const ymd = id.slice(1, 7);
       const reg = '20' + ymd.slice(0, 2) + '-' + ymd.slice(2, 4) + '-' + ymd.slice(4, 6);
       out.push([r[8], id, reg, r[6], r[9], r[10], r[11], r[12], r[13], r[14],
-        r[16], r[17], r[18], r[19], r[20], r[21], r[22], prev[id] || '판매중', sh.getName(), h + 1 + i]);
+        r[16], r[17], r[18], r[19], r[20], r[21], r[22], prev[id] || firstStatus_(r[2]), sh.getName(), h + 1 + i]);
     });
   });
   db.clearContents();
