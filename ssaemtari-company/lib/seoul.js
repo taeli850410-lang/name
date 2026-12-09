@@ -86,13 +86,6 @@ export async function fetchPage(service, key, start, end, filters = {}) {
   return parseResponse(service, text);
 }
 
-// 인자 자리를 시험할 때만 쓴다: segs 를 순서 그대로 붙인다(빈 값은 %20).
-export async function fetchRaw(service, key, start, end, segs) {
-  const tail = segs.map((v) => `${v === "" || v == null ? "%20" : encodeURIComponent(String(v))}/`).join("");
-  const text = await getText(`${BASE}/${encodeURIComponent(key)}/json/${service}/${start}/${end}/${tail}`, `${service} ${start}~${end}`);
-  return parseResponse(service, text);
-}
-
 const norm = (k, v) => {
   const s = String(v ?? "").trim();
   return (k === "MNO" || k === "SNO") && /^\d+$/.test(s) ? String(Number(s)) : s;
