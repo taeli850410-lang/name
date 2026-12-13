@@ -2,7 +2,7 @@ const fs = require("fs");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
   WidthType, ShadingType, AlignmentType, BorderStyle, LevelFormat,
-  HeadingLevel, ExternalHyperlink, PageBreak, Footer, PageNumber,
+  HeadingLevel, ExternalHyperlink, PageBreak, Footer, PageNumber, ImageRun,
 } = require("docx");
 
 const FONT = { ascii: "Malgun Gothic", eastAsia: "Malgun Gothic", hAnsi: "Malgun Gothic", cs: "Malgun Gothic" };
@@ -89,6 +89,34 @@ function photo(n, what, caption) {
       })] })],
     }),
     new Paragraph({ spacing: { after: 160 }, children: [] }),
+  ];
+}
+
+// 실제 이미지 넣기 (PNG · JPG). 이미지 카드(06_이미지_카드)나 실제 사진을 원고에 바로 넣는다.
+// width 는 픽셀이며 본문 폭(9638 DXA)에 해당하는 642를 넘지 않는다. 세로로 긴 카드는 460 안팎.
+function imageSize(buf, file) {
+  if (buf.length > 24 && buf.readUInt32BE(0) === 0x89504e47) return { type: "png", w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < buf.length) {
+      if (buf[i] !== 0xff) { i++; continue; }
+      const m = buf[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { type: "jpg", h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+      i += 2 + buf.readUInt16BE(i + 2);
+    }
+  }
+  throw new Error(`PNG · JPG 만 넣을 수 있습니다: ${file}`);
+}
+function image(file, caption, { width = 642 } = {}) {
+  const data = fs.readFileSync(file);
+  const s = imageSize(data, file);
+  const w = Math.min(width, 642);
+  const h = Math.round((s.h * w) / s.w);
+  return [
+    new Paragraph({ alignment: AlignmentType.CENTER, keepNext: !!caption, spacing: { before: 120, after: 60 },
+      children: [new ImageRun({ type: s.type, data, transformation: { width: w, height: h } })] }),
+    ...(caption ? [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 200 },
+      children: [new TextRun({ text: caption, size: 18, color: GRAY })] })] : []),
   ];
 }
 
@@ -315,6 +343,6 @@ function buildDoc(children, docTitle, out) {
 
 module.exports = {
   Paragraph, TextRun, PageBreak, AlignmentType, W, NAVY, BLUE, GRAY, GREEN, KW, PURPLE, RED,
-  runs, p, note, h2, label, table, photo, exp, num, bullet, link, box, tip,
+  runs, p, note, h2, label, table, photo, image, exp, num, bullet, link, box, tip,
   thumb, info, video, linkcard, quote, contact, date, title, legend, buildDoc,
 };

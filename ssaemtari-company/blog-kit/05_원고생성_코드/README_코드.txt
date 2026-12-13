@@ -6,10 +6,12 @@
   · 블록: legend() 표시 기준 / thumb() 썸네일 카드 문구 / title() 제목 / date("YYYY.MM.DD") 날짜 줄 /
           p() 문단 / quote([두 줄], 설명) 가운데 인용구 / h2() 소제목 / table(열너비[], 행[], {emphasizeLast, alignLeft}) /
           tip() 중개사 한 줄 / box() 요약 박스 / info(n, 제목, [내용], 하단배너, 캡션) 인포그래픽 문구 /
-          photo(n, 무엇, 캡션) 사진 자리 / video() 영상 / linkcard() 이전 글 링크 / exp() 직접 경험 자리 /
+          photo(n, 무엇, 캡션) 사진 자리 / image(파일, 캡션, {width}) 실제 이미지(PNG · JPG) 넣기 / video() 영상 / linkcard() 이전 글 링크 / exp() 직접 경험 자리 /
           contact(구역, 서비스, 문구) 상담 안내 카드 / num() 번호 목록 / bullet() / link(제목, URL) / note() 작은 회색 글
   · 표 열 너비 합계는 9638(DXA)이어야 한다. 셀 안 줄바꿈은 "\n".
 - make_guide.js: 02_작성기준_및_샘플.docx 생성 (실행: node make_guide.js 출력.docx)
 - make_plan.js: 01_기획서.docx 생성 / make_readme.js: 00_먼저_읽어주세요.docx 생성
+- make_auto_plan.js: 07_3매물_자동화_AI카드_기획.docx 생성 (실행: node make_auto_plan.js ../07_3매물_자동화_AI카드_기획.docx)
+- 이미지 카드 PNG 는 ../06_이미지_카드/make_card.js 로 만든다 (사용법은 그 폴더의 README_카드.txt).
 - 예시_신용산북측1구역_v2.js: 실제 원고 전체 예시(작성자 참고용 페이지 포함). 이 파일은 blog_kit 이전 방식이라 블록 함수가 파일 안에 들어 있다.
 - 만든 뒤에는 LibreOffice로 PDF 변환 → 이미지로 렌더링해 표 · 박스가 페이지 사이에서 깨지지 않는지 확인한다.
