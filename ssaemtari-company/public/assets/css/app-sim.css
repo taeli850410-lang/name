@@ -1,0 +1,147 @@
+/* 메인 둘러보기 시뮬레이션 — 앱 소개 화면처럼: 제목(한 단어만 핑크) · 휴대폰 · 튀어나오는 카드. 움직임은 app-sim.js
+   휴대폰 안은 밝은 화면 · 어두운 화면 설정과 상관없이 늘 같은 색을 쓴다(앱 화면 그림이므로) */
+.sims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.sim { --ink: #1A160D; --sub: #5A5040; --gold: #7E5E24; --pink: #F394A6; --ivory: #F3E8CF;
+  position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; color: #fff; isolation: isolate;
+  background: radial-gradient(130% 78% at 50% 0%, #93702D 0%, #795A20 38%, #432F0E 78%, #261A07 100%); }
+.sim-head { display: grid; justify-items: center; gap: 12px; padding: 48px 28px 0; text-align: center; }
+.sim-tag { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-tag); font-weight: 700; letter-spacing: .04em; color: #FBE7C0; }
+.sim-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+.sim-head h2 { font-size: clamp(26px, 2.7vw, 36px); line-height: 1.28; font-weight: 850; letter-spacing: -0.035em; word-break: keep-all; text-wrap: balance; }
+.sim-head h2 em { font-style: normal; color: #FFC6D1; }
+.sim-head p { max-width: 30em; font-size: var(--t-sm); line-height: 1.6; color: #F4EBDA; word-break: keep-all; text-wrap: balance; }
+.sim-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--t-sm); font-weight: 700; color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); text-underline-offset: 5px; }
+.sim-more:hover { text-decoration-color: #fff; }
+.sim a:focus-visible, .sim button:focus-visible { outline: 2px solid #FFC6D1; outline-offset: 3px; }
+
+/* 휴대폰 */
+.sim-stage::after { content: ""; position: absolute; inset: auto 0 0; z-index: 1; height: 150px; background: linear-gradient(180deg, rgba(38,26,7,0), rgba(38,26,7,.94) 70%); pointer-events: none; }
+.sim-stage { position: relative; height: 596px; margin-top: auto; padding-top: 26px; }
+.sim-phone { position: relative; width: 356px; max-width: 78%; height: 660px; margin-inline: auto; border: 9px solid #0B0905; border-radius: 46px; background: #D8D2C4; color: #2B2416; overflow: hidden; box-shadow: 0 -10px 50px -18px rgba(0,0,0,.55); }
+.sim-bar { display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 4px 24px 0; font-size: 13px; font-weight: 700; }
+.sim-bar::after { content: ""; width: 26px; height: 11px; border-radius: 4px; background: linear-gradient(90deg, #2B2416 62%, #A79F8D 62%); }
+.sim-top { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 18px; font-size: 16px; font-weight: 750; }
+.sim-top .ms { font-size: 20px; }
+.sim-tabs { display: flex; gap: 6px; height: 48px; padding: 5px 14px; border-top: 1px solid #C3BBA9; white-space: nowrap; overflow: hidden; }
+.sim-tabs > span { position: relative; display: grid; place-items: center; flex: none; height: 34px; padding: 0 13px; border-radius: 99px; background: #E7E2D6; font-size: 13.5px; font-weight: 650; color: #5A5040; transition: background-color .25s, color .25s; }
+.sim-tabs > span.is-on { background: #1A160D; color: #fff; }
+.sim-tabs > span::after, .sim-line > span::after { content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(243,148,166,.75); opacity: 0; pointer-events: none; }
+.sim-line { display: grid; grid-template-columns: repeat(4, 1fr); height: 48px; padding: 4px 12px; border-top: 1px solid #C3BBA9; }
+.sim-line > span { position: relative; display: grid; place-items: center; font-size: 13.5px; font-weight: 800; color: #6E6350; }
+.sim-line > span::before { content: ""; position: absolute; left: calc(-50% + 18px); right: calc(50% + 18px); top: 50%; height: 2px; background: #B4AB97; }
+.sim-line > span:first-child::before { content: none; }
+.sim-line i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #E7E2D6; font-style: normal; transition: background-color .25s, color .25s; }
+.sim-line > span.is-on i, .sim-line > span.is-past i { background: var(--gold); color: #fff; }
+.sim-line > span.is-on::before, .sim-line > span.is-past::before { background: var(--gold); }
+.sim-list { display: grid; gap: 10px; padding: 12px 16px; border-top: 1px solid #C3BBA9; }
+.sim-thumbs { grid-template-columns: 1fr 1fr; }
+.sim-thumbs img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 10px; filter: brightness(.8) saturate(.75); }
+.sim-row { display: grid; grid-template-columns: 40px 1fr; gap: 6px 12px; align-items: center; padding: 14px; border-radius: 14px; background: #E5E0D3; }
+.sim-row::before { content: ""; grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; background: #CBC3B1; }
+.sim-row i { display: block; height: 9px; border-radius: 9px; background: #C3BBA8; }
+.sim-row i + i { width: 62%; background: #CFC8B8; }
+
+/* 튀어나오는 카드: 휴대폰보다 조금 넓다 */
+.sim-pops { position: absolute; left: 50%; top: 168px; z-index: 2; display: grid; width: 448px; max-width: calc(100% - 28px); transform: translateX(-50%); }
+.sim-pop { grid-area: 1 / 1; align-self: start; display: flex; flex-direction: column; gap: 12px; width: 100%; min-height: 318px; padding: 18px; border: 0; border-radius: 20px; background: #fff; color: var(--ink); font: inherit; text-align: left; text-decoration: none; box-shadow: 0 26px 60px -14px rgba(0,0,0,.55), 0 4px 14px rgba(0,0,0,.18);
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.93); transition: opacity .22s, transform .22s, visibility 0s .22s; }
+.sim-pop.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .3s .3s, transform .55s .3s var(--ease), visibility 0s .3s; }
+a.sim-pop, button.sim-pop { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.sim-pop { cursor: zoom-in; }
+.sim-shot { display: block; aspect-ratio: 2 / 1; border-radius: 12px; overflow: hidden; background: #EFEADF; }
+.sim-shot img { display: block; width: 100%; height: auto; }
+.sim-cat { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; color: var(--sub); }
+.sim-ex { flex: none; padding: 2px 8px; border-radius: 6px; background: var(--ivory); font-size: 12.5px; font-style: normal; font-weight: 700; color: #5F4517; }
+.sim-ex.point { background: var(--pink); color: var(--ink); }
+.sim-pop b { font-size: 19px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em; }
+.sim-pop p, .sim-desc { margin: 0; font-size: 15px; line-height: 1.55; color: var(--sub); word-break: keep-all; }
+.sim-txt { display: grid; gap: 3px; }
+.sim-go { display: inline-flex; align-items: center; gap: 5px; margin-top: auto; font-size: 15px; font-weight: 750; color: var(--gold); }
+
+/* 퀴즈 */
+.sim-q { font-size: 15.5px; line-height: 1.45; font-weight: 700; word-break: keep-all; }
+.sim-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sim-opts > span { position: relative; display: flex; align-items: center; min-height: 42px; padding: 8px 12px; border: 1.5px solid #E6DECB; border-radius: 10px; font-size: 14px; line-height: 1.35; font-weight: 600; word-break: keep-all; }
+.sim-opts .ok { border-color: #0E8A66; background: #DDF2EA; color: #0A5F47; font-weight: 750; padding-right: 32px; }
+.sim-opts .ok .ms { position: absolute; right: 9px; font-size: 18px; }
+/* 사이트 목록 */
+.sim-sites { display: grid; gap: 0; }
+.sim-sites > span { display: flex; align-items: center; gap: 10px; min-height: 34px; border-top: 1px solid #EFE8D9; font-size: 15px; font-weight: 700; }
+.sim-sites > span:first-child { border-top: 0; }
+.sim-sites small { margin-left: auto; font-size: 13.5px; font-weight: 500; color: var(--sub); }
+.sim-sites .ms { font-size: 17px; color: var(--gold); }
+/* 4단계 */
+.sim-step { display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
+.sim-step > strong { grid-row: span 2; font-size: 46px; line-height: 1; font-weight: 850; letter-spacing: -0.05em; color: var(--gold); }
+.sim-demo { display: grid; gap: 10px; align-content: center; flex: 1; padding: 14px; border-radius: 14px; background: #F7F4EC; }
+.sim-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.sim-chips span { padding: 6px 13px; border: 1.5px solid #D6CAB0; border-radius: 99px; background: #fff; font-size: 14px; font-weight: 650; }
+.sim-chips .pick { border-color: var(--gold); background: var(--gold); color: #fff; }
+.sim-form { display: grid; gap: 8px; }
+.sim-form div { display: grid; grid-template-columns: 74px 1fr auto; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 10px; background: #fff; border: 1px solid #E6DECB; font-size: 14px; }
+.sim-form span { color: var(--sub); }
+.sim-form em { justify-self: start; font-style: normal; font-weight: 700; }
+.sim-form .ms { font-size: 17px; color: #0E8A66; }
+.sim-ai { font-size: 15px; line-height: 1.6; font-weight: 600; word-break: keep-all; }
+.sim-range { position: relative; display: grid; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--sub); }
+.sim-range > i { display: block; height: 12px; border-radius: 12px; background: #E6DECB; overflow: hidden; }
+.sim-range > i::before { content: ""; display: block; width: 46%; height: 100%; margin-left: 30%; border-radius: 12px; background: linear-gradient(90deg, var(--gold), var(--pink)); transform-origin: left; }
+.sim-range > span { display: flex; justify-content: space-between; }
+.sim-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sim-tiles.two { grid-template-columns: 1fr 1fr; }
+.sim-tiles > div { position: relative; display: grid; justify-items: center; gap: 6px; padding: 12px 6px 10px; border-radius: 12px; background: #fff; border: 1px solid #E6DECB; font-size: 14.5px; font-weight: 750; text-align: center; }
+.sim-tiles img { width: 100%; max-width: 104px; height: 104px; object-fit: contain; }
+.sim-tiles .wide { width: calc(100% - 12px); max-width: none; height: 112px; border-radius: 8px; object-fit: cover; object-position: top; }
+.sim-tiles .ms { position: absolute; right: 6px; top: 6px; font-size: 21px; color: #0E8A66; }
+/* 후기 */
+.sim-pop.review-pop { min-height: 262px; padding: 24px; gap: 16px; }
+.sim-stars { display: flex; align-items: center; gap: 4px; }
+.sim-stars .ms { font-size: 25px; color: #C2566C; }
+.sim-stars .ms > svg { fill: var(--pink); }
+.sim-stars .sim-ex { margin-left: auto; }
+.sim-quote { font-size: 19px !important; line-height: 1.6 !important; font-weight: 700; color: var(--ink) !important; }
+.sim-who { display: flex; align-items: center; gap: 12px; margin-top: auto; font-size: 15px; font-weight: 600; color: var(--sub); }
+.sim-who > span { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; background: #F9DDE3; font-weight: 800; color: #8A2F45; }
+
+/* 아래 단추: 장면 고르기 · 멈추기 */
+.sim-ctrl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; justify-content: center; align-items: center; padding: 56px 0 14px; pointer-events: none; }
+.sim-ctrl > * { pointer-events: auto; }
+.sim-ctrl button { display: grid; place-items: center; min-width: 30px; height: 40px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
+.sim-dot i { display: block; width: 9px; height: 9px; border-radius: 9px; background: rgba(255,255,255,.5); transition: width .3s var(--ease), background-color .2s; }
+.sim-dot[aria-current="true"] i { width: 26px; background: #FFC6D1; }
+.sim-dot:hover i { background: #fff; }
+.sim-toggle { width: 40px; margin-left: 8px; }
+.sim-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sim-toggle .i-play, .sim.is-paused .sim-toggle .i-pause { display: none; }
+.sim.is-paused .sim-toggle .i-play { display: block; }
+
+/* 낱말은 중간에서 끊지 않는다 */
+.w > span { display: inline-block; }
+
+/* 움직임 — 화면에 들어와 재생 중일 때(.is-live)만. 멈추면 다 나타난 모습이 된다 */
+.is-live .sim-tabs > .is-on::after, .is-live .sim-line > .is-on::after { animation: simTap .7s var(--ease); }
+.is-live .is-on .a { animation: simUp .5s var(--ease) both; animation-delay: calc(var(--t, 0) * 1ms); }
+.is-live .is-on .p { animation: simPop .45s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(var(--t, 0) * 1ms); }
+.is-live .is-on .y { animation: simType .7s steps(12) both; animation-delay: calc(var(--t, 0) * 1ms); }
+.is-live .is-on .w > span { animation: simFade .28s both; animation-delay: calc(var(--t, 0) * 1ms + var(--i) * 85ms); }
+.is-live .is-on .pick, .is-live .is-on .opt-ok { animation: simPick .35s both; animation-delay: calc(var(--t, 0) * 1ms); }
+.is-live .is-on .g::before { animation: simGrow .8s var(--ease) both; animation-delay: calc(var(--t, 0) * 1ms); }
+.is-live .is-on .sim-shot img { animation: simPan 3.4s 1s ease-in-out both; }
+@keyframes simUp { from { opacity: 0; transform: translateY(12px); } }
+@keyframes simFade { from { opacity: 0; } }
+@keyframes simPop { from { opacity: 0; transform: scale(.3); } }
+@keyframes simType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes simGrow { from { transform: scaleX(0); } }
+@keyframes simPick { from { border-color: #D6CAB0; background: #fff; color: #1A160D; } }
+@keyframes simTap { 0% { opacity: 0; transform: scale(.3); } 35% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes simPan { to { transform: translateY(-28%); } }
+
+@media (max-width: 1080px) { .sims { gap: 16px; } .sim-head { padding: 40px 18px 0; } }
+@media (max-width: 860px) { .sims { grid-template-columns: minmax(0, 1fr); } .sim-stage { margin-top: 0; } }
+@media (max-width: 480px) {
+  .sim { border-radius: 22px; } .sim-head { padding: 34px 16px 0; }
+  .sim-stage { height: 592px; } .sim-phone { max-width: 84%; border-width: 7px; border-radius: 38px; }
+  .sim-bar { padding-inline: 18px; } .sim-tabs { padding-inline: 10px; gap: 5px; } .sim-tabs > span { padding-inline: 10px; font-size: 13px; }
+  .sim-pops { top: 160px; max-width: calc(100% - 20px); } .sim-pop { padding: 15px; gap: 10px; min-height: 306px; } .sim-pop.review-pop { padding: 20px 18px; }
+  .sim-sites small { font-size: 12.5px; } .sim-tiles { gap: 7px; } .sim-tiles img { height: 84px; } .sim-tiles .wide { height: 92px; } .sim-quote { font-size: 18px !important; } .sim-opts > span { padding-inline: 9px; font-size: 13.5px; }
+}

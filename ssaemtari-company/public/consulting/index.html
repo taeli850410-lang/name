@@ -30,7 +30,7 @@
 <link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
 <link rel="stylesheet" href="/assets/css/site.css?v=ad75057a">
 <link rel="stylesheet" href="/assets/css/intro.css?v=b8de9aa6">
-<link rel="stylesheet" href="/assets/css/home.css?v=a03bd01c">
+<link rel="stylesheet" href="/assets/css/home.css?v=0e5570ff">
 <link rel="stylesheet" href="/assets/css/to-top.css?v=7c1f4629">
 <script type="application/ld+json">
 {
@@ -146,6 +146,34 @@
       <ul class="field-list"><li>지번 하나로 3분 AI 입지 브리핑</li><li>분쟁 예방 필수 특약 자동 완성</li><li>검증된 빌딩·재개발 공동중개 DB</li></ul>
       <a class="link-arrow" href="/ai/tool?id=listing-table">AI 툴 체험하기<span class="ms" aria-hidden="true">arrow_forward</span></a>
     </article>
+  </div>
+</section>
+
+<!-- 홈페이지 제작 예시 (AI 샘플 디자인 · 가상 브랜드) — 메인(/)과 같은 구역. 글 · 그림의 원본은 data.js 의 cases -->
+<section class="section case-section" id="cases" aria-labelledby="cases-title">
+  <div class="container">
+    <div class="case-head">
+      <div><span class="eyebrow">홈페이지 제작 예시</span><h2 class="h-lg" id="cases-title">업종에 맞춰 첫 화면부터 다르게</h2><p>중개사무소 · 분양 · 재개발 · 빌딩 · 경매 · 토지 · 임대 · 중개법인 — 8가지 샘플 디자인을 눌러 크게 보세요.</p></div>
+      <a class="case-more" href="/marketing/product?id=homepage#pd-cases">8가지 모두 보기<span class="ms" aria-hidden="true">arrow_forward</span></a>
+    </div>
+    <div class="case-grid">
+      <button class="case-card" type="button" data-case>
+        <span class="case-shot"><img src="/assets/img/p/case-hanul.webp?v=1d117969" width="1024" height="772" alt="HANUL REALTY 샘플 홈페이지 첫 화면" loading="lazy" decoding="async"></span>
+        <span class="case-body"><span class="case-cat">중개사무소<em>샘플</em></span><b>HANUL REALTY</b><span class="case-desc">동네 중개사무소 — 매물 검색 · 매물 카드 · 상담 신청을 첫 화면에</span></span>
+      </button>
+      <button class="case-card" type="button" data-case>
+        <span class="case-shot"><img src="/assets/img/p/case-riverview.webp?v=2d3494a6" width="1024" height="772" alt="THE RIVERVIEW 샘플 홈페이지 첫 화면" loading="lazy" decoding="async"></span>
+        <span class="case-body"><span class="case-cat">분양<em>샘플</em></span><b>THE RIVERVIEW</b><span class="case-desc">아파트 분양 현장 — 야경 조감도 · 평면도 · 방문 예약</span></span>
+      </button>
+      <button class="case-card" type="button" data-case>
+        <span class="case-shot"><img src="/assets/img/p/case-urbanrenew.webp?v=e8925f2e" width="1024" height="772" alt="URBAN RENEW 샘플 홈페이지 첫 화면" loading="lazy" decoding="async"></span>
+        <span class="case-body"><span class="case-cat">재개발<em>샘플</em></span><b>URBAN RENEW</b><span class="case-desc">재개발 컨설팅 — 구역 지도 · 사업 단계 · 분석 데이터</span></span>
+      </button>
+      <button class="case-card" type="button" data-case>
+        <span class="case-shot"><img src="/assets/img/p/case-primetower.webp?v=a83079b5" width="1024" height="772" alt="PRIME TOWER 샘플 홈페이지 첫 화면" loading="lazy" decoding="async"></span>
+        <span class="case-body"><span class="case-cat">상가 · 빌딩<em>샘플</em></span><b>PRIME TOWER</b><span class="case-desc">빌딩 · 상가 중개 — 수익률 배지가 붙은 매물 목록</span></span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -2072,11 +2100,20 @@
   <a class="btn btn-primary" href="#contact"><span class="ms" aria-hidden="true">calendar_month</span>상담 신청하기</a>
 </nav>
 
+<dialog class="case-view" id="case-view" aria-labelledby="case-view-title">
+  <button class="ibtn case-x" type="button" data-case-close aria-label="닫기"><span class="ms" aria-hidden="true">close</span></button>
+  <img class="case-big" width="1024" height="772" alt="">
+  <h2 class="h-md" id="case-view-title"></h2>
+  <p class="text-sub body-sm"></p>
+  <div class="case-cta"><a class="btn btn-primary" href="/marketing#quote">이 방향으로 상담받기</a><a class="btn" href="/marketing/product?id=homepage">홈페이지 제작 보기</a></div>
+</dialog>
+
 <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기"><span class="ms" aria-hidden="true">arrow_forward</span><span aria-hidden="true">TOP</span></button>
 <script src="/assets/js/icons.js?v=2367e1f5"></script>
 <script src="/assets/js/site.js?v=3534fe54"></script>
 <script src="/assets/js/home.js?v=c1c372ce"></script>
 <script src="/assets/js/district.js?v=6b857a2a"></script>
+<script src="/assets/js/case-view.js?v=72ee73d8"></script>
 <script src="/assets/js/to-top.js?v=7cd23c59"></script>
 </body>
 </html>
