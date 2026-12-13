@@ -4,7 +4,7 @@
 h4 { margin: 0; }
 .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-sm); font-weight: 650; color: var(--muted); text-decoration: none; margin-bottom: 14px; }
 .back-link:hover { color: var(--accent); }
-.guide-hero { padding-block: 32px 40px; }
+.guide-hero { padding-block: 32px 40px; border-bottom: 0; }
 .guide-hero .hero-bg::after { background: linear-gradient(180deg, transparent 70%, var(--bg) 100%); }
 .guide-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: start; margin: 24px 0; }
 .guide-side { display: grid; gap: 0; }

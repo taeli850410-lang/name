@@ -136,14 +136,17 @@
      2) 받을 곳이 아직 없거나 실패하면, 예전처럼 신청서를 글로 정리해 복사하게 한다. */
   var form = document.getElementById("consult-form");
   var serviceSelect = document.getElementById("f-service");
+  var fromTopic = new URLSearchParams(location.search).get("topic");   // 메인 카드에서 넘어온 경우: 같은 카드를 누른 것처럼 채운다
   Array.prototype.forEach.call(document.querySelectorAll("[data-service]"), function (a) {
-    a.addEventListener("click", function () {
+    function fill() {
       if (!serviceSelect) return;
       var want = a.getAttribute("data-service");
       Array.prototype.forEach.call(serviceSelect.options, function (o) { if (o.value === want) serviceSelect.value = want; });
       var topic = a.getAttribute("data-topic"), msg = document.getElementById("f-message");
       if (topic && msg && /^(\[[^\]]*\]\s*)?$/.test(msg.value)) msg.value = "[" + topic + "] ";   // 직접 쓴 글은 건드리지 않는다
-    });
+    }
+    a.addEventListener("click", fill);
+    if (fromTopic && a.getAttribute("data-topic-id") === fromTopic) fill();
   });
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
   function payload() {

@@ -14,6 +14,7 @@
 <script>(function(){try{var t=localStorage.getItem("st-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
 <link rel="stylesheet" href="/assets/css/platform.css?v=8228ba2d">
+<link rel="stylesheet" href="/assets/css/intro.css?v=925dfc86">
 <!-- 만든 곳: tools/platform/build.py + tools/platform/pages/home.html (직접 고치지 말고 원본을 고친 뒤 다시 만든다) -->
 </head>
 <body data-page="home">
@@ -95,19 +96,80 @@
 
 </template>
 
-<!-- 1. 히어로 = 3가지 핵심 서비스 -->
-<section class="hero hero-svc">
+<!-- 0. 소개(사장님 요청 2026-12-14) — 상담 페이지 맨 위와 같은 내용. 스타일: intro.css · 움직임: district.js. 한쪽 글을 바꾸면 consulting/index.html 도 함께 바꾼다 -->
+<section class="intro" aria-labelledby="intro-title">
+  <div class="hero-bg">
+    <div class="hero-glow"></div>
+  </div>
+  <div class="container-w">
+    <p class="micro-notice"><span class="sdot ok" aria-hidden="true">✓</span>공적 자료 기반 리서치 · 법령·세금 정보 기준일 2026.10.11</p>
+    <div class="intro-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">아파트 · 토지 · 상가 · 빌딩 · 재개발</p>
+        <h1 class="h-xl" id="intro-title">화려한 호재보다<br><span class="hl">정확한 팩트 체크</span>로<br>부동산 투자의 기준을 세웁니다.</h1>
+        <p class="body-lg hero-lead">같은 동네 안에서도 물건의 조건에 따라 결과가 달라집니다.<br>권리관계와 용도, 실거래가와 임대수익까지 매수 전에 자료로 짚어 드립니다.</p>
+        <div class="cta-row">
+          <a class="btn lg btn-primary" href="/consulting/#contact"><span class="ms" aria-hidden="true">calendar_month</span>부동산 상담 신청하기</a>
+        </div>
+        <p class="boundary"><span class="ms" aria-hidden="true">info</span><span>매물 중개나 투자 권유가 아니라, 공적 장부와 공개 자료를 대조해 분석합니다. 투자수익, 조합원 입주권 취득, 사업 일정은 보장하지 않습니다.</span></p>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="hero-portrait">
+          <img src="/assets/img/expert-portrait.webp?v=8ef40ce0" width="900" height="1658" alt="검은 정장을 입고 팔짱을 낀 채 미소 짓는 이태리 공인중개사" fetchpriority="high" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight intro-about" id="about" aria-labelledby="about-title">
+  <div class="container-w about-grid">
+    <div class="about-copy">
+      <h2 class="h-lg" id="about-title">부동산은 같은 동네 안에서도 물건마다 결과가 달라집니다.</h2>
+      <p class="body-lg">쌤태리부동산컨설팅은 매수 결정을 대신하지 않고, 결정에 필요한 근거와 위험을 먼저 정리합니다.</p>
+    </div>
+    <figure class="district" id="district">
+      <div class="district-stage"><img class="district-still art" src="/assets/img/hero-district.webp?v=ec9b8c18" width="1600" height="1365" alt="동네 모형 위를 돋보기가 옮겨 다니며 아파트, 빌라와 주택, 토지, 상가와 빌딩, 재개발 물건을 차례로 확대해 보고 결과를 체크판에 적는 그림" loading="lazy" decoding="async"></div>
+      <figcaption>가상의 동네로 만든 예시입니다.</figcaption>
+    </figure>
+  </div>
+  <div class="container-w who-grid">
+    <article class="card card-hover who-card">
+      <h3 class="h-md">매수자 · 임차인</h3>
+      <p class="who-lead">발품 전에<br>'데이터 검증'부터 하세요</p>
+      <ul class="field-list"><li>AI 적정가·거품 가격 즉시 판별</li><li>입주권·권리 관계 사전 검증</li><li>계약 전 3분 위험도 자가 진단</li></ul>
+      <a class="link-arrow" href="/consulting/?topic=buy#contact">매물 안전 확인하기<span class="ms" aria-hidden="true">arrow_forward</span></a>
+    </article>
+    <article class="card card-hover who-card">
+      <h3 class="h-md">매도자 · 임대인</h3>
+      <p class="who-lead">내 부동산 제값,<br>데이터로 증명합니다</p>
+      <ul class="field-list"><li>AI 적정 매도가·타이밍 정밀 진단</li><li>양도세·세후 실수령액 미리 계산</li><li>1장 가치 브리핑 리포트 제작</li></ul>
+      <a class="link-arrow" href="/consulting/?topic=sell#contact">내 물건 진단하기<span class="ms" aria-hidden="true">arrow_forward</span></a>
+    </article>
+    <article class="card card-hover who-card who-fold">
+      <h3 class="h-md">중개사용</h3>
+      <p class="who-lead">분석은 AI에게,<br>계약만 집중하세요</p>
+      <ul class="field-list"><li>지번 하나로 3분 AI 입지 브리핑</li><li>분쟁 예방 필수 특약 자동 완성</li><li>검증된 빌딩·재개발 공동중개 DB</li></ul>
+      <button class="link-arrow" type="button" data-fold aria-expanded="false" aria-controls="pro">AI 툴 체험하기<span class="ms" aria-hidden="true">expand_more</span></button>
+    </article>
+  </div>
+</section>
+
+<!-- 1. 3가지 핵심 서비스 — 평소에는 숨기고 위 "중개사용" 카드를 누르면 펼친다(사장님 요청 2026-12-14). 움직임: pro-fold.js · 주소 /#pro 로 바로 열 수 있다 -->
+<noscript><style>#pro[hidden] { display: block !important; }</style></noscript>
+<section class="hero hero-svc" id="pro" aria-labelledby="pro-title" hidden>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="gridbg" aria-hidden="true"></div>
   <div class="container-w">
     <div class="hs-head">
       <span class="eyebrow" data-reveal>부동산 올인원 AI 플랫폼</span>
-      <h1 data-split>내놓고, 알리고, <span class="grad-text">분석하고</span></h1>
+      <h2 class="hs-title" id="pro-title">내놓고, 알리고, <span class="grad-text">분석하고</span></h2>
       <p class="lead" data-reveal style="--d:2">매물 등록 · 홈페이지와 콘텐츠 제작 · AI 도구. 필요한 것부터 바로 시작하세요.</p>
     </div>
     <div class="svc3">
       <article class="svc svc-ph" data-reveal style="--d:2">
-        <img class="svc-photo" src="/assets/img/p/svc-listing.webp?v=6a151b79" alt="" width="900" height="917" fetchpriority="high"><div class="svc-top"></div>
+        <img class="svc-photo" src="/assets/img/p/svc-listing.webp?v=6a151b79" alt="" width="900" height="917" loading="lazy" decoding="async"><div class="svc-top"></div>
         <h2>매물 등록</h2>
         <p>유형을 고르면 맞는 입력칸만 열립니다. 면적은 ㎡ · 평 자동 환산.</p>
         <ul class="svc-list">
@@ -118,7 +180,7 @@
         <a class="btn btn-primary btn-block" href="/listing">매물 내놓기<span class="ms" aria-hidden="true">arrow_forward</span></a>
       </article>
       <article class="svc svc-ph" data-reveal style="--d:3">
-        <img class="svc-photo" src="/assets/img/p/svc-marketing.webp?v=912a2df4" alt="" width="900" height="1085"><div class="svc-top"></div>
+        <img class="svc-photo" src="/assets/img/p/svc-marketing.webp?v=912a2df4" alt="" width="900" height="1085" loading="lazy" decoding="async"><div class="svc-top"></div>
         <h2>홈페이지 · 마케팅</h2>
         <p>홈페이지 제작, 그리고 영상 · 카드뉴스 · 블로그를 한 번에 맡기는 마케팅 대행.</p>
         <ul class="svc-list">
@@ -128,7 +190,7 @@
         <a class="btn btn-block" href="/marketing">상품 · 상담 보기<span class="ms" aria-hidden="true">arrow_forward</span></a>
       </article>
       <article class="svc svc-ph" data-reveal style="--d:4">
-        <img class="svc-photo" src="/assets/img/p/svc-ai.webp?v=7f69d3bc" alt="" width="900" height="1206"><div class="svc-top"></div>
+        <img class="svc-photo" src="/assets/img/p/svc-ai.webp?v=7f69d3bc" alt="" width="900" height="1206" loading="lazy" decoding="async"><div class="svc-top"></div>
         <h2>AI 도구 · 빅데이터</h2>
         <p>퀴즈로 익히고, 자주 쓰는 사이트는 한 곳에서.</p>
         <ul class="svc-list">
@@ -138,7 +200,7 @@
         <a class="btn btn-block" href="/ai">AI 도구 쓰기<span class="ms" aria-hidden="true">arrow_forward</span></a>
       </article>
       <article class="svc svc-ph svc-off" data-reveal style="--d:5">
-        <img class="svc-photo" src="/assets/img/p/svc-campus.webp?v=986ceb87" alt="" width="900" height="1206"><div class="svc-top"></div>
+        <img class="svc-photo" src="/assets/img/p/svc-campus.webp?v=986ceb87" alt="" width="900" height="1206" loading="lazy" decoding="async"><div class="svc-top"></div>
         <h2>밸류 AI 캠퍼스</h2>
         <div class="campus-mark"><img src="/assets/img/brand/value-ai-campus-icon-white.svg?v=77230000" alt="" width="730" height="582"></div>
         <button class="btn btn-block" type="button" disabled>수강 신청 · 1월 출시</button>
@@ -257,8 +319,12 @@
 <nav class="tabbar" aria-label="아래 메뉴"><a href="/" aria-current="page"><span class="ms" aria-hidden="true">home</span>홈</a><a href="/listing"><span class="ms" aria-hidden="true">inventory</span>매물 등록</a><a href="/marketing"><span class="ms" aria-hidden="true">campaign</span>마케팅</a><a href="/ai"><span class="ms" aria-hidden="true">analytics</span>AI</a><a href="/my"><span class="ms" aria-hidden="true">person</span>마이</a></nav>
 <div class="modal" id="modal" aria-hidden="false"><div class="modal-bg" data-close-modal></div><div class="modal-card" role="dialog" aria-modal="true" aria-label="자세히"><button class="ibtn x" type="button" data-close-modal aria-label="닫기"><span class="ms" aria-hidden="true">close</span></button><div class="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기"><span class="ms" aria-hidden="true">arrow_forward</span><span aria-hidden="true">TOP</span></button>
 <script src="/assets/js/icons.js?v=2367e1f5"></script>
 <script src="/assets/js/data.js?v=fdf67ccf"></script>
 <script src="/assets/js/platform.js?v=508303b7"></script>
+<script src="/assets/js/district.js?v=6b857a2a"></script>
+<script src="/assets/js/pro-fold.js?v=94fa8f6e"></script>
+<script src="/assets/js/to-top.js?v=1f29e20e"></script>
 </body>
 </html>
