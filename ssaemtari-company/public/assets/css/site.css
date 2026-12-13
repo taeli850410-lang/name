@@ -274,7 +274,10 @@ mark.flag { background: var(--c-warn-bg); color: var(--warn); border-radius: 3px
   border-bottom: 1px solid var(--line);
 }
 .site-header .container { min-height: 70px; display: flex; align-items: center; gap: 16px; }
-.brand { display: flex; flex-direction: column; text-decoration: none; min-width: 0; line-height: 1.2; }
+.brand { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-content: center; text-decoration: none; min-width: 0; line-height: 1.2; }
+.brand-mark { grid-row: 1 / span 2; align-self: center; display: block; width: 40px; height: 40px; color: var(--accent); }
+.brand-mark .dot { fill: var(--point); }
+.brand-name, .brand-en { grid-column: 2; }
 .brand-name { font-size: var(--t-lg); font-weight: 750; letter-spacing: -0.025em; white-space: nowrap; }
 .brand-en { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--faint); white-space: nowrap; text-transform: uppercase; margin-top: 2px; }
 .nav { display: flex; gap: 2px; margin-left: auto; }
@@ -297,7 +300,7 @@ mark.flag { background: var(--c-warn-bg); color: var(--warn); border-radius: 3px
   .mobile-nav a:last-child { border-bottom: 0; }
   .mobile-nav a .ms { color: var(--faint); }
 }
-@media (max-width: 560px) { .brand-en { display: none; } .header-cta { display: none; } }
+@media (max-width: 560px) { .brand { column-gap: 8px; } .brand-mark { width: 34px; height: 34px; } .brand-name { grid-row: 1 / span 2; align-self: center; } .brand-en { display: none; } .header-cta { display: none; } }
 
 /* ---------- 10. 유리 ---------- */
 .glass {

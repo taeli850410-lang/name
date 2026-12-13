@@ -141,6 +141,8 @@
       if (!serviceSelect) return;
       var want = a.getAttribute("data-service");
       Array.prototype.forEach.call(serviceSelect.options, function (o) { if (o.value === want) serviceSelect.value = want; });
+      var topic = a.getAttribute("data-topic"), msg = document.getElementById("f-message");
+      if (topic && msg && /^(\[[^\]]*\]\s*)?$/.test(msg.value)) msg.value = "[" + topic + "] ";   // 직접 쓴 글은 건드리지 않는다
     });
   });
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
