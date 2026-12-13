@@ -1,0 +1,10 @@
+/* 맨 위로(TOP) 동그라미 — 내리면 오른쪽 아래에 나타난다(to-top.js). 모든 페이지가 함께 쓴다. 색은 platform.css · site.css 변수 */
+.to-top { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 44; display: grid; place-content: center; justify-items: center; width: 60px; height: 60px; padding: 0; border: 1px solid var(--accent); border-radius: 50%; background: var(--panel); color: var(--accent); box-shadow: var(--shadow), 0 8px 22px -10px rgba(0,0,0,.35); font-family: inherit; font-size: 13px; font-weight: 800; line-height: 1; letter-spacing: .04em; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .2s var(--ease), transform .2s var(--ease), visibility .2s, background-color .18s var(--ease), color .18s var(--ease); }
+.to-top .ms { font-size: 20px; transform: rotate(-90deg); margin-bottom: 1px; }
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--accent); color: var(--accent-fg); }
+.to-top:active { transform: scale(.95); }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 900px) { .to-top { right: 14px; width: 54px; height: 54px; } body:has(.tabbar) .to-top { bottom: calc(78px + env(safe-area-inset-bottom)); } body:has(.mbuy) .to-top { bottom: calc(152px + env(safe-area-inset-bottom)); } }   /* 아래 메뉴 위 · 상품 상세는 구매 버튼 줄 위 */
+@media (max-width: 760px) { body:has(.m-cta) .to-top { bottom: calc(88px + env(safe-area-inset-bottom)); } }   /* 아래 상담 버튼 위 */
+@media (prefers-reduced-motion: reduce) { .to-top { transform: none; transition: opacity .2s; } }

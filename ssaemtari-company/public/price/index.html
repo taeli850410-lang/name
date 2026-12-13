@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
 <link rel="stylesheet" href="/assets/css/platform.css?v=8228ba2d">
 <link rel="stylesheet" href="/assets/css/price.css?v=1">
+<link rel="stylesheet" href="/assets/css/to-top.css?v=7c1f4629">
 <!-- 서울 실거래 시세: 머리 · 메뉴 · 바닥은 ai/index.html 과 같다. 본문은 손으로 쓴 것(price.js 가 /api/seoul-price 로 채운다) -->
 </head>
 <body data-page="price">
@@ -147,9 +148,11 @@
 <nav class="tabbar" aria-label="아래 메뉴"><a href="/"><span class="ms" aria-hidden="true">home</span>홈</a><a href="/listing"><span class="ms" aria-hidden="true">inventory</span>매물 등록</a><a href="/marketing"><span class="ms" aria-hidden="true">campaign</span>마케팅</a><a href="/ai" aria-current="page"><span class="ms" aria-hidden="true">analytics</span>AI</a><a href="/my"><span class="ms" aria-hidden="true">person</span>마이</a></nav>
 <div class="modal" id="modal" aria-hidden="false"><div class="modal-bg" data-close-modal></div><div class="modal-card" role="dialog" aria-modal="true" aria-label="자세히"><button class="ibtn x" type="button" data-close-modal aria-label="닫기"><span class="ms" aria-hidden="true">close</span></button><div class="modal-body"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기"><span class="ms" aria-hidden="true">arrow_forward</span><span aria-hidden="true">TOP</span></button>
 <script src="/assets/js/icons.js?v=2367e1f5"></script>
 <script src="/assets/js/data.js?v=fdf67ccf"></script>
 <script src="/assets/js/price.js?v=1" defer></script>
 <script src="/assets/js/platform.js?v=508303b7"></script>
+<script src="/assets/js/to-top.js?v=7cd23c59"></script>
 </body>
 </html>
