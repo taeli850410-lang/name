@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
 <link rel="stylesheet" href="/assets/css/platform.css?v=8228ba2d">
 <link rel="stylesheet" href="/assets/css/intro.css?v=b8de9aa6">
-<link rel="stylesheet" href="/assets/css/app-sim.css?v=c1049cd1">
+<link rel="stylesheet" href="/assets/css/app-sim.css?v=53556b8e">
 <link rel="stylesheet" href="/assets/css/to-top.css?v=7c1f4629">
 <!-- 만든 곳: tools/platform/build.py + tools/platform/pages/home.html (직접 고치지 말고 원본을 고친 뒤 다시 만든다) -->
 </head>
@@ -221,98 +221,151 @@
   </div>
 </section>
 
-<!-- 2~5. 둘러보기 시뮬레이션: 제작 예시 · AI 도구 · 이용 순서 · 이용 후기 (모양 app-sim.css · 움직임 app-sim.js) -->
-<section class="section" aria-label="서비스 둘러보기">
+<!-- 2~5. 둘러보기 필름: 움직이는 장면 12장 (모양 app-sim.css · 움직임 app-sim.js). 세 줄 필름에서는 1 · 4 · 7 · 10번째가 첫째 줄이 된다 -->
+<section class="section" aria-labelledby="film-title">
   <div class="container-w">
-    <div class="sims">
+    <div class="film-head"><div><span class="eyebrow">둘러보기</span><h2 class="h-lg" id="film-title">쌤태리가 하는 일, 장면으로 보세요</h2><p class="text-sub">매물 등록 · 홈페이지 · 블로그 · 영상 · 시세 · 재개발 · 토지까지 12장면입니다. 화면 속 내용은 보여 주기용 예시입니다.</p></div>
+      <button class="film-toggle" id="film-toggle" type="button" hidden><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path class="i-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-play" d="m5.5 3.5 7 4.5-7 4.5Z"/></svg><span>멈추기</span></button></div>
+    <div class="film" id="film">
 
-      <!-- 홈페이지 제작 예시 (AI 샘플 디자인 · 가상 브랜드) -->
-      <article class="sim" data-reveal>
-        <div class="sim-head"><span class="sim-tag">홈페이지 제작 예시</span><h2>업종에 맞춰<br>첫 화면부터 <em>다르게</em></h2><p>중개사무소&nbsp;· 분양&nbsp;· 재개발&nbsp;· 빌딩&nbsp;· 경매&nbsp;· 토지&nbsp;· 임대&nbsp;· 중개법인&nbsp;— 8가지 샘플 디자인을 눌러 크게 보세요.</p><a class="sim-more" href="/marketing/product?id=homepage#pd-cases">8가지 모두 보기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
-        <div class="sim-stage">
-          <div class="sim-phone" aria-hidden="true">
-            <div class="sim-bar">9:41</div><div class="sim-top"><span class="ms">menu</span>샘플 디자인<span class="ms">search</span></div>
-            <div class="sim-tabs"><span>중개사무소</span><span>분양</span><span>재개발</span><span>빌딩</span></div>
-            <div class="sim-list sim-thumbs">
-              <img src="/assets/img/p/case-auctionlab.webp?v=5a7cd58f" alt="" loading="lazy"><img src="/assets/img/p/case-greenland.webp?v=3d0fb0f4" alt="" loading="lazy">
-              <img src="/assets/img/p/case-stayone.webp?v=0a11590e" alt="" loading="lazy"><img src="/assets/img/p/case-seoulestate.webp?v=44dfa625" alt="" loading="lazy">
-              <img src="/assets/img/p/case-hanul.webp?v=1d117969" alt="" loading="lazy"><img src="/assets/img/p/case-riverview.webp?v=2d3494a6" alt="" loading="lazy">
-              <img src="/assets/img/p/case-primetower.webp?v=a83079b5" alt="" loading="lazy"><img src="/assets/img/p/case-urbanrenew.webp?v=e8925f2e" alt="" loading="lazy">
-            </div>
-          </div>
+      <!-- 홈페이지 제작 예시 8가지 (AI 샘플 디자인 · 가상 브랜드). 글은 data.js cases 와 같다 -->
+      <article class="sim" data-wait="4500">
+        <div class="sim-head"><span class="sim-tag">홈페이지 제작 예시</span><h3>업종에 맞춰<br>첫 화면부터 <em>다르게</em></h3><a class="sim-more" href="/marketing/product?id=homepage#pd-cases">8가지 모두 보기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>중개사무소</span><span>분양</span><span>재개발</span><span>빌딩</span><span>경매</span><span>토지</span><span>임대</span><span>중개법인</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
           <div class="sim-pops">
-            <button type="button" class="sim-pop is-on" data-case="hanul" data-name="HANUL REALTY"><span class="sim-shot"><img src="/assets/img/p/case-hanul.webp?v=1d117969" alt="HANUL REALTY 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">중개사무소 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>HANUL REALTY</b><span class="sim-desc">동네 중개사무소 — 매물 검색 · 매물 카드 · 상담 신청을 첫 화면에</span></span></button>
-            <button type="button" class="sim-pop" data-case="riverview" data-name="THE RIVERVIEW"><span class="sim-shot"><img src="/assets/img/p/case-riverview.webp?v=2d3494a6" alt="THE RIVERVIEW 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">분양 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>THE RIVERVIEW</b><span class="sim-desc">아파트 분양 현장 — 야경 조감도 · 평면도 · 방문 예약</span></span></button>
-            <button type="button" class="sim-pop" data-case="urbanrenew" data-name="URBAN RENEW"><span class="sim-shot"><img src="/assets/img/p/case-urbanrenew.webp?v=e8925f2e" alt="URBAN RENEW 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">재개발 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>URBAN RENEW</b><span class="sim-desc">재개발 컨설팅 — 구역 지도 · 사업 단계 · 분석 데이터</span></span></button>
-            <button type="button" class="sim-pop" data-case="primetower" data-name="PRIME TOWER"><span class="sim-shot"><img src="/assets/img/p/case-primetower.webp?v=a83079b5" alt="PRIME TOWER 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">상가 · 빌딩 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>PRIME TOWER</b><span class="sim-desc">빌딩 · 상가 중개 — 수익률 배지가 붙은 매물 목록</span></span></button>
+            <button type="button" class="sim-pop is-on" data-case="hanul"><span class="sim-shot"><img src="/assets/img/p/case-hanul.webp?v=1d117969" alt="HANUL REALTY 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">중개사무소 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>HANUL REALTY</b><span class="sim-desc">동네 중개사무소 — 매물 검색 · 매물 카드 · 상담 신청을 첫 화면에</span></span></button>
+            <button type="button" class="sim-pop" data-case="riverview"><span class="sim-shot"><img src="/assets/img/p/case-riverview.webp?v=2d3494a6" alt="THE RIVERVIEW 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">분양 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>THE RIVERVIEW</b><span class="sim-desc">아파트 분양 현장 — 야경 조감도 · 평면도 · 방문 예약</span></span></button>
+            <button type="button" class="sim-pop" data-case="urbanrenew"><span class="sim-shot"><img src="/assets/img/p/case-urbanrenew.webp?v=e8925f2e" alt="URBAN RENEW 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">재개발 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>URBAN RENEW</b><span class="sim-desc">재개발 컨설팅 — 구역 지도 · 사업 단계 · 분석 데이터</span></span></button>
+            <button type="button" class="sim-pop" data-case="primetower"><span class="sim-shot"><img src="/assets/img/p/case-primetower.webp?v=a83079b5" alt="PRIME TOWER 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">상가 · 빌딩 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>PRIME TOWER</b><span class="sim-desc">빌딩 · 상가 중개 — 수익률 배지가 붙은 매물 목록</span></span></button>
+            <button type="button" class="sim-pop" data-case="auctionlab"><span class="sim-shot"><img src="/assets/img/p/case-auctionlab.webp?v=5a7cd58f" alt="AUCTION LAB 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">경매 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>AUCTION LAB</b><span class="sim-desc">경매 컨설팅 — 진행 사건 표 · 상태 표시 · 상담 버튼</span></span></button>
+            <button type="button" class="sim-pop" data-case="greenland"><span class="sim-shot"><img src="/assets/img/p/case-greenland.webp?v=3d0fb0f4" alt="GREEN LAND 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">토지 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>GREEN LAND</b><span class="sim-desc">토지 중개 — 항공 사진 · 필지 경계 · 지도 핀</span></span></button>
+            <button type="button" class="sim-pop" data-case="stayone"><span class="sim-shot"><img src="/assets/img/p/case-stayone.webp?v=0a11590e" alt="STAY ONE 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">임대 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>STAY ONE</b><span class="sim-desc">원룸 · 오피스텔 임대 — 밝은 방 사진 카드와 빠른 검색</span></span></button>
+            <button type="button" class="sim-pop" data-case="seoulestate"><span class="sim-shot"><img src="/assets/img/p/case-seoulestate.webp?v=44dfa625" alt="SEOUL ESTATE GROUP 샘플 홈페이지 첫 화면" loading="lazy" width="1024" height="772"></span><span class="sim-cat">중개법인 <em class="sim-ex">샘플</em></span><span class="sim-txt"><b>SEOUL ESTATE GROUP</b><span class="sim-desc">중개법인 — 서비스 4가지 · 실적 숫자 · 제휴사 띠</span></span></button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 블로그 자동화 — 지역 키워드 조사 → AI 초안 → 전문가 감수 (상품 안내와 같은 순서) -->
+      <article class="sim ivory" data-wait="5200">
+        <div class="sim-head"><span class="sim-tag">블로그 자동화</span><h3>매물만 넣으면<br><em>블로그 글</em>까지</h3><a class="sim-more" href="/marketing/product?id=marketing">블로그 맡기기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>키워드 조사</span><span>AI 초안</span><span>전문가 감수</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
+          <div class="sim-pops">
+            <div class="sim-pop is-on"><div class="sim-top"><b>지역 키워드 조사</b><em class="sim-ex">예시</em></div><div class="sim-find"><span class="ms" aria-hidden="true">search</span><em class="y" style="--t:600">장위동 아파트 84㎡</em></div><div class="sim-demo" aria-hidden="true"><div class="sim-keys"><div class=hit><span>장위동 역세권</span><i class="g" style="--w:92%;--t:1300"></i></div><div><span>장위동 학군</span><i class="g" style="--w:74%;--t:1560"></i></div><div><span>84㎡ 남향</span><i class="g" style="--w:60%;--t:1820"></i></div><div><span>신혼부부 집</span><i class="g" style="--w:48%;--t:2080"></i></div></div></div></div>
+            <div class="sim-pop"><div class="sim-top"><b>AI 초안</b><em class="sim-ex">예시</em></div><div class="sim-post" aria-hidden="true"><b class="w" style="--t:600">장위동 역세권 84㎡, 아침 햇살이 드는 남향 집</b><img class="a" style="--t:1500" src="/assets/img/p/svc-listing.webp?v=6a151b79" alt="" loading="lazy"><div class="sim-way"><span class="p" style="--t:2000">위치</span><span class="p" style="--t:2200">교통</span><span class="p" style="--t:2400">학군</span><span class="p" style="--t:2600">생활 편의</span><span class="p" style="--t:2800">전망</span></div><i class="sim-sk g" style="--t:3000"></i><i class="sim-sk g" style="--t:3200"></i><i class="sim-sk g" style="--t:3400;width:64%"></i></div></div>
+            <div class="sim-pop"><div class="sim-top"><b>전문가 감수</b><em class="sim-ex">예시</em></div><div class="sim-checks" aria-hidden="true"><div class="a" style="--t:500">확인된 정보만 남기기<span class="ms yes p" style="--t:800" aria-hidden="true">check_circle</span></div><div class="a" style="--t:950">요약표 · 지도 넣기<span class="ms yes p" style="--t:1250" aria-hidden="true">check_circle</span></div><div class="a" style="--t:1400">과장 표현 덜어 내기<span class="ms yes p" style="--t:1700" aria-hidden="true">check_circle</span></div></div><div class="sim-done p" style="--t:2300">올릴 준비가 끝났습니다</div></div>
           </div>
         </div>
       </article>
 
       <!-- AI 도구 · 빅데이터 (퀴즈 문제는 data.js quiz 첫 문제, 사이트는 data.js sites 와 같은 글) -->
-      <article class="sim" data-wait="6000" data-reveal style="--d:1">
-        <div class="sim-head"><span class="sim-tag">AI 도구 · 빅데이터</span><h2>퀴즈로 익히고,<br>사이트는 <em>한 곳에서</em></h2><p>재개발 퀴즈는 2027년 1월에 열고, 중개 업무 바로가기는 지금 쓸 수 있습니다.</p><a class="sim-more" href="/ai">전체 보기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
-        <div class="sim-stage">
-          <div class="sim-phone" aria-hidden="true">
-            <div class="sim-bar">9:41</div><div class="sim-top"><span class="ms">menu</span>AI 도구<span class="ms">search</span></div>
-            <div class="sim-tabs"><span>재개발 퀴즈</span><span>유용한 사이트</span></div>
-            <div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div>
-          </div>
+      <article class="sim" data-wait="6000">
+        <div class="sim-head"><span class="sim-tag">AI 도구 · 빅데이터</span><h3>퀴즈로 익히고,<br>사이트는 <em>한 곳에서</em></h3><a class="sim-more" href="/ai">전체 보기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>재개발 퀴즈</span><span>유용한 사이트</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
           <div class="sim-pops">
-            <a class="sim-pop is-on" href="/ai#quiz" data-name="재개발 퀴즈">
-              <span class="sim-cat"><em class="sim-ex point">2027년 1월 출시</em></span>
-              <span class="sim-txt"><b>재개발 퀴즈</b><span class="sim-desc">권리가액 · 비례율 · 사업 단계를 퀴즈로 익힙니다. 맛보기 3문제를 먼저 풀어 보세요.</span></span>
-              <span class="sim-q a" style="--t:700">Q. 조합원의 '권리가액'은 어떻게 계산할까요?</span>
-              <span class="sim-opts"><span class="ok opt-ok" style="--t:2600">종전 감정평가액 × 비례율<span class="ms p" style="--t:2700" aria-hidden="true">check_circle</span></span><span>공시지가 × 대지지분</span><span>분양가 − 프리미엄</span><span>매매가 × 70%</span></span>
-              <span class="sim-go">맛보기 풀기 <span class="ms" aria-hidden="true">arrow_forward</span></span>
-            </a>
-            <a class="sim-pop" href="/ai#sites" data-name="유용한 사이트">
-              <span class="sim-cat"><em class="sim-ex">18곳</em></span>
-              <span class="sim-txt"><b>유용한 사이트</b><span class="sim-desc">인터넷등기소 · 정부24 · 실거래가 · 토지이음 · 세움터까지 중개 업무 바로가기.</span></span>
-              <span class="sim-sites"><span class="a" style="--t:700">인터넷등기소<small>등기부등본 열람 · 발급</small><span class="ms" aria-hidden="true">open_in_new</span></span><span class="a" style="--t:950">정부24<small>민원 서류 발급</small><span class="ms" aria-hidden="true">open_in_new</span></span><span class="a" style="--t:1200">실거래가 조회<small>국토교통부 실거래가</small><span class="ms" aria-hidden="true">open_in_new</span></span><span class="a" style="--t:1450">토지이음<small>토지이용계획 확인</small><span class="ms" aria-hidden="true">open_in_new</span></span><span class="a" style="--t:1700">세움터<small>건축물대장 · 평면도</small><span class="ms" aria-hidden="true">open_in_new</span></span></span>
-              <span class="sim-go">바로가기 모음 <span class="ms" aria-hidden="true">arrow_forward</span></span>
-            </a>
+            <a class="sim-pop is-on" href="/ai#quiz"><span class="sim-top"><b>재개발 퀴즈</b><em class="sim-ex point">2027년 1월 출시</em></span><span class="sim-desc">권리가액 · 비례율 · 사업 단계를 퀴즈로 익힙니다. 맛보기 3문제를 먼저 풀어 보세요.</span><span class="sim-q a" style="--t:700">Q. 조합원의 '권리가액'은 어떻게 계산할까요?</span><span class="sim-opts"><span class="ok opt-ok" style="--t:2600">종전 감정평가액 × 비례율<span class="ms p" style="--t:2700" aria-hidden="true">check_circle</span></span><span>공시지가 × 대지지분</span><span>분양가 − 프리미엄</span><span>매매가 × 70%</span></span><span class="sim-go">맛보기 풀기 <span class="ms" aria-hidden="true">arrow_forward</span></span></a>
+            <a class="sim-pop" href="/ai#sites"><span class="sim-top"><b>유용한 사이트</b><em class="sim-ex">18곳</em></span><span class="sim-desc">지금 바로 쓸 수 있는 중개 업무 바로가기입니다.</span><span class="sim-sites"><span class="a" style="--t:700">인터넷등기소<small>등기부등본 열람 · 발급</small><span class="ms" aria-hidden="true">open_in_new</span></span><span class="a" style="--t:940">정부24<small>민원 서류 발급</small><span class="ms" aria-hidden="true">open_in_new</span></span><span class="a" style="--t:1180">실거래가 조회<small>국토교통부 실거래가</small><span class="ms" aria-hidden="true">open_in_new</span></span><span class="a" style="--t:1420">토지이음<small>토지이용계획 확인</small><span class="ms" aria-hidden="true">open_in_new</span></span><span class="a" style="--t:1660">세움터<small>건축물대장 · 평면도</small><span class="ms" aria-hidden="true">open_in_new</span></span></span><span class="sim-go">바로가기 모음 <span class="ms" aria-hidden="true">arrow_forward</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 부동산 영상 — 사진 10장으로 만드는 매물 숏폼 (상품 안내와 같은 구성) -->
+      <article class="sim night" data-wait="5000">
+        <div class="sim-head"><span class="sim-tag">부동산 영상</span><h3>사진 10장이면<br><em>숏폼 한 편</em></h3><a class="sim-more" href="/marketing/product?id=marketing">영상 맡기기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>사진 10장</span><span>숏폼 완성</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
+          <div class="sim-pops">
+            <div class="sim-pop is-on"><div class="sim-top"><b>매물 사진 10장</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><div class="sim-photos"><span class="p" style="--t:500;background-image:url(/assets/img/p/cta-city.webp?v=ebdb3321);background-position:8% 70%;background-size:520%"></span><span class="p" style="--t:670;background-image:url(/assets/img/p/svc-listing.webp?v=6a151b79);background-position:50% 18%;background-size:210%"></span><span class="p" style="--t:840;background-image:url(/assets/img/p/cta-city.webp?v=ebdb3321);background-position:30% 30%;background-size:430%"></span><span class="p" style="--t:1010;background-image:url(/assets/img/p/svc-listing.webp?v=6a151b79);background-position:100% 96%;background-size:320%"></span><span class="p" style="--t:1180;background-image:url(/assets/img/p/cta-city.webp?v=ebdb3321);background-position:62% 40%;background-size:480%"></span><span class="p" style="--t:1350;background-image:url(/assets/img/p/svc-listing.webp?v=6a151b79);background-position:12% 64%;background-size:260%"></span><span class="p" style="--t:1520;background-image:url(/assets/img/p/cta-city.webp?v=ebdb3321);background-position:86% 78%;background-size:520%"></span><span class="p" style="--t:1690;background-image:url(/assets/img/p/svc-listing.webp?v=6a151b79);background-position:72% 30%;background-size:330%"></span><span class="p" style="--t:1860;background-image:url(/assets/img/p/cta-city.webp?v=ebdb3321);background-position:45% 92%;background-size:460%"></span><span class="p" style="--t:2030;background-image:url(/assets/img/p/svc-listing.webp?v=6a151b79);background-position:8% 20%;background-size:300%"></span></div></div><p>고른 순서대로 자막과 AI 음성을 입힙니다.</p></div>
+            <div class="sim-pop"><div class="sim-reel" aria-hidden="true"><div class="sim-screen"><img src="/assets/img/p/svc-listing.webp?v=6a151b79" alt="" loading="lazy"><b class="w" style="--t:900">거실 깊숙이 햇살이 드는 남향 84㎡</b><i class="gb slow" style="--t:700"></i></div><ul><li class="a" style="--t:1300"><span class="ms yes" aria-hidden="true">check_circle</span>자막</li><li class="a" style="--t:1700"><span class="ms yes" aria-hidden="true">check_circle</span>AI 음성</li><li class="a" style="--t:2100"><span class="ms yes" aria-hidden="true">check_circle</span>썸네일 2종</li><li class="a" style="--t:2500"><span class="ms yes" aria-hidden="true">check_circle</span>쇼츠 · 릴스</li><li class="a" style="--t:2900"><span class="ms yes" aria-hidden="true">check_circle</span>틱톡 규격</li></ul></div></div>
           </div>
         </div>
       </article>
 
       <!-- 이용 순서 -->
-      <article class="sim" data-wait="5200" data-reveal>
-        <div class="sim-head"><span class="sim-tag">이용 순서</span><h2><em>4단계</em>면 충분합니다</h2></div>
-        <div class="sim-stage">
-          <div class="sim-phone" aria-hidden="true">
-            <div class="sim-bar">9:41</div><div class="sim-top"><span class="ms">arrow_back</span>매물 내놓기<span class="ms">close</span></div>
-            <div class="sim-line"><span><i>1</i></span><span><i>2</i></span><span><i>3</i></span><span><i>4</i></span></div>
-            <div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div>
-          </div>
+      <article class="sim" data-wait="5200">
+        <div class="sim-head"><span class="sim-tag">이용 순서</span><h3><em>4단계</em>면<br>충분합니다</h3><a class="sim-more" href="/listing">매물 내놓기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-line"><span><i>1</i></span><span><i>2</i></span><span><i>3</i></span><span><i>4</i></span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
           <div class="sim-pops">
-            <div class="sim-pop is-on" data-name="매물 등록"><div class="sim-step"><strong>01</strong><b>매물 등록</b><p>유형을 고르고 맞춤 입력칸만 채웁니다.</p></div>
-              <div class="sim-demo" aria-hidden="true"><div class="sim-chips"><span class="pick" style="--t:900">아파트</span><span>상가</span><span>토지</span><span>빌딩</span></div>
-                <div class="sim-form"><div><span>소재지</span><em class="y" style="--t:1400">서울 ○○구 ○○동</em><span class="ms p" style="--t:2100">check</span></div><div><span>전용면적</span><em class="y" style="--t:2100">84㎡</em><span class="ms p" style="--t:2800">check</span></div><div><span>거래</span><em class="y" style="--t:2800">매매</em><span class="ms p" style="--t:3500">check</span></div></div></div></div>
-            <div class="sim-pop" data-name="AI 정리"><div class="sim-step"><strong>02</strong><b>AI 정리</b><p>매물 설명 · 시세 범위를 AI가 정리합니다.</p></div>
-              <div class="sim-demo" aria-hidden="true"><div class="sim-cat">매물 설명 <em class="sim-ex">예시</em></div><p class="sim-ai w" style="--t:800">남향이라 햇볕이 잘 들고, 거실과 방 세 개가 나란히 놓인 전용 84㎡ 아파트입니다.</p>
-                <div class="sim-range"><div>시세 범위</div><i class="g" style="--t:2400"></i><span><span>낮은 값</span><span>높은 값</span></span></div></div></div>
-            <div class="sim-pop" data-name="무료 콘텐츠"><div class="sim-step"><strong>03</strong><b>무료 콘텐츠</b><p>영상 · 카드뉴스 · 블로그 초안을 1회 무료로 만듭니다.</p></div>
-              <div class="sim-demo" aria-hidden="true"><div class="sim-tiles"><div class="a" style="--t:800"><img src="/assets/img/p/mk-shorts.webp?v=3aaacde9" alt="" loading="lazy">영상<span class="ms p" style="--t:1400">check_circle</span></div><div class="a" style="--t:1300"><img src="/assets/img/p/mk-cardnews.webp?v=f12616af" alt="" loading="lazy">카드뉴스<span class="ms p" style="--t:1900">check_circle</span></div><div class="a" style="--t:1800"><img src="/assets/img/p/mk-blog.webp?v=45e678d0" alt="" loading="lazy">블로그<span class="ms p" style="--t:2400">check_circle</span></div></div></div></div>
-            <div class="sim-pop" data-name="필요하면 유료 제작"><div class="sim-step"><strong>04</strong><b>필요하면 유료 제작</b><p>홈페이지 · 맞춤 콘텐츠는 유료로 맡깁니다.</p></div>
-              <div class="sim-demo" aria-hidden="true"><div class="sim-tiles two"><div class="a" style="--t:800"><img class="wide" src="/assets/img/p/case-hanul.webp?v=1d117969" alt="" loading="lazy">홈페이지</div><div class="a" style="--t:1300"><img src="/assets/img/p/pillar-marketing.webp?v=a62b638b" alt="" loading="lazy">맞춤 콘텐츠</div></div></div></div>
+            <div class="sim-pop is-on"><div class="sim-step"><strong>01</strong><b>매물 등록</b><p>유형을 고르고 맞춤 입력칸만 채웁니다.</p></div><div class="sim-demo" aria-hidden="true"><div class="sim-chips"><span class="pick" style="--t:900">아파트</span><span>상가</span><span>토지</span><span>빌딩</span></div><div class="sim-form"><div><span>소재지</span><em class="y" style="--t:1400">서울 ○○구 ○○동</em><span class="ms p" style="--t:2100" aria-hidden="true">check</span></div><div><span>전용면적</span><em class="y" style="--t:2100">84㎡</em><span class="ms p" style="--t:2800" aria-hidden="true">check</span></div><div><span>거래</span><em class="y" style="--t:2800">매매</em><span class="ms p" style="--t:3500" aria-hidden="true">check</span></div></div></div></div>
+            <div class="sim-pop"><div class="sim-step"><strong>02</strong><b>AI 정리</b><p>매물 설명 · 시세 범위를 AI가 정리합니다.</p></div><div class="sim-demo" aria-hidden="true"><div class="sim-cat">매물 설명 <em class="sim-ex">예시</em></div><p class="sim-ai w" style="--t:800">남향이라 햇볕이 잘 들고, 거실과 방 세 개가 나란히 놓인 전용 84㎡ 아파트입니다.</p><div class="sim-range"><div>시세 범위</div><i class="gb" style="--t:2400"></i><span><span>낮은 값</span><span>높은 값</span></span></div></div></div>
+            <div class="sim-pop"><div class="sim-step"><strong>03</strong><b>무료 콘텐츠</b><p>영상 · 카드뉴스 · 블로그 초안을 1회 무료로 만듭니다.</p></div><div class="sim-demo" aria-hidden="true"><div class="sim-tiles"><div class="a" style="--t:800"><img src="/assets/img/p/mk-shorts.webp?v=3aaacde9" alt="" loading="lazy">영상<span class="ms p" style="--t:1400" aria-hidden="true">check_circle</span></div><div class="a" style="--t:1300"><img src="/assets/img/p/mk-cardnews.webp?v=f12616af" alt="" loading="lazy">카드뉴스<span class="ms p" style="--t:1900" aria-hidden="true">check_circle</span></div><div class="a" style="--t:1800"><img src="/assets/img/p/mk-blog.webp?v=45e678d0" alt="" loading="lazy">블로그<span class="ms p" style="--t:2400" aria-hidden="true">check_circle</span></div></div></div></div>
+            <div class="sim-pop"><div class="sim-step"><strong>04</strong><b>필요하면 유료 제작</b><p>홈페이지 · 맞춤 콘텐츠는 유료로 맡깁니다.</p></div><div class="sim-demo" aria-hidden="true"><div class="sim-tiles two"><div class="a" style="--t:800"><img class="wide" src="/assets/img/p/case-hanul.webp?v=1d117969" alt="" loading="lazy">홈페이지</div><div class="a" style="--t:1300"><img src="/assets/img/p/pillar-marketing.webp?v=a62b638b" alt="" loading="lazy">맞춤 콘텐츠</div></div></div></div>
           </div>
         </div>
       </article>
 
-      <!-- 이용 후기 (꾸민 예시 — 카드마다 '예시' 표시를 지우지 말 것) -->
-      <article class="sim" data-wait="6000" data-reveal style="--d:1">
-        <div class="sim-head"><span class="sim-tag">이용 후기</span><h2>먼저 써 본 분들의 <em>이야기</em></h2><p>※ 후기는 화면 뼈대용 예시입니다.</p></div>
-        <div class="sim-stage">
-          <div class="sim-phone" aria-hidden="true">
-            <div class="sim-bar">9:41</div><div class="sim-top"><span class="ms">arrow_back</span>이용 후기<span class="ms">search</span></div>
-            <div class="sim-tabs"><span>홈페이지 제작</span><span>AI 도구</span><span>카드뉴스</span></div>
-            <div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div>
-          </div>
+      <!-- 카드뉴스 — 핵심 5문장 · 표지부터 연락처까지 8장 (상품 안내와 같은 구성) -->
+      <article class="sim rose" data-wait="4800">
+        <div class="sim-head"><span class="sim-tag">카드뉴스</span><h3>기사 한 편이<br><em>카드 8장</em>으로</h3><a class="sim-more" href="/marketing/product?id=marketing">카드뉴스 맡기기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>핵심 5문장</span><span>카드 8장</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
           <div class="sim-pops">
-            <div class="sim-pop review-pop is-on" data-name="성북구 공인중개사 후기 예시"><div class="sim-stars"><span class="ms p" style="--t:400" aria-hidden="true">star</span><span class="ms p" style="--t:510" aria-hidden="true">star</span><span class="ms p" style="--t:620" aria-hidden="true">star</span><span class="ms p" style="--t:730" aria-hidden="true">star</span><span class="ms p" style="--t:840" aria-hidden="true">star</span><em class="sim-ex">예시</em></div><p class="sim-quote w" style="--t:900">“매물 설명 쓰는 시간이 하루 1시간에서 10분으로 줄었어요. 홈페이지 문의도 매주 들어옵니다.”</p><div class="sim-who"><span>김</span>성북구 공인중개사 · 홈페이지 제작</div></div>
-            <div class="sim-pop review-pop" data-name="개인 투자자 후기 예시"><div class="sim-stars"><span class="ms p" style="--t:400" aria-hidden="true">star</span><span class="ms p" style="--t:510" aria-hidden="true">star</span><span class="ms p" style="--t:620" aria-hidden="true">star</span><span class="ms p" style="--t:730" aria-hidden="true">star</span><span class="ms p" style="--t:840" aria-hidden="true">star</span><em class="sim-ex">예시</em></div><p class="sim-quote w" style="--t:900">“재개발 분담금을 구역마다 엑셀로 계산했는데, 이제 3초면 범위까지 나옵니다.”</p><div class="sim-who"><span>이</span>개인 투자자 · AI 도구</div></div>
-            <div class="sim-pop review-pop" data-name="마포구 공인중개사 후기 예시"><div class="sim-stars"><span class="ms p" style="--t:400" aria-hidden="true">star</span><span class="ms p" style="--t:510" aria-hidden="true">star</span><span class="ms p" style="--t:620" aria-hidden="true">star</span><span class="ms p" style="--t:730" aria-hidden="true">star</span><span class="ms p" style="--t:840" aria-hidden="true">star</span><em class="sim-ex">예시</em></div><p class="sim-quote w" style="--t:900">“매물 올리고 받은 무료 카드뉴스가 반응이 좋아서 월 구독으로 바꿨어요.”</p><div class="sim-who"><span>박</span>마포구 공인중개사 · 카드뉴스</div></div>
+            <div class="sim-pop is-on"><div class="sim-top"><b>기사에서 핵심 5문장</b></div><div class="sim-demo" aria-hidden="true"><div class="sim-news"><div><strong class="p" style="--t:700">1</strong><i class="gb" style="--w:96%;--t:800"></i></div><div><strong class="p" style="--t:1120">2</strong><i class="gb" style="--w:82%;--t:1220"></i></div><div><strong class="p" style="--t:1540">3</strong><i class="gb" style="--w:90%;--t:1640"></i></div><div><strong class="p" style="--t:1960">4</strong><i class="gb" style="--w:70%;--t:2060"></i></div><div><strong class="p" style="--t:2380">5</strong><i class="gb" style="--w:86%;--t:2480"></i></div></div></div><p>문장마다 30자 이내로 줄이고 출처를 밝힙니다.</p></div>
+            <div class="sim-pop"><div class="sim-top"><b>한 장에 한 가지만</b></div><div class="sim-demo" aria-hidden="true"><div class="sim-cards"><span class="p cover" style="--t:600">표지</span><span class="p" style="--t:790">핵심 1</span><span class="p" style="--t:980">핵심 2</span><span class="p" style="--t:1170">핵심 3</span><span class="p" style="--t:1360">핵심 4</span><span class="p" style="--t:1550">핵심 5</span><span class="p" style="--t:1740">정보</span><span class="p tail" style="--t:1930">연락처</span></div></div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 성과 리포트 — 문의 · 방문 · 노출을 매달 확인 (홈페이지 제작 상품 안내). 숫자를 넣지 않는다 -->
+      <article class="sim rose" data-wait="5000">
+        <div class="sim-head"><span class="sim-tag">성과 리포트</span><h3>노출 · 방문 · 문의를<br><em>매달</em> 확인합니다</h3><a class="sim-more" href="/marketing/product?id=homepage">홈페이지 제작 보기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>이번 달</span><span>여섯 달 흐름</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
+          <div class="sim-pops">
+            <div class="sim-pop is-on"><div class="sim-top"><b>이번 달 리포트</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><div class="sim-meter"><div><span>노출</span><i class="g" style="--w:100%;--c:#CFAE63;--t:700"></i></div><div><span>방문</span><i class="g" style="--w:58%;--c:#7E5E24;--t:1100"></i></div><div><span>문의</span><i class="g" style="--w:22%;--c:#F394A6;--t:1500"></i></div></div></div><p>노출된 만큼 방문했는지, 방문한 만큼 문의했는지 한눈에 봅니다.</p></div>
+            <div class="sim-pop"><div class="sim-top"><b>여섯 달 흐름</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><svg class="sim-svg" viewBox="0 0 300 170"><rect class="v" style="--t:600" x="14" y="76" width="30" height="70" rx="5" fill="#E4CD97"/><text x="29" y="165" text-anchor="middle">1월</text><rect class="v" style="--t:750" x="62" y="54" width="30" height="92" rx="5" fill="#E4CD97"/><text x="77" y="165" text-anchor="middle">2월</text><rect class="v" style="--t:900" x="110" y="66" width="30" height="80" rx="5" fill="#E4CD97"/><text x="125" y="165" text-anchor="middle">3월</text><rect class="v" style="--t:1050" x="158" y="38" width="30" height="108" rx="5" fill="#E4CD97"/><text x="173" y="165" text-anchor="middle">4월</text><rect class="v" style="--t:1200" x="206" y="58" width="30" height="88" rx="5" fill="#E4CD97"/><text x="221" y="165" text-anchor="middle">5월</text><rect class="v" style="--t:1350" x="254" y="46" width="30" height="100" rx="5" fill="#CFAE63"/><text x="269" y="165" text-anchor="middle">6월</text><path class="dr" style="--t:1700" pathLength="1" d="M29 112 L77 92 L125 104 L173 72 L221 94 L269 84" fill="none" stroke="#D9607B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="p" style="--t:1800" cx="29" cy="112" r="5.5" fill="#fff" stroke="#D9607B" stroke-width="3"/><circle class="p" style="--t:2020" cx="77" cy="92" r="5.5" fill="#fff" stroke="#D9607B" stroke-width="3"/><circle class="p" style="--t:2240" cx="125" cy="104" r="5.5" fill="#fff" stroke="#D9607B" stroke-width="3"/><circle class="p" style="--t:2460" cx="173" cy="72" r="5.5" fill="#fff" stroke="#D9607B" stroke-width="3"/><circle class="p" style="--t:2680" cx="221" cy="94" r="5.5" fill="#fff" stroke="#D9607B" stroke-width="3"/><circle class="p" style="--t:2900" cx="269" cy="84" r="5.5" fill="#fff" stroke="#D9607B" stroke-width="3"/></svg></div><p>막대는 방문, 선은 문의입니다.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 서울 실거래 시세 — 값을 지어내지 않고 모양만 보여 준다 -->
+      <article class="sim night" data-wait="5200">
+        <div class="sim-head"><span class="sim-tag">서울 실거래 시세</span><h3>단지마다 다른 값,<br><em>시세 범위</em>로 봅니다</h3><a class="sim-more" href="https://seoul-actual-transaction-price-data-silk.vercel.app/">실거래 지도 열기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>실거래 흐름</span><span>단지별 범위</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
+          <div class="sim-pops">
+            <div class="sim-pop is-on"><div class="sim-top"><b>실거래 흐름</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><svg class="sim-svg" viewBox="0 0 300 172"><path d="M10 40H290M10 80H290M10 120H290" stroke="#E6DECB"/><path class="a" style="--t:500" d="M14 88 C54 70 84 44 124 46 S196 88 232 80 S268 56 286 52 L286 98 C268 102 262 124 232 126 S164 92 124 92 S54 118 14 134Z" fill="#CFAE63" opacity=".34"/><circle class="p" style="--t:900" cx="26" cy="118" r="5.5" fill="#7E5E24"/><circle class="p" style="--t:1050" cx="56" cy="84" r="5.5" fill="#7E5E24"/><circle class="p" style="--t:1200" cx="82" cy="90" r="5.5" fill="#7E5E24"/><circle class="p" style="--t:1350" cx="112" cy="58" r="5.5" fill="#7E5E24"/><circle class="p" style="--t:1500" cx="146" cy="80" r="5.5" fill="#7E5E24"/><circle class="p" style="--t:1650" cx="176" cy="84" r="5.5" fill="#7E5E24"/><circle class="p" style="--t:1800" cx="206" cy="112" r="5.5" fill="#7E5E24"/><circle class="p" style="--t:1950" cx="236" cy="94" r="5.5" fill="#7E5E24"/><circle class="p" style="--t:2100" cx="268" cy="82" r="5.5" fill="#7E5E24"/><path class="dr" style="--t:1500" pathLength="1" d="M14 111 C54 94 84 68 124 69 S196 108 232 103 S268 79 286 75" fill="none" stroke="#D9607B" stroke-width="4" stroke-linecap="round"/><text x="10" y="168">지난해</text><text x="290" y="168" text-anchor="end">지금</text></svg></div><p>점은 실거래, 띠는 시세 범위입니다.</p></div>
+            <div class="sim-pop"><div class="sim-top"><b>단지별 시세 범위</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><div class="sim-range"><div>가 단지</div><i class="gb" style="--x:42%;--w:36%;--t:700"></i></div><div class="sim-range"><div>나 단지</div><i class="gb" style="--x:18%;--w:44%;--t:1100"></i></div><div class="sim-range"><div>다 단지</div><i class="gb" style="--x:56%;--w:30%;--t:1500"></i></div><div class="sim-range"><span><span>낮은 값</span><span>높은 값</span></span></div></div><p>같은 동네라도 단지마다 범위가 다릅니다.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 이용 후기 (꾸민 예시 — 안내 문장과 카드의 '예시' 표시를 지우지 말 것) -->
+      <article class="sim" data-wait="6000">
+        <div class="sim-head"><span class="sim-tag">이용 후기</span><h3>먼저 써 본 분들의<br><em>이야기</em></h3><span class="sim-more">※ 후기는 화면 뼈대용 예시입니다.</span></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>홈페이지 제작</span><span>AI 도구</span><span>카드뉴스</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
+          <div class="sim-pops">
+            <div class="sim-pop is-on review-pop"><div class="sim-stars"><span class="ms p" style="--t:400" aria-hidden="true">star</span><span class="ms p" style="--t:510" aria-hidden="true">star</span><span class="ms p" style="--t:620" aria-hidden="true">star</span><span class="ms p" style="--t:730" aria-hidden="true">star</span><span class="ms p" style="--t:840" aria-hidden="true">star</span><em class="sim-ex">예시</em></div><p class="sim-quote w" style="--t:900">“매물 설명 쓰는 시간이 하루 1시간에서 10분으로 줄었어요. 홈페이지 문의도 매주 들어옵니다.”</p><div class="sim-who"><span>김</span>성북구 공인중개사 · 홈페이지 제작</div></div>
+            <div class="sim-pop review-pop"><div class="sim-stars"><span class="ms p" style="--t:400" aria-hidden="true">star</span><span class="ms p" style="--t:510" aria-hidden="true">star</span><span class="ms p" style="--t:620" aria-hidden="true">star</span><span class="ms p" style="--t:730" aria-hidden="true">star</span><span class="ms p" style="--t:840" aria-hidden="true">star</span><em class="sim-ex">예시</em></div><p class="sim-quote w" style="--t:900">“재개발 분담금을 구역마다 엑셀로 계산했는데, 이제 3초면 범위까지 나옵니다.”</p><div class="sim-who"><span>이</span>개인 투자자 · AI 도구</div></div>
+            <div class="sim-pop review-pop"><div class="sim-stars"><span class="ms p" style="--t:400" aria-hidden="true">star</span><span class="ms p" style="--t:510" aria-hidden="true">star</span><span class="ms p" style="--t:620" aria-hidden="true">star</span><span class="ms p" style="--t:730" aria-hidden="true">star</span><span class="ms p" style="--t:840" aria-hidden="true">star</span><em class="sim-ex">예시</em></div><p class="sim-quote w" style="--t:900">“매물 올리고 받은 무료 카드뉴스가 반응이 좋아서 월 구독으로 바꿨어요.”</p><div class="sim-who"><span>박</span>마포구 공인중개사 · 카드뉴스</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 재개발 분담금 — data.js 계산기의 기본값으로 계산한 예시(3억 2,000만 × 100% → 6억 8,000만 − 3억 2,000만) -->
+      <article class="sim ivory" data-wait="5200">
+        <div class="sim-head"><span class="sim-tag">재개발 분석</span><h3>권리가액부터<br><em>분담금</em>까지</h3><a class="sim-more" href="/consulting/#stress-test">비례율 바꿔 보기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>권리가액</span><span>분담금</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
+          <div class="sim-pops">
+            <div class="sim-pop is-on"><div class="sim-top"><b>권리가액 구하기</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><div class="sim-sum"><div class="a" style="--t:600"><span>종전 감정평가액</span><strong>3억 2,000만 원</strong></div><div class="a" style="--t:1100"><span>추정 비례율</span><strong>× 100%</strong></div><div class="res p" style="--t:1900"><span>권리가액</span><strong>3억 2,000만 원</strong></div></div></div><p>비례율이 달라지면 권리가액도 달라집니다.</p></div>
+            <div class="sim-pop"><div class="sim-top"><b>분담금 구하기</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><div class="sim-sum"><div class="a" style="--t:600"><span>조합원 분양가</span><strong>6억 8,000만 원</strong></div></div><div class="sim-split"><span class="g" style="--t:1200">권리가액</span><span class="g" style="--t:1800">분담금</span></div><div class="sim-sum"><div class="res hot p" style="--t:2500"><span>예상 분담금</span><strong>3억 6,000만 원</strong></div></div></div><p>확정 금액이 아니라 조건을 넣어 본 값입니다.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 홈페이지 AI 상담봇 — 프리미엄 상품 구성(매물 DB + AI 상담봇) -->
+      <article class="sim rose" data-wait="5600">
+        <div class="sim-head"><span class="sim-tag">홈페이지 · AI 상담봇</span><h3>쉬는 시간에도<br><em>문의</em>를 받습니다</h3><a class="sim-more" href="/marketing/product?id=homepage">홈페이지 제작 보기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>AI 상담봇</span><span>상담 신청</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
+          <div class="sim-pops">
+            <div class="sim-pop is-on"><div class="sim-top"><b>AI 상담봇</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><div class="sim-chat"><span class="p me" style="--t:600">주말에도 집을 볼 수 있나요?</span><span class="p" style="--t:1600">네. 원하시는 시간을 남겨 주세요.</span><span class="p me" style="--t:2700">토요일 오후 2시요.</span><span class="p" style="--t:3700">상담 신청으로 남겨 두었습니다.</span></div></div></div>
+            <div class="sim-pop"><div class="sim-top"><b>상담 신청</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><div class="sim-form"><div><span>관심 매물</span><em class="y" style="--t:600">84㎡ 아파트</em><span class="ms p" style="--t:1200" aria-hidden="true">check</span></div><div><span>희망 시간</span><em class="y" style="--t:1200">토요일 오후 2시</em><span class="ms p" style="--t:1800" aria-hidden="true">check</span></div><div><span>연락 방법</span><em class="y" style="--t:1800">문자</em><span class="ms p" style="--t:2400" aria-hidden="true">check</span></div></div></div><div class="sim-done p" style="--t:2700">신청이 들어왔습니다</div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 토지 분석 — 확인 항목은 토지 · 농지 규제 체크 도구의 질문과 같다 -->
+      <article class="sim night" data-wait="5200">
+        <div class="sim-head"><span class="sim-tag">토지 분석</span><h3>사기 전에<br><em>할 수 있는 일</em>부터</h3><a class="sim-more" href="/consulting/#services">분야별 분석 보기 <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+        <div class="sim-stage"><div class="sim-phone" aria-hidden="true"><div class="sim-bar">9:41</div><div class="sim-tabs"><span>토지 정보</span><span>확인할 것</span></div><div class="sim-list"><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div><div class="sim-row"><i></i><i></i></div></div></div>
+          <div class="sim-pops">
+            <div class="sim-pop is-on"><div class="sim-top"><b>토지 정보</b><em class="sim-ex">예시</em></div><div class="sim-demo" aria-hidden="true"><svg class="sim-svg" viewBox="0 0 300 138"><rect width="300" height="138" rx="10" fill="#E4EAD2"/><path d="M0 104 C70 92 120 116 190 100 S270 84 300 90" fill="none" stroke="#fff" stroke-width="15"/><path d="M0 50 L90 36 L120 0 M214 0 L232 54 L300 44" fill="none" stroke="#C9D3AE" stroke-width="2"/><path class="a" style="--t:1500" d="M104 82 L118 26 L206 18 L222 76Z" fill="#F394A6" opacity=".42"/><path class="dr" style="--t:500" pathLength="1" d="M104 82 L118 26 L206 18 L222 76Z" fill="none" stroke="#C2566C" stroke-width="3.5" stroke-linejoin="round"/><g class="p" style="--t:1900"><path d="M163 62 C149 44 148 24 163 24 S177 44 163 62Z" fill="#7E5E24"/><circle cx="163" cy="37" r="5" fill="#fff"/></g></svg><div class="sim-facts"><div class="a" style="--t:2200">지목<strong>답</strong></div><div class="a" style="--t:2500">용도지역<strong>계획관리지역</strong></div></div></div></div>
+            <div class="sim-pop"><div class="sim-top"><b>확인할 것</b></div><div class="sim-checks" aria-hidden="true"><div class="a" style="--t:500">도로에 접해 있나요?<span class="ms yes p" style="--t:850" aria-hidden="true">check_circle</span></div><div class="a" style="--t:980">개발행위허가가 필요한가요?<span class="ms yes p" style="--t:1330" aria-hidden="true">check_circle</span></div><div class="a" style="--t:1460">농지취득자격증명 대상인가요?<span class="ms yes p" style="--t:1810" aria-hidden="true">check_circle</span></div><div class="a" style="--t:1940">시 · 군 조례는 어디까지 허용하나요?<span class="ms yes p" style="--t:2290" aria-hidden="true">check_circle</span></div></div><p>최종 판단은 전문가 확인이 필요합니다.</p></div>
           </div>
         </div>
       </article>
@@ -376,7 +429,7 @@
 <script src="/assets/js/platform.js?v=508303b7"></script>
 <script src="/assets/js/district.js?v=6b857a2a"></script>
 <script src="/assets/js/pro-fold.js?v=94fa8f6e"></script>
-<script src="/assets/js/app-sim.js?v=52242bbf"></script>
+<script src="/assets/js/app-sim.js?v=62cdd885"></script>
 <script src="/assets/js/to-top.js?v=7cd23c59"></script>
 </body>
 </html>
