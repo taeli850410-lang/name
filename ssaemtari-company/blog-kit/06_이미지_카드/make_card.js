@@ -16,6 +16,8 @@ const THEMES = {
   blue: { main: "#2B6CB0", soft: "#EBF4FF" },
   green: { main: "#047857", soft: "#ECFDF5" },
   navy: { main: "#1F3A5F", soft: "#EEF2F7" },
+  // 파스텔: 칩 · 결론 띠를 연한 바탕 + 진한 글씨로 그린다 (2026.12.14 대표님 요청, 빨강이 부담스럽다는 의견)
+  pastel: { main: "#B4485F", soft: "#FCEFF2", band: "#FBDDE4", bandInk: "#3B2530", chip: "#FBDDE4", chipInk: "#B4485F" },
 };
 const AI_CAPTION = "사진은 이해를 돕기 위한 AI 생성 이미지로 실제 구역 · 현장과 다릅니다.";
 
@@ -46,7 +48,7 @@ function html(card, photoUri) {
       <div><div class="main">${md(r.main)}</div>${r.sub ? `<div class="sub">${md(r.sub)}</div>` : ""}</div></div>`).join("");
   const foot = [card.footnote, card.photo.ai ? AI_CAPTION : card.photo.credit].filter(Boolean).map(md).join("<br>");
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
-  :root { --c: ${t.main}; --soft: ${t.soft}; --ink: #1F2937; --sub: #6B7280; --line: #E5E7EB; }
+  :root { --c: ${t.main}; --soft: ${t.soft}; --band: ${t.band || t.main}; --bandInk: ${t.bandInk || "#fff"}; --chip: ${t.chip || t.main}; --chipInk: ${t.chipInk || "#fff"}; --ink: #1F2937; --sub: #6B7280; --line: #E5E7EB; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { width: 1200px; background: #fff; color: var(--ink);
     font-family: 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; }
@@ -55,7 +57,7 @@ function html(card, photoUri) {
   .photo img { width: 100%; height: 100%; object-fit: cover; object-position: ${esc(card.photo.position || "center 40%")}; display: block; }
   .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 70%, rgba(0,0,0,.30) 100%); }
   .area { position: absolute; left: 56px; top: 48px; display: flex; gap: 12px; }
-  .chip { background: var(--c); color: #fff; font-weight: 800; font-size: 28px; padding: 10px 22px; border-radius: 999px; letter-spacing: -.5px; }
+  .chip { background: var(--chip); color: var(--chipInk); font-weight: 800; font-size: 28px; padding: 10px 22px; border-radius: 999px; letter-spacing: -.5px; }
   .chip.ghost { background: rgba(255,255,255,.92); color: var(--c); }
   .headline { position: absolute; left: 56px; top: 122px; color: #fff; font-weight: 800; font-size: 64px; line-height: 1.18; letter-spacing: -1.5px; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
   .ai { position: absolute; right: 24px; bottom: 20px; background: rgba(17,24,39,.72); color: #fff; font-weight: 600; font-size: 20px; padding: 8px 16px; border-radius: 8px; }
@@ -66,7 +68,7 @@ function html(card, photoUri) {
   .main { font-weight: 800; font-size: 42px; letter-spacing: -1px; line-height: 1.25; }
   .main b { color: var(--c); }
   .sub { margin-top: 10px; font-weight: 500; font-size: 27px; color: var(--sub); line-height: 1.4; letter-spacing: -.4px; }
-  .banner { margin: 28px 56px 0; background: var(--c); color: #fff; border-radius: 20px; padding: 30px 36px; font-weight: 800; font-size: 38px; line-height: 1.35; letter-spacing: -.8px; }
+  .banner { margin: 28px 56px 0; background: var(--band); color: var(--bandInk); border-radius: 20px; padding: 30px 36px; font-weight: 800; font-size: 38px; line-height: 1.35; letter-spacing: -.8px; }
   .foot { padding: 26px 56px 44px; font-size: 20px; color: var(--sub); line-height: 1.55; letter-spacing: -.2px; }
 </style></head><body><div class="card">
   <div class="photo"><img src="${photoUri}" alt=""><div class="shade"></div>

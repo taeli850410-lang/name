@@ -23,7 +23,9 @@
     (받은 폴더는 지운다)
 
 ■ 카드 JSON 항목
-  color      red(용산) / blue / green / navy, 또는 {"main":"#색","soft":"#연한색"}. 원고 썸네일 카드 색과 맞춘다.
+  color      red(용산) / blue / green / navy / pastel, 또는 {"main":"#색","soft":"#연한색"}. 원고 썸네일 카드 색과 맞춘다.
+             pastel 은 칩 · 결론 띠를 연한 분홍 바탕 + 진한 글씨로 그린다 (2026.12 동후암3 샘플부터, 빨강이 부담스럽다는 대표님 의견).
+             직접 정할 때 band · bandInk(결론 띠 바탕 · 글씨), chip · chipInk(첫 칩 바탕 · 글씨)도 넣을 수 있다.
   chips      왼쪽 위 칩. 첫 칩은 카드 색, 두 번째부터 흰 칩. 예: ["용산 한남3구역", "주변 장점"]
   headline   큰 제목. 두 줄까지, 줄바꿈은 \n
   photo      {"file": JSON 기준 상대 경로, "ai": true/false, "position": "center 40%", "credit": 실제 사진 출처}
