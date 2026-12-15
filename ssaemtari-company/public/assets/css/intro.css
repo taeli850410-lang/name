@@ -152,3 +152,10 @@
 .who-campus .btn { min-height: 50px; justify-content: center; background: rgba(1,1,0,.35); color: #F4F4F4; border: .7px solid #D3AC52; }
 .who-campus .btn:disabled { opacity: .75; cursor: not-allowed; }
 @media (min-width: 1200px) { .who-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .who-card { padding: 52px 16px 44px; } .who-card .field-list li { font-size: var(--t-md); padding-left: 14px; } .who-card .link-arrow { padding-inline: 18px; } }
+/* 대상별 카드 그림 · 강조 · 버튼(사장님 시안 2026-12-15) — 금색 집 그림, 핵심 말에 분홍 밑줄, 꽉 찬 금색 버튼 */
+.who-card { aspect-ratio: auto; }
+.who-art { width: min(64%, 190px); height: auto; border-radius: 16px; }
+.who-lead mark { color: inherit; background: linear-gradient(transparent 62%, var(--point-wash) 62%); padding: 0 2px; }
+.who-card:not(.who-campus) .link-arrow { background: var(--accent); color: var(--accent-fg); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.who-card:not(.who-campus) .link-arrow:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
+@media (max-width: 720px) { .who-art { width: min(56%, 170px); } }
