@@ -1,7 +1,7 @@
 # 쌤태리 — 종합 부동산 AI 플랫폼 (플랫폼 리뉴얼 뼈대)
 
 매물 등록 · 접수, 부동산 홈페이지 제작 · 마케팅, 부동산 AI 도구 · 빅데이터를 사고 · 구독하는 플랫폼.
-정적 페이지 + Vercel 함수 2개(`/api/consult` 컨설팅 상담, `/api/inquiry` 플랫폼 신청서).
+정적 페이지 + Vercel 함수(`/api/consult` 컨설팅 상담, `/api/inquiry` 플랫폼 신청서, `/api/admin` 관리자 페이지).
 예전 컨설팅 홈은 `/consulting/` 에 그대로 있다.
 
 - 라이브: https://name-ssaemtari-company.vercel.app/ (Vercel `aiholickr/name-ssaemtari-company`, Root Directory `ssaemtari-company`)
@@ -34,6 +34,7 @@ public/                      ← Vercel 이 그대로 내보내는 사이트
   assets/vendor/pretendard/  Pretendard Variable (SIL OFL 1.1)
 api/consult.js               상담 신청 접수 (POST /api/consult)
 api/inquiry.js               플랫폼 신청서 접수 (POST /api/inquiry) — 매물 등록 · 제작 견적 · 제휴 문의 · 도구 요청 · 퀴즈 출시 알림
+api/admin.js                 관리자 페이지 `/admin` — 로그인한 뒤에만 lib/admin-page.js 를 내려보낸다(로그인: lib/admin-auth.js)
 tools/platform/build.py      플랫폼 페이지 만들기: python3 tools/platform/build.py
 tools/platform/pages/*.html  페이지별 본문(머리 · 메뉴 · 바닥은 build.py 안에 있음)
 vercel.json                  내보낼 폴더 · 서울 리전 · 캐시/보안 헤더 · /pricing · /campus 넘김
@@ -94,6 +95,37 @@ Vercel → Project → Settings → Environment Variables. 하나 이상 넣고 
 `/api/inquiry`(플랫폼 신청서)도 같은 변수를 쓴다. 설정 전이면 화면은 "기기에 저장(데모)" 으로 넘어간다.
 
 아무것도 넣지 않으면 상담 함수가 503 을 돌려주고, 화면은 **신청서를 글로 정리해 복사하게 하는 예전 방식**으로 자동 전환된다. 그때 안내 문구의 공식 상담 채널 `[확인 필요]` 를 실제 채널로 바꾼다(`public/consulting/index.html` 의 `fallback-msg`).
+
+### 함께 쓰는 곳 (메인 맨 아래 · `/checklist`)
+
+사는 분 · 파는 분 · 세 얻는 분 · 세 놓는 분 · 중개사가 같이 쓰는 계약 체크리스트다(사장님 요청 2026-12-14).
+
+- 할 일 목록과 동작은 `public/assets/js/together.js` 한 곳에 있고 메인과 `/checklist` 가 같이 쓴다. 모양은 `together.css`.
+- **카카오톡 오픈채팅방 주소**: `together.js` 맨 위 `CHAT_URL` 에 넣으면 "준비 중"이 "이야기방 들어가기" 버튼으로 바뀐다.
+- 체크는 이 기기에만 저장한다. 보내는 링크는 `/checklist#rent=a1-a2` 모양이고 체크한 번호만 들어간다. **이미 보낸 링크가 깨지니 번호(a1 …)는 바꾸거나 다시 쓰지 않는다.**
+- 기한과 서류는 법령 원문과 공공기관 안내로 2026-12-14 에 확인했다. 법이 바뀌면 목록과 `/checklist` 아래의 기준일을 함께 고친다. 지켜볼 것: 전입신고 효력을 '즉시'로 바꾸는 주택임대차보호법 개정 논의, 서울 토지거래허가구역 지정 기한(2026-12-31).
+
+### 매수자 · 임차인 화면 (메인 · 상담 페이지의 카드를 누르면 뜬다)
+
+"내게 맞는 매물조건"과 "상담" 두 장이 먼저 뜬다(사장님 요청 2026-12-14). **지금은 시제품이다.**
+
+- **내게 맞는 매물조건** → 서울 실거래 시세 지도(다른 Vercel 프로젝트). 가입 전이면 `/login?next=…` 을 거쳐 간다. 주소는 `buyer.js` 의 `PRICE` 와 `platform.js` 의 `PRICE_SITE` 두 곳에 있다.
+- **챗봇 상담** → 매칭 화면(요청 → 챗봇 → 지역 → 중개사).
+- 로그인은 아직 데모라 이 기기에만 저장된다. 그래서 가입 확인은 안내일 뿐 잠금이 아니다(시세 지도 주소를 알면 바로 열린다).
+
+- 동작은 `public/assets/js/buyer.js`, 모양은 `buyer.css`. 카드 링크에 `data-buyer` 가 붙어 있으면 이 화면을 띄우고, 안 되는 브라우저는 원래 링크(`/consulting/?topic=buy#contact`)로 간다.
+- **담당 중개사**: `buyer.js` 맨 위 `BROKERS` 에 지역별로 이름 · 사무소를 적는다(본인 허락을 받은 뒤). 비어 있으면 "중개사 1 … 5 · 준비 중"으로 보인다. 이름을 지어내지 않는다.
+- 챗봇은 정해진 질문 6개만 묻는다(생성형 AI 아님). 매물을 보여 주는 지도는 아직 없다.
+- 고른 조건은 상담 신청서에 옮겨 적을 뿐 중개사에게 자동으로 보내지 않는다. 이름 · 연락처는 이 화면에서 받지 않고, 조건을 주소(URL)에 넣지 않는다.
+
+### 관리자 페이지 (`/admin`)
+
+재개발 분석 계산은 **관리자 전용**이다(사장님 지시 2026-12-14). 계산과 화면은 `lib/admin-page.js` 에만 두고 `public/` 에 옮기지 않는다 — `public/` 은 누구나 받아 볼 수 있다. `npm run check` 가 이것을 확인한다.
+
+- 비밀번호: Vercel 환경 변수 `ADMIN_PASSWORD`(10자 이상, Sensitive). 넣거나 바꾼 뒤 다시 배포한다. 없으면 `/admin` 은 잠긴 채 안내만 나온다.
+- 로그인은 8시간 유지되고, 비밀번호를 바꾸면 모두 로그아웃된다. 10분에 5번 틀리면 잠시 막힌다.
+- 검색에 나오지 않고(noindex), 사이트 안 어디에도 링크하지 않는다.
+- 저장소가 공개 상태면 코드로 계산이 보인다. 저장소를 비공개로 둔다.
 
 ## 고칠 때
 

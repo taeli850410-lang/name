@@ -1,0 +1,116 @@
+/* =====================================================================
+   함께 쓰는 곳 — 메인 맨 아래(.tg)와 계약 체크리스트 페이지(/checklist, .tg-page)
+   .tg 는 두 테마 모두 검은 띠라서 안쪽 색 변수를 어두운 값으로 고정한다.
+   ===================================================================== */
+.tg {
+  --fg: #F4F4F4; --muted: #C9C2B3; --faint: #9A917F; --panel: #0D0B07; --soft: #15120C; --line: #272115; --line-2: #3B3220;
+  --accent: #D3AC52; --accent-fg: #010100; --accent-soft: #261E10; --point: #F394A6; --point-fg: #010100;
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 6px; border: .7px solid color-mix(in srgb, #D3AC52 38%, #010100);
+  background: #010100; color: var(--fg); padding: clamp(28px, 4vw, 52px);
+}
+.tg-photo { position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 420px; object-fit: cover; opacity: .5; }
+.tg::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(1,1,0,.45), #010100 420px); }
+.tg-head { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.tg-head h2 { font-size: var(--t-2xl); line-height: 1.3; font-weight: 850; letter-spacing: -.03em; word-break: keep-all; text-wrap: balance; }
+.tg-head p { color: #E6E0D2; font-size: var(--t-md); word-break: keep-all; text-wrap: balance; }
+.tg-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 14px; margin-top: 30px; }
+.tg-side { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; }
+.tg-side .tg-card { align-content: space-between; }
+.tg-side .tg-card > div { display: grid; gap: 10px; }
+.tg-side .btn { justify-self: start; }
+.tg-side .btn[aria-disabled] { color: var(--faint); border-color: var(--line-2); border-style: dashed; cursor: default; }
+.tg-card { display: grid; align-content: start; gap: 16px; min-width: 0; padding: 26px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line-2); }
+.tg-card p { color: var(--muted); font-size: var(--t-sm); line-height: 1.65; word-break: keep-all; }
+.tg-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.tg-card h3 { display: flex; align-items: center; gap: 9px; font-size: var(--t-lg); font-weight: 800; }
+.tg-card h3 .ms { font-size: 24px; color: var(--point); }
+
+/* 고르기: 내 역할 · 매매/전월세 · 단계 */
+.tg-who { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tg-who button { min-height: 44px; padding: 6px 15px; border-radius: 4px; border: 1px solid rgba(244,244,244,.34); background: rgba(1,1,0,.5); color: inherit; font: inherit; font-size: var(--t-sm); font-weight: 650; cursor: pointer; }
+.tg-who button:hover { border-color: var(--accent); }
+.tg-who button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 750; }
+.tg-head .tg-hint { font-size: var(--t-xs); color: #C9C2B3; }
+.tg-sw { display: flex; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; }
+.tg-sw button { min-height: 44px; padding: 6px 18px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--t-sm); font-weight: 700; cursor: pointer; }
+.tg-sw button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.tg-step { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.tg-step button { display: grid; justify-items: center; gap: 1px; min-height: 58px; padding: 9px 2px 4px; border: 0; border-top: 3px solid var(--line-2); background: transparent; color: var(--muted); font: inherit; font-size: var(--t-sm); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.tg-step small { font-size: 13px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tg-step button:hover { color: var(--fg); }
+.tg-step .is-done { border-color: var(--accent); }
+.tg-step button[aria-pressed="true"] { border-color: var(--point); color: var(--fg); }
+.tg-who button:focus-visible, .tg-sw button:focus-visible, .tg-step button:focus-visible { outline: 2px solid var(--point); outline-offset: -2px; }
+
+/* 할 일 줄 */
+.tg-list { display: grid; align-content: start; list-style: none; margin: 0; padding: 0; }
+.tg [data-list] { min-height: 342px; }
+.tg-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 57px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.tg-row input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border: 1.5px solid #8A7B58; border-radius: 4px; background: transparent center / 17px no-repeat; cursor: pointer; }
+.tg-row input:checked { border-color: var(--accent); background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23010100' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E"); }
+:root[data-theme="light"] .tg-page .tg-row input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E"); }
+.tg-row input:focus-visible { outline: 2px solid var(--point); outline-offset: 2px; }
+.tg-row label { padding: 6px 0; font-size: var(--t-md); font-weight: 650; line-height: 1.45; word-break: keep-all; cursor: pointer; }
+.tg-row input:checked + label { color: var(--muted); }
+.tg-by { display: inline-block; padding: 1px 8px; border-radius: 4px; background: var(--point); color: var(--point-fg); font-size: 13px; font-style: normal; font-weight: 750; vertical-align: 2px; }
+.tg-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.tg-tags span { padding: 3px 9px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.tg-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tg-act > span { margin-right: auto; font-size: var(--t-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tg-out { display: grid; gap: 6px; font-size: var(--t-sm); color: var(--muted); }
+.tg-out[hidden] { display: none; }
+.tg-out input { width: 100%; min-height: 46px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--soft); color: var(--fg); font: inherit; }
+
+/* /checklist */
+.tg-page { display: grid; gap: 20px; max-width: 960px; margin: 0 auto; }
+.tg-intro { display: grid; gap: 10px; }
+.tg-intro h1 { font-size: clamp(32px, 4.2vw, 46px); line-height: 1.25; font-weight: 850; letter-spacing: -.035em; word-break: keep-all; }
+.tg-intro p { color: var(--muted); font-size: var(--t-md); line-height: 1.7; word-break: keep-all; }
+.tg-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.tg-page .tg-who { justify-content: flex-start; }
+.tg-page .tg-who button { border-color: var(--line-2); background: var(--panel); }
+.tg-page .tg-who button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+.tg-bar { position: sticky; top: 72px; z-index: 5; display: grid; gap: 12px; padding: 14px 18px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+.tg-bar > i { display: block; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.tg-bar > i > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s var(--ease); }
+.tg-got { display: grid; gap: 14px; padding: 18px 20px; border-radius: 6px; border: 1px solid var(--point); background: var(--panel); font-size: var(--t-md); line-height: 1.6; word-break: keep-all; }
+.tg-got[hidden] { display: none; }
+.tg-got > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.tg-stages { display: grid; gap: 16px; }
+.tg-stage h2 { display: flex; align-items: center; gap: 12px; font-size: var(--t-xl); font-weight: 800; }
+.tg-stage h2 span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: var(--accent); color: var(--accent-fg); font-size: var(--t-md); }
+.tg-stage .tg-top b { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tg-page .tg-row { padding: 12px 0; }
+.tg-page .tg-row:last-child { border-bottom: 0; }
+.tg-how { grid-column: 2 / -1; max-width: 44em; }
+.tg-how a { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; color: var(--accent); font-weight: 700; white-space: nowrap; }
+.tg-how .ms { font-size: 15px; }
+.tg-note { display: grid; gap: 10px; padding: 20px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); font-size: var(--t-sm); line-height: 1.7; word-break: keep-all; }
+.tg-note a { color: var(--accent); }
+
+@media (max-width: 900px) { .tg-grid { grid-template-columns: minmax(0, 1fr); } .tg-side { grid-template-rows: none; } }
+@media (min-width: 561px) and (max-width: 900px) { .tg-side { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .tg { padding: 30px 12px 12px; }
+  .tg-card { padding: 20px 16px; }
+  .tg-top .tg-sw { width: 100%; } .tg-sw button { flex: 1; }
+  .tg-row { grid-template-columns: 24px minmax(0, 1fr); align-items: start; padding: 10px 0; }
+  .tg-row input { margin-top: 7px; }
+  .tg-tags { grid-column: 2; justify-content: flex-start; }
+  .tg-act > span { flex: 1 1 100%; } .tg-act .btn, .tg-side .btn { flex: 1 1 100%; width: 100%; justify-content: center; }
+  .tg-bar { top: 64px; padding: 12px 14px; } .tg-bar .tg-act { gap: 8px; } .tg-bar .tg-act .btn { flex: 1 1 0; width: auto; padding-inline: 8px; }
+  .tg-got .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .tg-bar > i > i { transition: none; } }
+
+/* 인쇄: 목록만 흰 종이에 */
+@media print {
+  .gh, .gf, .tabbar, .to-top, .progress-top, .drawer, .modal, .toast, .skip-link, .tg-pick, .tg-bar, .tg-got, .tg-intro p, .tg-intro .crumb { display: none !important; }
+  :root, :root[data-theme] { --bg: #fff; --panel: #fff; --soft: #fff; --fg: #000; --muted: #333; --faint: #333; --line: #ccc; --line-2: #999; --accent: #000; --accent-fg: #fff; --accent-soft: #fff; --point: #fff; --point-fg: #000; }
+  body { background: #fff; color: #000; font-size: 12px; } .section { padding: 0 !important; }
+  .tg-page, .tg-stages, .tg-stage, .tg-stage .tg-list { display: block; max-width: none; } /* 그리드는 쪽이 나뉠 때 겹친다 */
+  .tg-card, .tg-note { margin-top: 8px; padding: 8px 14px; } .tg-top { break-after: avoid; } .tg-row { min-height: 0; padding: 4px 0 !important; break-inside: avoid; }
+  .tg-intro h1 { font-size: 20px; } .tg-stage h2 { font-size: 15px; } .tg-row label { font-size: 13px; padding: 2px 0; } .tg-how { font-size: 11px !important; line-height: 1.4 !important; }
+  .tg-row input { width: 14px; height: 14px; border-color: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; } .tg-by { border: 1px solid #999; } .tg-how a { display: none; }
+  .tg-note { break-inside: avoid; gap: 4px; font-size: 11px; line-height: 1.5; } .tg-stage h2 span { width: 24px; height: 24px; font-size: 13px; } .tg-tags span, .tg-by { font-size: 11px; padding: 0 6px; }
+}

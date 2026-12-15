@@ -179,7 +179,8 @@ button.sim-pop { cursor: zoom-in; }
 .sim-meter { display: grid; gap: 12px; }
 .sim-meter > div { display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 700; }
 .sim-meter > div > i { display: block; height: 18px; border-radius: 6px; width: var(--w); background: var(--c, #CFAE63); transform-origin: left; }
-/* 분담금 */
+/* 금액 줄 · 나눈 막대 · 빌딩 그림 */
+.sim-bldg { display: block; height: 84px; width: auto; margin: 0 auto; }
 .sim-sum { display: grid; gap: 7px; font-size: 14.5px; }
 .sim-sum > div { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 10px; background: #fff; border: 1px solid #E6DECB; font-weight: 600; color: var(--sub); }
 .sim-sum strong { font-weight: 800; color: var(--ink); white-space: nowrap; }
@@ -188,7 +189,7 @@ button.sim-pop { cursor: zoom-in; }
 .sim-sum .res.hot { background: #F394A6; color: var(--ink); } .sim-sum .res.hot strong { color: var(--ink); }
 .sim-split { display: flex; height: 46px; border-radius: 10px; overflow: hidden; font-size: 13.5px; font-weight: 800; }
 .sim-split span { display: grid; place-items: center; transform-origin: left; white-space: nowrap; }
-.sim-split span:first-child { flex: 47; background: var(--gold); color: #fff; } .sim-split span:last-child { flex: 53; background: var(--pink); }
+.sim-split span:first-child { flex: 42; background: #E9DDC2; } .sim-split span:last-child { flex: 58; background: var(--gold); color: #fff; }
 .sim-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .sim-facts > div { display: grid; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid #E6DECB; font-size: 13.5px; color: var(--sub); }
 .sim-facts strong { font-size: 15.5px; font-weight: 800; color: var(--ink); }

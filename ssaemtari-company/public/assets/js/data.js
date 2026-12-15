@@ -188,24 +188,16 @@
      plan: free(누구나) · member(로그인 회원) / uses: 하루 사용 횟수 */
   var tools = [
     {
-      id: "redev-feasibility", group: "analysis", name: "재개발 사업성 분석", img: "/assets/img/svc-feasibility.webp?v=14ba6c55",
-      desc: "구역 · 감정평가액 · 비례율로 권리가액과 예상 분담금을 계산합니다.", plan: "free", uses: 3, badge: "인기",
+      id: "rent-yield", group: "analysis", name: "임대수익률 계산기", img: IMG + "cat-building.webp?v=dfbb0618",
+      desc: "매매가 · 보증금 · 월세로 연 임대수익률을, 대출까지 넣으면 이자를 뺀 수익률을 계산합니다.", plan: "free", uses: 10, badge: "NEW",
       fields: [
-        { id: "appraisal", label: "종전 감정평가액", unit: "만 원", value: 32000 },
-        { id: "ratio", label: "추정 비례율", unit: "%", value: 100 },
-        { id: "sale", label: "조합원 분양가(희망 평형)", unit: "만 원", value: 68000 }
+        { id: "price", label: "매매가", unit: "만 원", value: 120000 },
+        { id: "deposit", label: "보증금 합계", unit: "만 원", value: 5000 },
+        { id: "rent", label: "월세 합계", unit: "만 원", value: 450 },
+        { id: "loan", label: "대출금(없으면 0)", unit: "만 원", value: 50000 },
+        { id: "rate", label: "대출 이자율", unit: "%", value: 4.5 }
       ],
-      calc: "feasibility"
-    },
-    {
-      id: "contribution", group: "analysis", name: "대지지분 · 분담금 계산기", img: "/assets/img/svc-zone.webp?v=9203798e",
-      desc: "대지지분과 ㎡당 공시지가로 대략의 권리가액 범위를 봅니다.", plan: "free", uses: 5,
-      fields: [
-        { id: "share", label: "대지지분", unit: "㎡", value: 33 },
-        { id: "price", label: "㎡당 공시지가", unit: "만 원", value: 620 },
-        { id: "factor", label: "감정 반영률(가정)", unit: "%", value: 140 }
-      ],
-      calc: "contribution"
+      calc: "yield"
     },
     {
       id: "rights", group: "analysis", name: "권리분석 체크", img: "/assets/img/svc-rights.webp?v=e25bd2cb",
@@ -305,12 +297,12 @@
 
   /* ---------- 5. 재개발 퀴즈 (2027년 1월 출시 · 맛보기 3문제) ---------- */
   var quiz = [
-    { q: "조합원의 '권리가액'은 어떻게 계산할까요?", a: ["종전 감정평가액 × 비례율", "공시지가 × 대지지분", "분양가 − 프리미엄", "매매가 × 70%"], ok: 0,
-      why: "권리가액 = 종전자산 감정평가액 × 비례율. 비례율은 (종후자산 총액 − 총사업비) ÷ 종전자산 총액입니다." },
     { q: "관리처분계획인가 바로 다음 단계는?", a: ["조합설립인가", "이주 · 철거", "정비구역 지정", "사업시행인가"], ok: 1,
       why: "정비구역 지정 → 조합설립인가 → 사업시행인가 → 관리처분인가 → 이주 · 철거 → 착공 → 준공 · 입주 순서입니다." },
-    { q: "분담금은 보통 어떻게 정해질까요?", a: ["조합원 분양가 − 권리가액", "권리가액 + 프리미엄", "감정평가액 − 공시지가", "일반 분양가 × 비례율"], ok: 0,
-      why: "분담금 = 조합원 분양가 − 권리가액. 값이 음수면 돌려받는(환급) 금액입니다." }
+    { q: "근저당이 잡혀 있는지 보려면 어떤 서류를 떼어 볼까요?", a: ["건축물대장", "토지이용계획확인서", "등기사항증명서(등기부등본)", "주민등록등본"], ok: 2,
+      why: "소유자와 근저당 · 가압류 같은 권리관계는 등기사항증명서에 나옵니다. 면적과 용도는 건축물대장에서 확인합니다." },
+    { q: "서울 재개발 구역의 추진 단계를 볼 수 있는 공공 사이트는?", a: ["정비사업 정보몽땅", "홈택스", "위택스", "온비드"], ok: 0,
+      why: "서울시가 운영하는 정비사업 정보몽땅에서 구역별 추진 단계와 공개 자료를 볼 수 있습니다." }
   ];
 
   /* ---------- 6. 유용한 사이트 ----------

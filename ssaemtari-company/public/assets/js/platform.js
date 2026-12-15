@@ -737,12 +737,12 @@ function parseMoney(s) {
   function calc(kind, v) {
     var m = function (n) { n = Math.round(n); var e = Math.floor(n / 10000), r = n % 10000; return (e ? e + "억 " : "") + (r ? r.toLocaleString("ko-KR") : (e ? "" : "0")) + (r ? "만" : "") + "원"; };
     switch (kind) {
-      case "feasibility": var right = v.appraisal * v.ratio / 100, pay = v.sale - right;
-        return { kpis: [["권리가액", m(right)], ["예상 분담금", (pay >= 0 ? "" : "환급 ") + m(Math.abs(pay))], ["비례율 ±10% 범위", m(v.sale - v.appraisal * (v.ratio + 10) / 100) + " ~ " + m(v.sale - v.appraisal * (v.ratio - 10) / 100)]], hl: 1,
-          bars: [["비례율 " + (v.ratio - 10) + "%", 100, m(v.sale - v.appraisal * (v.ratio - 10) / 100)], ["비례율 " + v.ratio + "%", 80, m(pay)], ["비례율 " + (v.ratio + 10) + "%", 60, m(v.sale - v.appraisal * (v.ratio + 10) / 100)]],
-          text: "권리가액은 종전 감정평가액 " + m(v.appraisal) + "에 비례율 " + v.ratio + "%를 곱한 " + m(right) + "입니다.\n희망 평형 분양가 " + m(v.sale) + "에서 빼면 예상 분담금은 " + m(pay) + "입니다.\n\n확인할 점\n· 비례율은 관리처분 단계까지 바뀔 수 있습니다.\n· 이주비 대출 이자와 취득세는 따로 계산해야 합니다." };
-      case "contribution": var lo = v.share * v.price * (v.factor - 20) / 100, hi = v.share * v.price * (v.factor + 20) / 100;
-        return { kpis: [["공시지가 기준", m(v.share * v.price)], ["예상 감정가 범위", m(lo) + " ~ " + m(hi)], ["㎡당 예상", m(v.price * v.factor / 100)]], hl: 1, text: "대지지분 " + v.share + "㎡ × ㎡당 공시지가 " + m(v.price) + " = " + m(v.share * v.price) + "\n감정 반영률 " + v.factor + "% ±20%를 가정하면 감정가는 " + m(lo) + " ~ " + m(hi) + " 사이로 봅니다.\n\n※ 건물분 평가 · 도로 접면 · 형상에 따라 차이가 큽니다." };
+      case "yield": var own = v.price - v.deposit, year = v.rent * 12, cost = v.loan * v.rate / 100, mine = own - v.loan;
+        var pc = function (a, b) { return b > 0 ? (a / b * 100).toFixed(2) + "%" : "계산할 수 없음"; }, wide = function (r) { return Math.max(0, Math.min(100, r * 10)); };
+        if (own <= 0) return { text: "매매가에서 보증금을 뺀 금액이 0보다 커야 계산할 수 있습니다. 매매가와 보증금을 다시 확인해 주세요." };
+        return { kpis: [["연 수익률(대출 없이)", pc(year, own)], ["연 수익률(대출 포함)", pc(year - cost, mine)], ["내 돈으로 넣는 금액", mine > 0 ? m(mine) : "0원"]], hl: 1,
+          bars: [["월세 그대로", wide(year / own * 100), pc(year, own)], ["월세 10% 낮으면", wide(year * .9 / own * 100), pc(year * .9, own)], ["한 달 비면", wide(year * 11 / 12 / own * 100), pc(year * 11 / 12, own)]],
+          text: "1년 월세는 " + m(year) + "입니다. 매매가에서 보증금을 뺀 " + m(own) + "으로 나누면 " + pc(year, own) + "입니다.\n" + (v.loan > 0 ? "대출 이자 1년 " + m(cost) + "을 빼고, 내 돈 " + m(Math.max(0, mine)) + "으로 나누면 " + pc(year - cost, mine) + "입니다.\n" : "") + "\n빠진 비용\n· 취득세 · 중개보수 · 재산세 · 관리비 · 수리비는 넣지 않았습니다.\n· 임대차계약서와 실제 입금 내역으로 월세를 먼저 확인하세요." };
       case "rights": var total = v.mortgage + v.deposit, safe = v.bid - v.deposit;
         return { kpis: [["인수 가능 보증금", m(v.deposit)], ["실제 부담 예상", m(v.bid + v.deposit)], ["배당 후 남는 몫", m(Math.max(0, v.bid - total))]], hl: 1, text: "확인 목록\n✔ 말소기준권리: 근저당(" + m(v.mortgage) + ")으로 보입니다.\n✔ 선순위 임차인 보증금 " + m(v.deposit) + "은 낙찰자가 떠안을 수 있습니다.\n✔ 예상 낙찰가 " + m(v.bid) + " 기준 실제 부담은 약 " + m(v.bid + v.deposit) + "입니다.\n\n다음 단계: 전입일 · 확정일자 · 배당요구 여부를 서류로 확인하세요. (입찰가 기준 여유 " + m(safe) + ")" };
       case "auction": var min = v.appraisal * Math.pow(1 - v.rate / 100, v.fails);
@@ -842,8 +842,16 @@ function parseMoney(s) {
     $("#logout").addEventListener("click", function () { store.set("st-user", null); location.href = "/"; });
   };
 
+  // 가입 뒤 갈 곳은 우리 사이트 안과 서울 실거래 시세 사이트만 받는다(다른 사이트로 보내는 가짜 링크를 막는다)
+  var PRICE_SITE = "https://seoul-actual-transaction-price-data-silk.vercel.app";   // buyer.js 의 PRICE 와 같은 곳
+  function nextUrl() {
+    try { var u = new URL(qs("next") || "/my", location.origin); if (u.origin === location.origin || u.origin === PRICE_SITE) return u.href; } catch (e) {}
+    return "/my";
+  }
   PAGES.login = function () {
-    var done = function (name) { store.set("st-user", { name: name }); toast(ic("check_circle") + " 반갑습니다, " + esc(name) + "님!"); setTimeout(function () { location.href = qs("next") || "/my"; }, 700); };
+    var next = nextUrl(), sub = $(".login-card .text-sub");
+    if (sub && next.indexOf(PRICE_SITE + "/") === 0) sub.textContent = "가입하면 서울 실거래 시세 지도가 바로 열립니다";
+    var done = function (name) { store.set("st-user", { name: name }); toast(ic("check_circle") + " 반갑습니다, " + esc(name) + "님!"); setTimeout(function () { location.replace(next); }, 700); };
     $$("[data-sns]").forEach(function (b) { b.addEventListener("click", function () { done(b.getAttribute("data-sns") + " 회원"); }); });
     $("#login-form").addEventListener("submit", function (e) { e.preventDefault(); if (!validate(e.target)) return; done(($("#l-email").value.split("@")[0]) || "회원"); });
   };

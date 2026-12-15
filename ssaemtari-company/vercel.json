@@ -61,6 +61,12 @@
       ]
     }
   ],
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/api/admin"
+    }
+  ],
   "redirects": [
     {
       "source": "/pricing",

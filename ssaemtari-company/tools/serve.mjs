@@ -1,4 +1,4 @@
-// 로컬 미리 보기 서버 — Vercel 없이 public/ 과 /api/consult 를 띄운다.
+// 로컬 미리 보기 서버 — Vercel 없이 public/ 과 /api/* 를 띄운다. vercel.json 의 rewrites(/admin)도 따른다.
 //   node tools/serve.mjs [port]
 // (Vercel CLI 가 있으면 `npx vercel dev` 가 더 정확하다.)
 import http from "node:http";
@@ -15,8 +15,12 @@ const TYPES = {
   ".png": "image/png", ".ico": "image/x-icon", ".webp": "image/webp", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml",
 };
 
+const REWRITES = new Map((JSON.parse(await readFile(path.join(ROOT, "vercel.json"), "utf8")).rewrites || []).map((r) => [r.source, r.destination]));
+
 async function api(req, res, name) {
-  const mod = await import(pathToFileURL(path.join(ROOT, "api", name + ".js")).href + "?t=" + Date.now());
+  const file = await tryFile(path.join(ROOT, "api", name + ".js"));
+  if (!file) { res.statusCode = 404; return res.end("Not found"); } // Vercel 처럼: 함수 파일이 없으면 404
+  const mod = await import(pathToFileURL(file).href + "?t=" + Date.now());
   let raw = "";
   for await (const c of req) raw += c;
   try { req.body = raw ? JSON.parse(raw) : undefined; } catch { req.body = raw; }
@@ -32,7 +36,8 @@ async function tryFile(p) {
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
-    if (url.pathname.startsWith("/api/")) return await api(req, res, url.pathname.slice(5).replace(/\W/g, ""));
+    const at = REWRITES.get(url.pathname) || url.pathname;
+    if (at.startsWith("/api/")) return await api(req, res, at.slice(5).replace(/[^\w-]/g, ""));
     let p = path.join(PUB, decodeURIComponent(url.pathname));
     if (!p.startsWith(PUB)) { res.statusCode = 403; return res.end(); }
     const file = (await tryFile(p)) || (await tryFile(path.join(p, "index.html"))) || (await tryFile(p + ".html"));

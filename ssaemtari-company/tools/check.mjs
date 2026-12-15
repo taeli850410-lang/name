@@ -2,7 +2,7 @@
 //  1) 글자 대비 4.5:1 — site.css · platform.css 의 기본(블랙 · 골드) · 어두운 · 밝은(아이보리) 화면 변수 값으로 계산
 //  2) 컨설팅 홈(consulting/index.html)의 BUILD 구간 6개가 그대로 있는지 (build_landing.py 호환)
 //  3) 페이지 안의 /로 시작하는 파일 링크가 실제로 있는지, #앵커가 있는지, 아이콘 이름이 icons.js 에 있는지
-import { readFile, stat } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -69,10 +69,10 @@ console.log("3) 링크 · 파일");
 const pages = [
   "index.html", "consulting/index.html", "guide/landing-vs-homepage/index.html", "404.html",
   "listing/index.html", "marketing/index.html", "marketing/product.html", "ai/index.html", "ai/tool.html",
-  "cart/index.html", "my/index.html", "login/index.html",
+  "cart/index.html", "my/index.html", "login/index.html", "checklist/index.html",
 ];
 const vercel = JSON.parse(await readFile(path.join(ROOT, "vercel.json"), "utf8"));
-const redirects = new Set((vercel.redirects || []).map((r) => r.source));
+const redirects = new Set([...(vercel.redirects || []), ...(vercel.rewrites || [])].map((r) => r.source));
 const exists = async (p) => { try { return (await stat(p)).isFile(); } catch { return false; } };
 const icons = await readFile(path.join(PUB, "assets/js/icons.js"), "utf8");
 const idsOf = async (rel) => {
@@ -100,6 +100,21 @@ for (const page of pages) {
 for (const f of ["robots.txt", "sitemap.xml", "favicon.svg", "favicon.ico", "apple-touch-icon.png", "site.webmanifest", "assets/img/og.png"]) {
   (await exists(path.join(PUB, f))) ? ok(f) : bad(`${f} 없음`);
 }
+
+// ---------- 4. 관리자 전용 ----------
+// 재개발 분석 계산은 /admin 에서만 보인다. 계산기 · 계산 코드 · 장면이 public/ 에 다시 들어오면 알려 준다(FAQ 의 용어 설명은 보지 않는다).
+console.log("4) 관리자 전용 내용이 public/ 에 없는지");
+const SECRET = [/redev-feasibility/, /stress-test|calc-form/, /case "(feasibility|contribution)"/, /권리가액 구하기|분담금 구하기|분담금 계산기/, /종전 ?감정평가액 × ?비례율/, /admin-page/];
+const FAQ = "consulting/index.html";
+let clean = 0;
+for (const rel of await readdir(PUB, { recursive: true })) {
+  if (!/\.(html|js|css|json|txt|xml)$/.test(rel)) continue;
+  let text = await readFile(path.join(PUB, rel), "utf8");
+  if (rel.replaceAll("\\", "/") === FAQ) text = text.replace(/<!-- BUILD:FAQ-LIST:START -->[\s\S]*<!-- BUILD:FAQ-LIST:END -->/, "");
+  const hit = SECRET.find((r) => r.test(text));
+  hit ? bad(`${rel}: 관리자 전용 내용(${hit.source})`) : clean++;
+}
+ok(`${clean}개 파일 확인`);
 
 console.log(fail ? `\n${fail}개 문제` : "\n모두 통과");
 process.exit(fail ? 1 : 0);
