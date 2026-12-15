@@ -14,7 +14,7 @@
 <script>(function(){try{var t=localStorage.getItem("st-theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/vendor/pretendard/pretendard.css">
 <link rel="stylesheet" href="/assets/css/platform.css?v=8228ba2d">
-<link rel="stylesheet" href="/assets/css/intro.css?v=78277269">
+<link rel="stylesheet" href="/assets/css/intro.css?v=3c7729e3">
 <link rel="stylesheet" href="/assets/css/app-sim.css?v=81693e21">
 <link rel="stylesheet" href="/assets/css/together.css?v=fc5b4f2a">
 <link rel="stylesheet" href="/assets/css/buyer.css?v=bf6bcfe3">
@@ -128,17 +128,7 @@
   </div>
 </section>
 
-<section class="section tight intro-about" id="about" aria-labelledby="about-title">
-  <div class="container-w about-grid">
-    <div class="about-copy">
-      <h2 class="h-lg" id="about-title">부동산은 같은 동네 안에서도 물건마다 결과가 달라집니다.</h2>
-      <p class="body-lg">쌤태리부동산컨설팅은 매수 결정을 대신하지 않고, 결정에 필요한 근거와 위험을 먼저 정리합니다.</p>
-    </div>
-    <figure class="district" id="district">
-      <div class="district-stage"><img class="district-still art" src="/assets/img/hero-district.webp?v=ec9b8c18" width="1600" height="1365" alt="동네 모형 위를 돋보기가 옮겨 다니며 아파트, 빌라와 주택, 토지, 상가와 빌딩, 재개발 물건을 차례로 확대해 보고 결과를 체크판에 적는 그림" loading="lazy" decoding="async"></div>
-      <figcaption>가상의 동네로 만든 예시입니다.</figcaption>
-    </figure>
-  </div>
+<section class="section tight intro-who" aria-label="대상별 서비스">
   <div class="container-w who-grid">
     <article class="card card-hover who-card">
       <h3 class="h-md">매수자 · 임차인</h3>
@@ -385,6 +375,20 @@
 
     </div>
     <div class="grid g4 m-rail" id="home-tools" style="margin-top:16px" hidden></div><!-- 편리한 AI 도구 잠시 숨김 -->
+  </div>
+</section>
+
+<!-- 5-1. 소개 + 동네 시뮬레이션 — 대상별 카드 아래에 있던 것을 자주 묻는 질문 바로 위로 옮김(사장님 요청 2026-12-16). 움직임: district.js -->
+<section class="section tight intro-about" id="about" aria-labelledby="about-title">
+  <div class="container-w about-grid">
+    <div class="about-copy">
+      <h2 class="h-lg" id="about-title">부동산은 같은 동네 안에서도 물건마다 결과가 달라집니다.</h2>
+      <p class="body-lg">쌤태리부동산컨설팅은 매수 결정을 대신하지 않고, 결정에 필요한 근거와 위험을 먼저 정리합니다.</p>
+    </div>
+    <figure class="district" id="district">
+      <div class="district-stage"><img class="district-still art" src="/assets/img/hero-district.webp?v=ec9b8c18" width="1600" height="1365" alt="동네 모형 위를 돋보기가 옮겨 다니며 아파트, 빌라와 주택, 토지, 상가와 빌딩, 재개발 물건을 차례로 확대해 보고 결과를 체크판에 적는 그림" loading="lazy" decoding="async"></div>
+      <figcaption>가상의 동네로 만든 예시입니다.</figcaption>
+    </figure>
   </div>
 </section>
 

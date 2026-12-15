@@ -166,3 +166,5 @@
   .who-card { padding-inline: 28px; }
 }
 @media (min-width: 1560px) { .who-card .field-list li { font-size: var(--t-lg); } .who-card .link-arrow { font-size: var(--t-md); } }
+/* 소개 · 동네 그림을 아래로 옮긴 뒤(2026-12-16): 카드 줄이 구역 맨 위라 위 여백을 뺀다 */
+.intro-who .who-grid { margin-top: 0; }
