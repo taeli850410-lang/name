@@ -159,3 +159,10 @@
 .who-card:not(.who-campus) .link-arrow { background: var(--accent); color: var(--accent-fg); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
 .who-card:not(.who-campus) .link-arrow:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
 @media (max-width: 720px) { .who-art { width: min(56%, 170px); } }
+/* 대상별 카드를 더 넓게(사장님 요청 2026-12-16) — 넓은 화면에서는 본문 폭(1280px) 밖으로 최대 1640px 까지 펼치고 카드 사이를 좁힌다 */
+@media (min-width: 721px) { .who-grid { gap: 20px; } }
+@media (min-width: 1200px) {
+  .who-grid.container-w { max-width: min(1680px, calc(100vw - 16px)); }   /* 이 줄은 본문 틀(container-w) 자체라 최대 폭만 넓힌다 */
+  .who-card { padding-inline: 28px; }
+}
+@media (min-width: 1560px) { .who-card .field-list li { font-size: var(--t-lg); } .who-card .link-arrow { font-size: var(--t-md); } }
