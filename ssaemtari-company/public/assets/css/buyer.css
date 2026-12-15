@@ -138,7 +138,12 @@ a.by-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -14px rgb
   background: linear-gradient(180deg, #FFFCF9, #FDF5EE); border: 1px solid rgba(255, 255, 255, .9); border-radius: 26px;
   box-shadow: 0 1px 0 #fff inset, 0 -2px 0 rgba(214, 186, 160, .35) inset, 0 22px 40px -20px rgba(150, 95, 60, .45), 0 3px 8px rgba(150, 95, 60, .1);
 }
-.by-home a.by-card:hover { box-shadow: 0 1px 0 #fff inset, 0 -2px 0 rgba(214, 186, 160, .35) inset, 0 30px 46px -20px rgba(150, 95, 60, .5), 0 3px 8px rgba(150, 95, 60, .12); }
+/* 두 카드 모두 마우스를 올리면 살짝 떠오르고, 누르면 살짝 눌린다(매수 · 매도 같은 반응) */
+.by-home .by-card { transition: transform .2s, box-shadow .2s; }
+.by-home .by-card:hover { transform: translateY(-4px); box-shadow: 0 1px 0 #fff inset, 0 -2px 0 rgba(214, 186, 160, .35) inset, 0 30px 46px -20px rgba(150, 95, 60, .5), 0 3px 8px rgba(150, 95, 60, .12); }
+.by-home .by-card:active { transform: translateY(-1px); transition-duration: .08s; }
+.by-home .by-card .by-art { transition: transform .3s; }
+.by-home .by-card:hover .by-art { transform: scale(1.02); }
 .by-home .by-name { color: #16213A; }
 .by-home .by-btn, .by-home .by-btn.line {
   min-height: 56px; padding: 10px 28px; border: 0; border-radius: 16px; color: #1E2240 !important;
@@ -186,4 +191,4 @@ a.by-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -14px rgb
   .by-pros ol { grid-template-columns: minmax(0, 1fr); gap: 8px; } .by-end .by-btn { flex: 1 1 100%; } .by-end .by-btn.line { order: 1; }
 }
 @media (max-width: 350px) { .by-tip { font-size: 14px; padding: 8px 10px; } .by-bot { width: 46px; } }
-@media (prefers-reduced-motion: reduce) { .by, .by * { animation: none !important; transition: none !important; } a.by-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .by, .by * { animation: none !important; transition: none !important; } a.by-card:hover, .by-home .by-card:hover, .by-home .by-card:hover .by-art { transform: none; } }
