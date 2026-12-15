@@ -1,4 +1,6 @@
 /* 매수자 · 임차인 카드(메인 · 상담 페이지)를 누르면 뜨는 화면 — 사장님 요청 2026-12-14
+   매도자 · 임대인 카드([data-seller])도 같은 창을 쓴다(2026-12-15): 첫 화면은 "내 매물 등록하기" 와 "상담",
+   챗봇은 물건 정보를 묻는 질문으로 바뀐다.
    1) 첫 화면: "내게 맞는 매물조건" 과 "상담" 두 장
       "내게 맞는 매물조건" 은 서울 실거래 시세 지도(PRICE)로 간다. 가입 전이면 가입 화면을 먼저 거친다
    2) 매칭 화면("챗봇 상담"): 요청 → 쌤태리 사이트 → 상담 챗봇(정해진 질문) → 지역 → 중개사 매칭
@@ -11,10 +13,10 @@
      예: "성수": [{ name: "홍길동", office: "○○공인중개사사무소" }]   ← 본인에게 이름을 올려도 되는지 확인한 뒤 적는다 */
   var BROKERS = { "용산": [], "마포": [], "성수": [], "자양동": [], "도곡동": [] };
 
-  var links = document.querySelectorAll("[data-buyer]");
+  var links = document.querySelectorAll("[data-buyer], [data-seller]");
   var form = document.getElementById("consult-form");
   var PRICE = "https://seoul-actual-transaction-price-data-silk.vercel.app/";   // 바꾸면 platform.js 의 PRICE_SITE 도 함께 바꾼다
-  var KEY = "st-buyer", FORM_URL = "/consulting/apply/?topic=buy", applied = "";
+  var KEY = "st-buyer", FORM_URL = "/consulting/apply/?topic=buy", SELL_URL = "/consulting/apply/?topic=sell", LIST_URL = "/listing/", applied = "";
 
   /* ---------- 상담 신청서에 조건 옮겨 적기 ---------- */
   function fillForm(d) {
@@ -57,6 +59,17 @@
     { k: "when", name: "시기", q: function () { return "언제쯤 구하시나요?"; }, o: function () { return ["바로", "3개월 안", "6개월 안", "천천히"]; } },
     { k: "region", name: "지역", q: function () { return "마지막 질문입니다. 어느 지역을 찾으세요? 지역을 누르거나 아래에 적어 주세요."; }, o: function () { return []; } }
   ];
+  /* 매도자 · 임대인 챗봇: 같은 차례(거래 → 종류 → 금액 → 상태 → 시기 → 지역), 묻는 말만 다르다 */
+  var SELL_DEAL = { "매매로 팔기": "매매", "전세 놓기": "전세", "월세 놓기": "월세" };
+  var SELL_STEPS = [
+    { k: "deal", name: "거래", q: function () { return "파실 건가요, 세를 놓으실 건가요?"; }, o: function () { return Object.keys(SELL_DEAL); } },
+    { k: "kind", name: "종류", q: function () { return "어떤 부동산인가요?"; }, o: function (a) { return KIND[SELL_DEAL[a.deal]] || KIND["매매"]; } },
+    { k: "budget", name: "희망 금액", q: function (a) { var d = SELL_DEAL[a.deal]; return d === "전세" ? "보증금은 어느 정도 받고 싶으세요?" : d === "월세" ? "한 달 월세는 어느 정도 생각하세요?" : "희망하는 매도가는 어느 정도인가요?"; }, o: function (a) { return MONEY[SELL_DEAL[a.deal]] || MONEY["매매"]; } },
+    { k: "want", name: "물건 상태", multi: true, q: function () { return "물건 상태를 골라 주세요. 여러 개도 됩니다."; }, o: function () { return ["지금 비어 있음", "세입자 있음", "수리 필요", "대출 있음", "급하게 정리"]; } },
+    { k: "when", name: "시기", q: function () { return "언제쯤 거래하고 싶으세요?"; }, o: function () { return ["바로", "3개월 안", "6개월 안", "시세만 먼저"]; } },
+    { k: "region", name: "지역", q: function () { return "마지막 질문입니다. 물건은 어느 지역에 있나요? 지역을 누르거나 아래에 적어 주세요."; }, o: function () { return []; } }
+  ];
+  var BUY_STEPS = STEPS, who = "buy";
   var REGIONS = Object.keys(BROKERS), REGION_AT = STEPS.length - 1;
 
   /* ---------- 화면 ---------- */
@@ -64,17 +77,23 @@
   function img(name, w, h, v, cls) { return '<img' + (cls ? ' class="' + cls + '"' : "") + ' src="' + IMG + name + ".webp?v=" + v + '" width="' + w + '" height="' + h + '" alt="" decoding="async">'; }
   function ic(n) { return '<span class="ms" aria-hidden="true">' + n + "</span>"; }
   var ARROW = '<svg class="by-line" viewBox="0 0 60 16" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M-200 8H56M48 1.5 56 8l-8 6.5"/></svg>';
+  function home(view, a, b, first) {   // 첫 화면: 제목 + 카드 두 장(두 번째는 늘 "상담")
+    return '<section class="by-home" data-view="' + view + '"' + (view === "home" ? "" : " hidden") + ">" +
+      '<h2 id="by-' + view + '-t">' + img("buy3-house", 130, 125, "279789c8") + "<span>" + a + ' <span class="by-u">' + b + '<svg viewBox="0 0 312 26" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17C80 4 220 2 309 10M80 23c60-7 130-8 186-2"/></svg></span></span>' + img("buy3-key", 130, 150, "2939847a", "by-key") + "</h2>" +
+      '<div class="by-two">' + first +
+        '<div class="by-card">' + img("buy3-talk", 520, 430, "ea040889", "by-art") +
+          '<h3 class="by-name">' + img("buy3-bot", 116, 106, "69071b85", "by-bot") + '상담<span class="by-tip">실시간 챗봇<br>&amp; 전문가 상담</span></h3>' +
+          '<div class="by-acts"><button class="by-btn line" type="button" data-by="flow">챗봇 상담</button><a class="by-btn line" href="' + (view === "sell" ? SELL_URL : FORM_URL) + '" data-by="form">전문가 상담</a></div></div>' +
+      "</div></section>";
+  }
   var HTML =
     '<button class="by-x" type="button" data-by="close" aria-label="닫기">' + ic("close") + "</button>" +
-    '<section class="by-home" data-view="home">' +
-      '<h2 id="by-home-t">' + img("buyer-house", 112, 104, "937019ca") + '<span>매수자 <span class="by-u">임차인<svg viewBox="0 0 312 26" preserveAspectRatio="none" aria-hidden="true"><path d="M3 17C80 4 220 2 309 10M80 23c60-7 130-8 186-2"/></svg></span></span>' + img("buyer-key", 130, 160, "139276a5", "by-key") + "</h2>" +
-      '<div class="by-two">' +
-        '<a class="by-card" href="' + PRICE + '" data-by="price">' + img("buyer-find", 680, 464, "83f77e56", "by-art") +
-          '<span class="by-name">내게 맞는 매물조건' + img("buyer-check", 72, 86, "ffe7108d", "by-check") + '</span><span class="by-btn">조건 찾기 시작' + ic("arrow_forward") + "</span></a>" +
-        '<div class="by-card">' + img("buyer-talk", 680, 464, "5abe4469", "by-art") +
-          '<h3 class="by-name">' + img("buyer-bot", 120, 112, "17ded28f", "by-bot") + '상담<span class="by-tip">실시간 챗봇<br>&amp; 전문가 상담</span></h3>' +
-          '<div class="by-acts"><button class="by-btn line" type="button" data-by="flow">챗봇 상담</button><a class="by-btn line" href="' + FORM_URL + '" data-by="form">전문가 상담</a></div></div>' +
-      "</div></section>" +
+    home("home", "매수자", "임차인",
+      '<a class="by-card" href="' + PRICE + '" data-by="price">' + img("buy3-find", 625, 425, "686d9a4d", "by-art") +
+        '<span class="by-name">내게 맞는 매물조건' + img("buy3-check", 62, 65, "df5aa65d", "by-check") + '</span><span class="by-btn">조건 찾기 시작' + ic("arrow_forward") + "</span></a>") +
+    home("sell", "매도자", "임대인",
+      '<a class="by-card" href="' + LIST_URL + '">' + img("sell3-list", 590, 455, "03b97683", "by-art") +
+        '<span class="by-name">내 매물 등록하기' + img("buy3-check", 62, 65, "df5aa65d", "by-check") + '</span><span class="by-btn">매물 등록 시작' + ic("arrow_forward") + "</span></a>") +
     '<section class="by-flow" data-view="flow" hidden>' +
       '<button class="by-back" type="button" data-by="home">' + ic("arrow_back") + "처음 화면</button>" +
       '<div class="by-head"><h2 id="by-flow-t">매수자 · 임차인 매칭 프로세스</h2><p>상담 챗봇이 조건을 묻고, 지역을 고르면 중개사 매칭으로 이어집니다.</p></div>' +
@@ -118,11 +137,22 @@
     $(".by-in").addEventListener("submit", function (e) { e.preventDefault(); typed(input.value.trim()); });
     if (window.ResizeObserver) new ResizeObserver(draw).observe(map); else window.addEventListener("resize", draw);
   }
+  function mode(m) {   // 매수 ↔ 매도: 챗봇 질문 · 제목 · 신청서 주소를 바꾸고 대화를 처음부터
+    if (m === who) return;
+    who = m; STEPS = m === "sell" ? SELL_STEPS : BUY_STEPS;
+    var me = m === "sell" ? "매도자 · 임대인" : "매수자 · 임차인";
+    $("#by-flow-t").textContent = me + " 매칭 프로세스";
+    $(".by-head p").textContent = m === "sell" ? "상담 챗봇이 물건 정보를 묻고, 지역을 고르면 중개사 매칭으로 이어집니다." : "상담 챗봇이 조건을 묻고, 지역을 고르면 중개사 매칭으로 이어집니다.";
+    $(".by-me b").textContent = me;
+    $('[data-by="apply"]').href = m === "sell" ? SELL_URL : FORM_URL;
+    clearTimeout(timer); opts.removeAttribute("data-wait"); ans = {}; at = 0; log.textContent = ""; begun = false; state();
+  }
   function priceUrl() {
     var user = null; try { user = JSON.parse(localStorage.getItem("st-user")); } catch (e) {}
     return user ? PRICE : "/login?next=" + encodeURIComponent(PRICE);
   }
   function show(view) {
+    if (view === "home" && who === "sell") view = "sell";
     $('[data-by="price"]').href = priceUrl();
     $$("[data-view]").forEach(function (v) { v.hidden = v.getAttribute("data-view") !== view; });
     box.setAttribute("data-at", view);
@@ -252,7 +282,7 @@
   }
 
   /* ---------- 신청서로 ---------- */
-  function message() { return "[매수·임차] 매물 조건\n" + STEPS.map(function (s) { return s.name + ": " + ans[s.k]; }).join("\n"); }
+  function message() { return (who === "sell" ? "[매도·임대] 물건 정보\n" : "[매수·임차] 매물 조건\n") + STEPS.map(function (s) { return s.name + ": " + ans[s.k]; }).join("\n"); }
   function toForm(e, data) {
     if (form) {
       e.preventDefault(); box.close();
@@ -289,6 +319,7 @@
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       if (!box) build();
+      mode(a.hasAttribute("data-seller") ? "sell" : "buy");
       box.showModal(); show("home");
     });
   });
