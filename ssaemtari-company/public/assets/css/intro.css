@@ -140,3 +140,15 @@
 .gate .gate-or { text-align: center; margin: 18px 0; }
 .gate .form .btn { width: 100%; justify-content: center; }
 .gate .dummy-note { text-align: center; }
+/* 네 번째 카드: 밸류 AI 캠퍼스(사장님 요청 2026-12-15) — 3가지 핵심 서비스의 캠퍼스 카드와 같은 사진 · 아이콘 */
+@media (min-width: 721px) and (max-width: 1199px) { .who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .who-card { aspect-ratio: auto; min-height: 520px; } }
+.who-campus { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #010100; border-color: color-mix(in srgb, #D3AC52 32%, #010100); }
+.who-campus .who-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.who-campus::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(1,1,0,.35) 0%, rgba(1,1,0,.55) 30%, rgba(1,1,0,.82) 60%, rgba(1,1,0,.94) 100%); }
+.who-campus h3 { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
+.who-campus .campus-mark { flex: 1; display: grid; place-items: center; width: 100%; }
+.who-campus .campus-mark img { width: min(62%, 190px); height: auto; filter: drop-shadow(0 2px 14px rgba(0,0,0,.45)); }
+.who-campus .btn { min-height: 50px; justify-content: center; background: rgba(1,1,0,.35); color: #F4F4F4; border: .7px solid #D3AC52; }
+.who-campus .btn:disabled { opacity: .75; cursor: not-allowed; }
+@media (min-width: 1200px) { .who-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .who-card { padding: 52px 16px 44px; } .who-card .field-list li { font-size: var(--t-md); padding-left: 14px; } .who-card .link-arrow { padding-inline: 18px; } }
