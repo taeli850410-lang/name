@@ -11,6 +11,7 @@ public/consulting/index.html 의 <!-- BUILD:이름:START --> ~ <!-- BUILD:이름
 """
 import argparse
 import re
+from urllib.parse import quote
 import sys
 from html import escape
 from pathlib import Path
@@ -90,7 +91,7 @@ def service_cards(services, details):
     <li><span class="ms ok" aria-hidden="true">check_circle</span><span><b>산출물</b> {escape(d['산출물'])}</span></li>
     <li><span class="ms ok" aria-hidden="true">check_circle</span><span><b>소요기간</b> <span class="mono">{escape(d['예상 소요기간'])}</span></span></li>
   </ul>
-  <div class="service-card-foot"><span class="price-inline mono">{escape(price)}</span><a class="link-arrow" href="#contact" data-service="{escape(name)}">서비스 신청하기<span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+  <div class="service-card-foot"><span class="price-inline mono">{escape(price)}</span><a class="link-arrow" href="{apply_url(name)}" data-service="{escape(name)}">서비스 신청하기<span class="ms" aria-hidden="true">arrow_forward</span></a></div>
 </article>""")
     return "\n".join(out)
 
@@ -139,7 +140,7 @@ def pricing_cards(services, details):
     <div><dt>수정</dt><dd>{escape(d.get('수정 횟수', ''))}</dd></div>
     <div><dt>결제</dt><dd>{payment}</dd></div>
   </dl>
-  <a class="btn {btn} btn-block" href="#contact" data-service="{escape(name)}">{label}</a>
+  <a class="btn {btn} btn-block" href="{apply_url(name)}" data-service="{escape(name)}">{label}</a>
 </article>""")
     return "\n".join(out)
 
@@ -199,6 +200,11 @@ def faq_list(entries):
     return "\n".join(out)
 
 
+def apply_url(name):
+    """신청서 페이지(/consulting/apply/)로 가는 주소. 고른 서비스가 신청서에 미리 채워진다."""
+    return "/consulting/apply/?service=" + quote(name)
+
+
 def replace_block(text, name, content):
     pattern = re.compile(rf"(<!-- BUILD:{name}:START -->)(.*?)(<!-- BUILD:{name}:END -->)", re.S)
     if not pattern.search(text):
@@ -228,20 +234,24 @@ def main():
         ("SERVICE-CARDS", service_cards(services, details)),
         ("EDU-STRIP", edu_strip(services, details)),
         ("PRICING", pricing_cards(services, details)),
-        ("FORM-OPTIONS", form_options(services)),
         ("FAQ-FILTERS", faq_filters(entries)),
         ("FAQ-LIST", faq_list(entries)),
     ):
         new = replace_block(new, name, content)
+    # 상담 신청서는 따로 뺀 페이지에 있다(2026-12-15)
+    apply_page = root / "public" / "consulting" / "apply" / "index.html"
+    apply_text = apply_page.read_text(encoding="utf-8")
+    new_apply = replace_block(apply_text, "FORM-OPTIONS", form_options(services))
 
     if args.check:
-        if new != html_text:
-            print("public/consulting/index.html 이 문서와 어긋나 있습니다. build_landing.py 를 실행하세요.")
+        if new != html_text or new_apply != apply_text:
+            print("public/consulting/index.html 또는 apply/index.html 이 문서와 어긋나 있습니다. build_landing.py 를 실행하세요.")
             return 1
-        print("public/consulting/index.html 이 문서와 같습니다.")
+        print("public/consulting/index.html · apply/index.html 이 문서와 같습니다.")
         return 0
     landing.write_text(new, encoding="utf-8")
-    print(f"갱신: {landing} (서비스 {len(services)}개, FAQ {len(entries)}개)")
+    apply_page.write_text(new_apply, encoding="utf-8")
+    print(f"갱신: {landing}, {apply_page} (서비스 {len(services)}개, FAQ {len(entries)}개)")
     return 0
 
 

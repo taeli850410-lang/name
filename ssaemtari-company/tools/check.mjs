@@ -1,6 +1,6 @@
 // 배포 전 점검: node tools/check.mjs
 //  1) 글자 대비 4.5:1 — site.css · platform.css 의 기본(블랙 · 골드) · 어두운 · 밝은(아이보리) 화면 변수 값으로 계산
-//  2) 컨설팅 홈(consulting/index.html)의 BUILD 구간 6개가 그대로 있는지 (build_landing.py 호환)
+//  2) 컨설팅 홈(consulting/index.html)의 BUILD 구간 5개 + 신청서(consulting/apply)의 FORM-OPTIONS 가 그대로 있는지 (build_landing.py 호환)
 //  3) 페이지 안의 /로 시작하는 파일 링크가 실제로 있는지, #앵커가 있는지, 아이콘 이름이 icons.js 에 있는지
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
@@ -57,17 +57,19 @@ for (const file of ["site.css", "platform.css"]) {
 // ---------- 2. BUILD 구간 ----------
 console.log("2) BUILD 구간 (consulting/index.html)");
 const consulting = await readFile(path.join(PUB, "consulting/index.html"), "utf8");
-for (const n of ["SERVICE-CARDS", "EDU-STRIP", "PRICING", "FAQ-FILTERS", "FAQ-LIST", "FORM-OPTIONS"]) {
+for (const n of ["SERVICE-CARDS", "EDU-STRIP", "PRICING", "FAQ-FILTERS", "FAQ-LIST"]) {
   const s = consulting.includes(`<!-- BUILD:${n}:START -->`), e = consulting.includes(`<!-- BUILD:${n}:END -->`);
   s && e ? ok(n) : bad(`${n} 표시 없음`);
 }
+const applyHtml = await readFile(path.join(PUB, "consulting/apply/index.html"), "utf8");   // 상담 신청서는 따로 뺀 페이지
+applyHtml.includes("<!-- BUILD:FORM-OPTIONS:START -->") && applyHtml.includes("<!-- BUILD:FORM-OPTIONS:END -->") ? ok("FORM-OPTIONS (apply)") : bad("FORM-OPTIONS 표시 없음 (consulting/apply)");
 const faqCount = (consulting.match(/class="faq-item"/g) || []).length;
 faqCount === 100 ? ok("FAQ 100개") : bad(`FAQ ${faqCount}개`);
 
 // ---------- 3. 링크 ----------
 console.log("3) 링크 · 파일");
 const pages = [
-  "index.html", "consulting/index.html", "guide/landing-vs-homepage/index.html", "404.html",
+  "index.html", "consulting/index.html", "consulting/apply/index.html", "guide/landing-vs-homepage/index.html", "404.html",
   "listing/index.html", "marketing/index.html", "marketing/product.html", "ai/index.html", "ai/tool.html",
   "cart/index.html", "my/index.html", "login/index.html", "checklist/index.html",
 ];

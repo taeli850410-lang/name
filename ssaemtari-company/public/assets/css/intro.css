@@ -93,6 +93,18 @@
 .district-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .district-toggle .i-play, .district-toggle.is-paused .i-pause { display: none; }
 .district-toggle.is-paused .i-play { display: inline; }
+/* 3D 판(district3d.js): 확인을 마친 물건 위에 뜨는 결과 표지 · 아래로 점선 */
+.district.is-3d .district-canvas { filter: drop-shadow(0 22px 26px rgba(90, 58, 10, .16)); }
+.d3-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.d3-tag {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 5px; opacity: 0;
+  background: #FFFDF8; color: #2A1D08; border: 1px solid rgba(156, 107, 26, .35); border-radius: 999px; white-space: nowrap;
+  font-size: var(--t-tag); font-weight: 700; line-height: 1.2; box-shadow: 0 6px 16px rgba(90, 58, 10, .16); transition: opacity .35s ease; will-change: transform;
+}
+.d3-tag::after { content: ""; position: absolute; left: 50%; top: 100%; height: 14px; border-left: 2px dotted rgba(156, 107, 26, .7); }
+.d3-tag i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-style: normal; font-size: 12px; line-height: 1; }
+.d3-tag.is-ok i { background: #1F9D66; } .d3-tag.is-warn i { background: #D9822B; } .d3-tag.is-bad i { background: #D8483B; }
+@media (max-width: 560px) { .d3-tag { font-size: 11px; padding: 3px 8px 3px 3px; gap: 4px; } .d3-tag i { width: 16px; height: 16px; font-size: 10px; } }
 @media (max-width: 900px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
   .district-chip { position: static; display: flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 8px; padding: 8px 12px; }

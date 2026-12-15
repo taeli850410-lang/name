@@ -2,10 +2,31 @@
    돋보기가 물건을 하나씩 확대해 보고, 결과가 체크판에 적힌다. 라이브러리 없이 캔버스에 직접 그린다.
    - 스크립트가 없으면 안의 그림(hero-district.webp)이 그대로 보인다.
    - 화면 밖 · 다른 탭에서는 멈춘다. '동작 줄이기' 설정이면 멈춘 채로 시작하고, 버튼으로 재생할 수 있다. */
+/* 3D 판(district3d.js, three.js)이 먼저다. WebGL 이 없거나 3D 가 실패하면 아래 2D 그림을 그린다. */
 (function () {
   "use strict";
   var host = document.getElementById("district");
-  if (!host || !window.CanvasRenderingContext2D) return;
+  if (!host) return;
+  function flat() { setTimeout(function () { window.stDistrict2d(); }, 0); }   // 2D 함수는 이 파일 아래에 있다
+  function gl() { try { var c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch (e) { return false; } }
+  if (!gl() || !("noModule" in HTMLScriptElement.prototype)) { flat(); return; }
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement("script"); s.type = "module"; s.src = "/assets/js/district3d.js?v=d8277f87";
+    s.onerror = flat;
+    document.head.appendChild(s);
+  }
+  if (window.IntersectionObserver) {   // 가까이 왔을 때만 내려받는다(약 150KB)
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: "600px 0px" });
+    io.observe(host);
+  } else load();
+})();
+
+window.stDistrict2d = function () {
+  "use strict";
+  var host = document.getElementById("district");
+  if (!host || host.classList.contains("is-live") || !window.CanvasRenderingContext2D) return;
 
   /* ---------- 화면 좌표 ---------- */
   var VW = 1500, VH = 1200, OX = 640, OY = 700, C = 0.866;
@@ -403,4 +424,4 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   label(); size(); run();
   host.seek = function (t) { playing = false; label(); run(); clock = t; draw(); };   // 점검용: 특정 시각으로 옮긴다
-})();
+};

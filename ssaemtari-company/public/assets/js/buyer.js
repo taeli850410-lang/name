@@ -2,7 +2,7 @@
    1) 첫 화면: "내게 맞는 매물조건" 과 "상담" 두 장
       "내게 맞는 매물조건" 은 서울 실거래 시세 지도(PRICE)로 간다. 가입 전이면 가입 화면을 먼저 거친다
    2) 매칭 화면("챗봇 상담"): 요청 → 쌤태리 사이트 → 상담 챗봇(정해진 질문) → 지역 → 중개사 매칭
-   고른 조건은 상담 신청서(/consulting/#contact)에 옮겨 적는다. 이름 · 연락처는 여기서 받지 않는다. 모양은 buyer.css */
+   고른 조건은 상담 신청서(/consulting/apply/)에 옮겨 적는다. 이름 · 연락처는 여기서 받지 않는다. 모양은 buyer.css */
 (function () {
   "use strict";
 
@@ -14,7 +14,7 @@
   var links = document.querySelectorAll("[data-buyer]");
   var form = document.getElementById("consult-form");
   var PRICE = "https://seoul-actual-transaction-price-data-silk.vercel.app/";   // 바꾸면 platform.js 의 PRICE_SITE 도 함께 바꾼다
-  var KEY = "st-buyer", FORM_URL = "/consulting/?topic=buy#contact", applied = "";
+  var KEY = "st-buyer", FORM_URL = "/consulting/apply/?topic=buy", applied = "";
 
   /* ---------- 상담 신청서에 조건 옮겨 적기 ---------- */
   function fillForm(d) {

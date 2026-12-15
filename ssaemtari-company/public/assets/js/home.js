@@ -52,18 +52,20 @@
      2) 받을 곳이 아직 없거나 실패하면, 예전처럼 신청서를 글로 정리해 복사하게 한다. */
   var form = document.getElementById("consult-form");
   var serviceSelect = document.getElementById("f-service");
-  var fromTopic = new URLSearchParams(location.search).get("topic");   // 메인 카드에서 넘어온 경우: 같은 카드를 누른 것처럼 채운다
-  Array.prototype.forEach.call(document.querySelectorAll("[data-service]"), function (a) {
-    function fill() {
-      if (!serviceSelect) return;
-      var want = a.getAttribute("data-service");
-      Array.prototype.forEach.call(serviceSelect.options, function (o) { if (o.value === want) serviceSelect.value = want; });
-      var topic = a.getAttribute("data-topic"), msg = document.getElementById("f-message");
-      if (topic && msg && /^(\[[^\]]*\]\s*)?$/.test(msg.value)) msg.value = "[" + topic + "] ";   // 직접 쓴 글은 건드리지 않는다
-    }
-    a.addEventListener("click", fill);
-    if (fromTopic && a.getAttribute("data-topic-id") === fromTopic) fill();
-  });
+  /* 신청서는 /consulting/apply/ 에 따로 있다. 누른 버튼이 주소에 남긴 값으로 미리 채운다:
+     ?service=재개발 기초 상담 → 희망 서비스, ?topic=buy|sell|아파트… → 확인하고 싶은 내용 맨 앞 [말머리] */
+  var TOPICS = { buy: "매수·임차", sell: "매도·임대" };
+  var q = new URLSearchParams(location.search);
+  function prefill(want, topic) {
+    if (!serviceSelect) return;
+    Array.prototype.forEach.call(serviceSelect.options, function (o) { if (o.value === want) serviceSelect.value = want; });
+    var msg = document.getElementById("f-message");
+    if (topic && msg && /^(\[[^\]]*\]\s*)?$/.test(msg.value)) msg.value = "[" + topic + "] ";   // 직접 쓴 글은 건드리지 않는다
+  }
+  if (form && (q.get("service") || q.get("topic"))) {
+    var tp = q.get("topic") || "";
+    prefill(q.get("service") || "아직 모르겠어요", (TOPICS[tp] || tp).slice(0, 20));
+  }
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
   function payload() {
     return {

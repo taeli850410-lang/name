@@ -1,7 +1,7 @@
 /* 메인 "매수자 · 임차인 / 매도자 · 임대인 / 중개사용" 카드 버튼 — 사장님 요청 2026-12-15
    가입 전에 누르면 가입 창("10초 만에 가입")을 먼저 띄우고, 가입하면 원래 하던 일을 그대로 이어 간다.
      매수자 · 임차인 → 매물 상담 화면(buyer.js)
-     매도자 · 임대인 → 상담 신청서(/consulting/?topic=sell#contact)
+     매도자 · 임대인 → 상담 신청서(/consulting/apply/?topic=sell)
      중개사용        → 3가지 핵심 서비스 펼치기(pro-fold.js)
    가입 표시는 로그인 페이지와 같은 localStorage "st-user" 를 쓴다(데모: 실제 인증 연결 전). 모양: intro.css 의 .gate */
 (function () {

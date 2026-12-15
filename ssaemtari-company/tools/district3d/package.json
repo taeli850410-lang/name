@@ -1,0 +1,7 @@
+{
+  "name": "district3d-build",
+  "private": true,
+  "description": "동네 모형 3D 시뮬레이션(public/assets/js/district3d.js)을 만드는 곳. npm install && npm run build",
+  "scripts": { "build": "esbuild district3d.src.js --bundle --format=esm --minify --target=es2020 --legal-comments=eof --outfile=../../public/assets/js/district3d.js" },
+  "devDependencies": { "three": "0.187.0", "esbuild": "^0.25.0" }
+}
