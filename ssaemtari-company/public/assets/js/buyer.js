@@ -3,7 +3,10 @@
    챗봇은 물건 정보를 묻는 질문으로 바뀐다.
    1) 첫 화면: "내게 맞는 매물조건" 과 "상담" 두 장
       "내게 맞는 매물조건" 은 서울 실거래 시세 지도(PRICE)로 간다. 가입 전이면 가입 화면을 먼저 거친다
-   2) 매칭 화면("챗봇 상담"): 요청 → 쌤태리 사이트 → 상담 챗봇(정해진 질문) → 지역 → 중개사 매칭
+   2) AI 도우미 상담사("챗봇 상담", 2026-12-17): 자유 질문에 답한다. 자주 묻는 질문 칩은 미리 쓴 답(돈 안 듦),
+      직접 적은 질문은 /api/chat(Claude)이 답한다. 실패하면 실패했다고 말하고 전화 · 전문가 상담을 안내한다.
+      아래에서 3) 조건 정리 · 중개사 매칭, 또는 전문가 상담 신청서로 넘어간다
+   3) 매칭 화면: 요청 → 쌤태리 사이트 → 상담 챗봇(정해진 질문) → 지역 → 중개사 매칭
    고른 조건은 상담 신청서(/consulting/apply/)에 옮겨 적는다. 이름 · 연락처는 여기서 받지 않는다. 모양은 buyer.css */
 (function () {
   "use strict";
@@ -83,7 +86,7 @@
       '<div class="by-two">' + first +
         '<div class="by-card">' + img("buy3-talk", 520, 430, "ea040889", "by-art") +
           '<h3 class="by-name">' + img("buy3-bot", 116, 106, "69071b85", "by-bot") + '상담<span class="by-tip">실시간 챗봇<br>&amp; 전문가 상담</span></h3>' +
-          '<div class="by-acts"><button class="by-btn line" type="button" data-by="flow">챗봇 상담</button><a class="by-btn line" href="' + (view === "sell" ? SELL_URL : FORM_URL) + '" data-by="form">전문가 상담</a></div></div>' +
+          '<div class="by-acts"><button class="by-btn line" type="button" data-by="ask">챗봇 상담</button><a class="by-btn line" href="' + (view === "sell" ? SELL_URL : FORM_URL) + '" data-by="form">전문가 상담</a></div></div>' +
       "</div></section>";
   }
   var HTML =
@@ -116,9 +119,34 @@
       "</div>" +
       '<div class="by-end" role="status" hidden><div><b></b><p></p></div><div class="by-acts"><button class="by-btn line" type="button" data-by="reset">처음부터</button><a class="by-btn" href="' + FORM_URL + '" data-by="apply">이 조건으로 신청하기' + ic("arrow_forward") + "</a></div></div>" +
       '<p class="by-note">정해진 질문에 답하면 조건이 정리됩니다. 이름과 연락처는 다음 화면의 신청서에서만 받습니다.</p>' +
+    "</section>" +
+    '<section class="by-flow by-ask" data-view="ask" hidden>' +
+      '<button class="by-back" type="button" data-by="home">' + ic("arrow_back") + "처음 화면</button>" +
+      '<div class="by-head"><h2 id="by-ask-t">AI 도우미 상담사</h2><p>궁금한 것을 편하게 물어보세요. 일반적인 내용은 바로 답하고, 매물마다 달라지는 것은 전문가에게 이어 드립니다.</p></div>' +
+      '<div class="by-chat ai">' +
+        '<div class="by-chat-h">' + img("buyer-chat", 215, 192, "66855fe7") + '<div><h3>쌤태리 AI 도우미</h3><span>부동산 궁금증 · 실거래 시세 보는 법</span></div><button type="button" data-by="askreset" hidden>새 대화</button></div>' +
+        '<div class="by-log ai-log" role="log" aria-label="AI 도우미 대화" aria-live="polite" tabindex="0"></div>' +
+        '<div class="by-opts ai-opts" role="group" aria-label="자주 묻는 질문"></div>' +
+        '<form class="by-in ai-in"><label class="visually-hidden" for="by-ask-text">질문 적기</label><input id="by-ask-text" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="예: 전세 계약 전에 뭘 확인해야 하나요?"><input class="ai-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" aria-label="보내기">' + ic("send") + "</button></form>" +
+      "</div>" +
+      '<div class="by-acts ai-acts"><button class="by-btn line" type="button" data-by="flow">조건 정리하고 중개사 매칭</button><a class="by-btn" href="' + FORM_URL + '" data-by="askform">전문가 상담 신청' + ic("arrow_forward") + "</a></div>" +
+      '<p class="by-note">AI 답변은 일반 안내이며 틀릴 수 있습니다. 매물 · 금액 · 세금 · 대출은 전문가 확인이 필요합니다. 이름 · 연락처 · 동호수는 대화창에 적지 마세요. 질문은 답을 만들기 위해 AI 서비스(Anthropic)로 보내지고, 이 사이트에는 저장하지 않습니다.</p>' +
     "</section>";
 
+  /* ---------- AI 도우미: 자주 묻는 질문은 미리 쓴 답(규칙: 재개발·재건축 질문 응답 규칙 2026-12-17) ---------- */
+  var PHONE = "010-4286-0252";
+  var HANDOFF = "매물의 자세한 사항은 전문가(쌤태리)에게 문의해 주세요.\n☎ " + PHONE;   // 고정 문구 — api/chat.js 의 HANDOFF 와 같아야 한다
+  var QUICK = [
+    ["실거래 시세는 어디서 보나요?", "쌤태리가 운영하는 서울 실거래 시세 사이트에서 자치구와 주택 유형을 고르면 단지별 매매 · 전세 실거래와 정비사업 구역을 볼 수 있습니다.\n" + PRICE + "\n· 실거래 신고 기한이 계약일부터 30일이라 최근 한두 달은 건수가 적게 보입니다.\n· 같은 단지라도 층 · 면적 · 향에 따라 값이 다르고, 실거래가는 지난 거래라 지금 호가와 다를 수 있습니다.\n특정 매물의 가격이 적정한지는 개별 확인이 필요합니다.\n" + HANDOFF],
+    ["전세 계약 전에 무엇을 확인하나요?", "계약 전에 보통 아래를 확인합니다.\n· 등기사항증명서: 집주인이 맞는지, 근저당 · 압류 같은 권리가 얼마나 있는지\n· 건축물대장: 위반건축물 여부, 주택 용도가 맞는지\n· 먼저 들어온 세입자 보증금(다가구 · 빌라)\n· 전세보증금 반환보증에 가입할 수 있는지\n· 잔금일에 전입신고와 확정일자\n보증 가입 요건 같은 기준은 바뀔 수 있어 계약 시점에 다시 확인해야 합니다. 이 집이 괜찮은지는 서류를 보고 개별로 판단해야 합니다.\n" + HANDOFF],
+    ["재개발은 어떤 순서로 진행되나요?", "재개발은 보통 이 순서로 갑니다.\n정비구역 지정 → 조합설립 → 사업시행인가 → 관리처분계획인가 → 이주 · 철거 → 착공 · 일반분양 → 입주\n뒤 단계로 갈수록 사업이 구체화되지만, 공사비나 계획 변경으로 일정과 분담금이 달라질 수 있습니다. 구역마다 지금 어느 단계인지는 실거래 시세 사이트의 정비사업 칸이나 서울시 정비사업 정보몽땅에서 확인할 수 있습니다."],
+    ["입주권과 분양권은 뭐가 달라요?", "입주권은 재개발 · 재건축 구역의 집이나 땅을 가진 조합원이 새 아파트를 받을 수 있는 권리이고, 분양권은 일반분양 청약에 당첨되어 새 아파트를 받을 수 있는 권리입니다. 입주권은 분담금을 내야 하고 이주 · 철거 기간을 거치며, 분양권은 정해진 분양가를 나눠 냅니다. 세금에서도 주택 수 계산 등 다루는 방식이 달라 최신 기준 확인이 필요합니다."],
+    ["분담금은 얼마나 나와요?", "분담금은 감정평가와 관리처분계획에 따라 매물마다 달라져 개별 확인이 필요합니다.\n" + HANDOFF],
+    ["상담은 어떻게 신청하나요?", "아래 \"전문가 상담 신청\"을 누르면 신청서가 열립니다. 이 대화에서 물어본 질문이 신청서에 함께 옮겨집니다. 바로 통화하셔도 됩니다.\n☎ " + PHONE]
+  ];
+
   var box, log, opts, input, end, map, wires, ans = {}, at = 0, timer = 0, begun = false;
+  var aLog, aOpts, aInput, talk = [], asked = [], busy = false, greeted = false;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   function $(s) { return box.querySelector(s); }
   function $$(s) { return Array.prototype.slice.call(box.querySelectorAll(s)); }
@@ -135,6 +163,8 @@
     paint(box); pros("");
     box.addEventListener("click", onClick);
     $(".by-in").addEventListener("submit", function (e) { e.preventDefault(); typed(input.value.trim()); });
+    aLog = $(".ai-log"); aOpts = $(".ai-opts"); aInput = $("#by-ask-text");
+    $(".ai-in").addEventListener("submit", function (e) { e.preventDefault(); askAI(aInput.value.trim()); });
     if (window.ResizeObserver) new ResizeObserver(draw).observe(map); else window.addEventListener("resize", draw);
   }
   function mode(m) {   // 매수 ↔ 매도: 챗봇 질문 · 제목 · 신청서 주소를 바꾸고 대화를 처음부터
@@ -145,6 +175,8 @@
     $(".by-head p").textContent = m === "sell" ? "상담 챗봇이 물건 정보를 묻고, 지역을 고르면 중개사 매칭으로 이어집니다." : "상담 챗봇이 조건을 묻고, 지역을 고르면 중개사 매칭으로 이어집니다.";
     $(".by-me b").textContent = me;
     $('[data-by="apply"]').href = m === "sell" ? SELL_URL : FORM_URL;
+    $('[data-by="askform"]').href = m === "sell" ? SELL_URL : FORM_URL;
+    aReset();
     clearTimeout(timer); opts.removeAttribute("data-wait"); ans = {}; at = 0; log.textContent = ""; begun = false; state();
   }
   function priceUrl() {
@@ -159,6 +191,7 @@
     box.setAttribute("aria-labelledby", "by-" + view + "-t");
     box.scrollTop = 0;
     if (view === "flow") { if (!begun) { begun = true; ask(true); } draw(); }
+    if (view === "ask") { if (!greeted) aHello(); aInput.focus({ preventScroll: true }); }
   }
 
   /* ---------- 대화 ---------- */
@@ -236,6 +269,72 @@
   }
   function reset() { clearTimeout(timer); opts.removeAttribute("data-wait"); ans = {}; at = 0; log.textContent = ""; ask(true); reveal($(".by-chat"), "start"); }
 
+  /* ---------- AI 도우미 대화 ---------- */
+  function aBubble(text, cls) {   // 글자만 넣는다(HTML 로 읽지 않는다). 주소와 전화번호만 링크로 바꾼다
+    var p = document.createElement("p"), re = /(https?:\/\/[^\s)]+|0\d{1,2}-\d{3,4}-\d{4})/g, last = 0, m;
+    p.className = "by-b " + cls;
+    while ((m = re.exec(text))) {
+      if (m.index > last) p.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var a = document.createElement("a"), t = m[0];
+      if (t.charAt(0) === "0") a.href = "tel:" + t.replace(/-/g, ""); else { a.href = t; a.target = "_blank"; a.rel = "noopener"; }
+      a.textContent = t; p.appendChild(a); last = m.index + t.length;
+    }
+    if (last < text.length) p.appendChild(document.createTextNode(text.slice(last)));
+    aLog.appendChild(p); aLog.scrollTop = aLog.scrollHeight;
+    return p;
+  }
+  function aChips() {
+    aOpts.textContent = "";
+    QUICK.forEach(function (q, i) { if (asked.indexOf(q[0]) < 0) { var b = chip(q[0]); b.setAttribute("data-q", i); aOpts.appendChild(b); } });
+    aOpts.hidden = !aOpts.children.length;
+  }
+  function aHello() {
+    greeted = true;
+    aBubble("안녕하세요. 쌤태리 AI 도우미입니다. " + (who === "sell" ? "집을 내놓거나 세를 놓기 전에" : "집을 사거나 구하기 전에") + " 궁금한 것을 물어보세요. 아래 자주 묻는 질문을 눌러도 됩니다.", "bot");
+    aChips();
+  }
+  function aReset() {
+    if (!aLog) return;
+    aLog.textContent = ""; talk = []; asked = []; busy = false; greeted = false;
+    $('[data-by="askreset"]').hidden = true;
+    if (box.open && !$(".by-ask").hidden) aHello();
+  }
+  function aSay(text, cls) { aBubble(text, cls || "bot"); talk.push({ role: "assistant", text: text }); }
+  function aQuick(i) {
+    var q = QUICK[i]; if (!q || busy) return;
+    aBubble(q[0], "me"); asked.push(q[0]);
+    talk.push({ role: "user", text: q[0] });
+    aSay(q[1]); aChips();
+    $('[data-by="askreset"]').hidden = false;
+  }
+  function askAI(text) {
+    if (!text || busy) return;
+    busy = true; aInput.value = ""; asked.push(text);
+    aBubble(text, "me"); talk.push({ role: "user", text: text });
+    $('[data-by="askreset"]').hidden = false;
+    var dots = document.createElement("p");
+    dots.className = "by-b bot dots"; dots.setAttribute("aria-hidden", "true"); dots.innerHTML = "<i></i><i></i><i></i>";
+    aLog.appendChild(dots); aLog.scrollTop = aLog.scrollHeight;
+    var done = function (reply, failed) {
+      dots.remove(); busy = false;
+      if (failed) { aBubble(reply, "bot warn"); talk.pop(); } else aSay(reply);   // 못 받은 질문은 다음 요청의 대화 기록에서 뺀다
+    };
+    fetch("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ who: who, messages: talk.slice(-12), website: $(".ai-hp").value })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, d: d }; }); })
+      .then(function (x) {
+        if (x.d && x.d.ok && x.d.reply) return done(x.d.reply);
+        var why = x.status === 503 ? "지금은 AI 답변이 연결되어 있지 않습니다." : x.status === 429 ? "질문이 많아 잠시 답을 드리지 못했습니다. 잠시 뒤 다시 물어봐 주세요." : "지금은 AI 답변을 받지 못했습니다.";
+        done(why + " 위의 자주 묻는 질문을 누르시거나, 전화 또는 아래 \"전문가 상담 신청\"으로 문의해 주세요.\n☎ " + PHONE, true);
+      })
+      .catch(function () { done("인터넷 연결이 끊겨 질문을 보내지 못했습니다. 연결을 확인한 뒤 다시 보내 주세요. 급하시면 전화 주세요.\n☎ " + PHONE, true); });
+  }
+  function askMessage() {
+    var qs = asked.filter(function (q) { return QUICK.every(function (x) { return x[0] !== q; }); }).slice(-5);
+    return qs.length ? "[AI 도우미에게 물어본 것]\n" + qs.map(function (q) { return "· " + q; }).join("\n") : "";
+  }
+
   /* ---------- 지역 · 중개사 ---------- */
   function pros(r) {
     var list = BROKERS[zone(r)] || [], real = list.length > 0, ol = $(".by-pros ol");
@@ -301,6 +400,10 @@
     else if (act === "undo") undo();
     else if (act === "reset") reset();
     else if (act === "form") toForm(e);
+    else if (act === "ask") show("ask");
+    else if (act === "askreset") aReset();
+    else if (act === "askform") toForm(e, { message: askMessage() });
+    else if (b.hasAttribute("data-q")) aQuick(Number(b.getAttribute("data-q")));
     else if (act === "apply") toForm(e, { area: ans.region, message: message() });
     else if (act === "picked") answer(picked().join(", ") || "없어요");
     else if (b.hasAttribute("data-a")) {

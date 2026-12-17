@@ -3,12 +3,18 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "쌤태리부동산컨설팅 홈페이지 — 정적 사이트 + Vercel 함수(상담 신청 접수)",
-  "engines": { "node": ">=20" },
+  "description": "쌤태리부동산컨설팅 홈페이지 — 정적 사이트 + Vercel 함수(상담 신청 접수 · AI 도우미 상담 챗봇)",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vercel dev",
     "serve": "node tools/serve.mjs",
     "check": "node tools/check.mjs",
-    "deploy": "vercel deploy --prod"
+    "deploy": "vercel deploy --prod",
+    "kb": "node tools/build_chat_kb.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
   }
 }
