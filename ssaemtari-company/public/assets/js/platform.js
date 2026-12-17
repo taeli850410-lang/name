@@ -645,7 +645,8 @@ function parseMoney(s) {
     }
   };
 
-  PAGES.ai = function () {
+  PAGES.ai = function () {   // /ai · /ai/quiz/ · /ai/sites/ 가 함께 쓴다: 페이지에 있는 부분만 그린다
+    if ($("#ai-groups")) (function () {
     var g = "all", q = (qs("q") || "").trim();
     $("#ai-groups").innerHTML = D.toolGroups.map(function (x) { return '<button class="fchip" type="button" data-g="' + x.id + '">' + x.name + "</button>"; }).join("");
     var inp = $("#ai-q"); inp.value = q;
@@ -660,6 +661,7 @@ function parseMoney(s) {
     $("#ai-groups").addEventListener("click", function (e) { var b = e.target.closest(".fchip"); if (b) { g = b.getAttribute("data-g"); draw(); } });
     inp.addEventListener("input", function () { q = inp.value.trim(); draw(); });
     draw();
+    })();
     /* 재개발 퀴즈 맛보기 */
     var qi = 0, score = 0, QZ = D.quiz;
     var paintQ = function () {
@@ -676,15 +678,16 @@ function parseMoney(s) {
       }); });
       $("#qz-next").addEventListener("click", function () { box.classList.remove("answered"); qi++; paintQ(); });
     };
-    paintQ();
+    if ($("#quiz-box")) paintQ();
     /* 유용한 사이트 */
-    $("#sites-list").innerHTML = D.sites.map(function (g) {
+    if ($("#sites-list")) $("#sites-list").innerHTML = D.sites.map(function (g) {
       return '<div class="site-g" data-reveal><h3>' + ic(g.icon) + esc(g.name) + "<small>" + esc(g.sub) + '</small></h3><div class="site-grid">' + g.items.map(function (it) {
         var url = it[2] || "https://search.naver.com/search.naver?query=" + encodeURIComponent(it[0]);
         return '<a class="site" href="' + url + '" target="_blank" rel="noopener noreferrer"><span class="si">' + ic(it[2] ? "open_in_new" : "search") + "</span><span><b>" + esc(it[0]) + "</b><small>" + esc(it[1]) + (it[2] ? "" : " · 검색으로 열기") + "</small></span></a>";
       }).join("") + "</div></div>";
     }).join("");
     /* 빅데이터 계기판 막대(예시 값) */
+    if (!$("#spark")) return;
     var vals = [62, 48, 71, 55, 88, 66, 74, 59, 93, 70, 64, 81];
     var mx = Math.max.apply(null, vals);
     $("#spark").innerHTML = vals.map(function (v) { return '<i data-h="' + v + '"' + (v === mx ? ' class="max"' : "") + "></i>"; }).join("");
