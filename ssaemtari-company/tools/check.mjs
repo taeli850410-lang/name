@@ -69,7 +69,7 @@ faqCount === 100 ? ok("FAQ 100개") : bad(`FAQ ${faqCount}개`);
 // ---------- 3. 링크 ----------
 console.log("3) 링크 · 파일");
 const pages = [
-  "index.html", "consulting/index.html", "consulting/apply/index.html", "guide/landing-vs-homepage/index.html", "404.html",
+  "index.html", "pro/index.html", "consulting/index.html", "consulting/apply/index.html", "guide/landing-vs-homepage/index.html", "404.html",
   "listing/index.html", "marketing/index.html", "marketing/product.html", "ai/index.html", "ai/tool.html",
   "cart/index.html", "my/index.html", "login/index.html", "checklist/index.html",
 ];

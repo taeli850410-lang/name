@@ -149,7 +149,7 @@
       <img class="who-art" src="/assets/img/p/who-pro.webp?v=1bcdf5e7" alt="" width="380" height="340" loading="lazy" decoding="async">
       <p class="who-lead">분석은 AI에게,<br><mark>계약만</mark> 집중하세요</p>
       <ul class="field-list"><li>지번 하나로 3분 AI 입지 브리핑</li><li>분쟁 예방 필수 특약 자동 완성</li><li>검증된 빌딩·재개발 공동중개 DB</li></ul>
-      <button class="link-arrow" type="button" data-fold aria-expanded="false" aria-controls="pro">AI 툴 체험하기<span class="ms" aria-hidden="true">expand_more</span></button>
+      <a class="link-arrow" href="/pro/" data-fold>AI 툴 체험하기<span class="ms" aria-hidden="true">arrow_forward</span></a>
     </article>
     <article class="card who-card who-campus">
       <img class="who-photo" src="/assets/img/p/svc-campus.webp?v=986ceb87" alt="" width="900" height="1206" loading="lazy" decoding="async">
@@ -160,58 +160,7 @@
   </div>
 </section>
 
-<!-- 1. 3가지 핵심 서비스 — 평소에는 숨기고 위 "중개사용" 카드를 누르면 펼친다(사장님 요청 2026-12-14). 움직임: pro-fold.js · 주소 /#pro 로 바로 열 수 있다 -->
-<noscript><style>#pro[hidden] { display: block !important; }</style></noscript>
-<section class="hero hero-svc" id="pro" aria-labelledby="pro-title" hidden>
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="gridbg" aria-hidden="true"></div>
-  <div class="container-w">
-    <div class="hs-head">
-      <span class="eyebrow" data-reveal>부동산 올인원 AI 플랫폼</span>
-      <h2 class="hs-title" id="pro-title">내놓고, 알리고, <span class="grad-text">분석하고</span></h2>
-      <p class="lead" data-reveal style="--d:2">매물 등록 · 홈페이지와 콘텐츠 제작 · AI 도구. 필요한 것부터 바로 시작하세요.</p>
-    </div>
-    <div class="svc3">
-      <article class="svc svc-ph" data-reveal style="--d:2">
-        <img class="svc-photo" src="/assets/img/p/svc-listing.webp?v=6a151b79" alt="" width="900" height="917" loading="lazy" decoding="async"><div class="svc-top"></div>
-        <h2>매물 등록</h2>
-        <p>유형을 고르면 맞는 입력칸만 열립니다. 면적은 ㎡ · 평 자동 환산.</p>
-        <ul class="svc-list">
-          <li><a href="/listing?type=apt"><span>아파트 · 빌라 · 오피스텔 · 단독</span><span class="ms" aria-hidden="true">chevron_right</span></a></li>
-          <li><a href="/listing?type=store"><span>상가 · 빌딩 · 공장 · 창고</span><span class="ms" aria-hidden="true">chevron_right</span></a></li>
-          <li><a href="/listing?type=land"><span>토지 · 재개발 · 경매</span><span class="ms" aria-hidden="true">chevron_right</span></a></li>
-        </ul>
-        <a class="btn btn-primary btn-block" href="/listing">매물 내놓기<span class="ms" aria-hidden="true">arrow_forward</span></a>
-      </article>
-      <article class="svc svc-ph" data-reveal style="--d:3">
-        <img class="svc-photo" src="/assets/img/p/svc-marketing.webp?v=912a2df4" alt="" width="900" height="1085" loading="lazy" decoding="async"><div class="svc-top"></div>
-        <h2>홈페이지 · 마케팅</h2>
-        <p>홈페이지 제작, 그리고 영상 · 카드뉴스 · 블로그를 한 번에 맡기는 마케팅 대행.</p>
-        <ul class="svc-list">
-          <li><a href="/marketing/product?id=homepage"><span>홈페이지 제작</span><em class="fp paid">유료</em></a></li>
-          <li><a href="/marketing/product?id=marketing"><span>부동산 마케팅</span><em class="fp ask">상담 요망</em></a></li>
-        </ul>
-        <a class="btn btn-block" href="/marketing">상품 · 상담 보기<span class="ms" aria-hidden="true">arrow_forward</span></a>
-      </article>
-      <article class="svc svc-ph" data-reveal style="--d:4">
-        <img class="svc-photo" src="/assets/img/p/svc-ai.webp?v=7f69d3bc" alt="" width="900" height="1206" loading="lazy" decoding="async"><div class="svc-top"></div>
-        <h2>AI 도구 · 빅데이터</h2>
-        <p>퀴즈로 익히고, 자주 쓰는 사이트는 한 곳에서.</p>
-        <ul class="svc-list">
-          <li><a href="/ai#quiz"><span>재개발 퀴즈</span><em class="fp soon">1월 출시</em></a></li>
-          <li><a href="/ai#sites"><span>유용한 사이트</span><span class="ms" aria-hidden="true">chevron_right</span></a></li>
-        </ul>
-        <a class="btn btn-block" href="/ai">AI 도구 쓰기<span class="ms" aria-hidden="true">arrow_forward</span></a>
-      </article>
-      <article class="svc svc-ph svc-off" data-reveal style="--d:5">
-        <img class="svc-photo" src="/assets/img/p/svc-campus.webp?v=986ceb87" alt="" width="900" height="1206" loading="lazy" decoding="async"><div class="svc-top"></div>
-        <h2>밸류 AI 캠퍼스</h2>
-        <div class="campus-mark"><img src="/assets/img/brand/value-ai-campus-icon-white.svg?v=77230000" alt="" width="730" height="582"></div>
-        <button class="btn btn-block" type="button" disabled>수강 신청 · 1월 출시</button>
-      </article>
-    </div>
-  </div>
-</section>
+<!-- 1. 3가지 핵심 서비스는 /pro/ 로 옮김(사장님 요청 2026-12-17): "중개사용" 카드 버튼이 그 페이지로 바로 간다 -->
 
 <!-- 2. 제작 상품 — 무료 · 유료 기준 -->
 <!-- 홈페이지 · 마케팅 상품 줄 — 잠시 숨김(hidden). 다시 열 때 hidden 만 지우기 -->
@@ -458,7 +407,7 @@
 <script src="/assets/js/platform.js?v=8205e636"></script>
 <script src="/assets/js/district.js?v=7f3873fd"></script>
 <script src="/assets/js/who-gate.js?v=aa797d29"></script>
-<script src="/assets/js/pro-fold.js?v=94fa8f6e"></script>
+<script src="/assets/js/pro-fold.js?v=fc5f1d0a"></script>
 <script src="/assets/js/app-sim.js?v=62cdd885"></script>
 <script src="/assets/js/together.js?v=5e1a6a3a"></script>
 <script src="/assets/js/buyer.js?v=8d2086e3"></script>
