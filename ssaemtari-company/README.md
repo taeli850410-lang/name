@@ -1,7 +1,7 @@
 # 쌤태리 — 종합 부동산 AI 플랫폼 (플랫폼 리뉴얼 뼈대)
 
 매물 등록 · 접수, 부동산 홈페이지 제작 · 마케팅, 부동산 AI 도구 · 빅데이터를 사고 · 구독하는 플랫폼.
-정적 페이지 + Vercel 함수(`/api/consult` 컨설팅 상담, `/api/inquiry` 플랫폼 신청서, `/api/admin` 관리자 페이지).
+정적 페이지 + Vercel 함수(`/api/consult` 컨설팅 상담, `/api/inquiry` 플랫폼 신청서, `/api/chat` AI 도우미 상담 챗봇, `/api/admin` 관리자 페이지).
 예전 컨설팅 홈은 `/consulting/` 에 그대로 있다.
 
 - 라이브: https://name-ssaemtari-company.vercel.app/ (Vercel `aiholickr/name-ssaemtari-company`, Root Directory `ssaemtari-company`)
@@ -34,6 +34,8 @@ public/                      ← Vercel 이 그대로 내보내는 사이트
   assets/vendor/pretendard/  Pretendard Variable (SIL OFL 1.1)
 api/consult.js               상담 신청 접수 (POST /api/consult)
 api/inquiry.js               플랫폼 신청서 접수 (POST /api/inquiry) — 매물 등록 · 제작 견적 · 제휴 문의 · 도구 요청 · 퀴즈 출시 알림
+api/chat.js                  AI 도우미 상담 챗봇 (POST /api/chat) — buyer.js 의 "챗봇 상담". 키 ANTHROPIC_API_KEY
+lib/chat-kb.js               챗봇 참고 FAQ (자동 생성: npm run kb ← faq.md)
 api/admin.js                 관리자 페이지 `/admin` — 로그인한 뒤에만 lib/admin-page.js 를 내려보낸다(로그인: lib/admin-auth.js)
 tools/platform/build.py      플랫폼 페이지 만들기: python3 tools/platform/build.py
 tools/platform/pages/*.html  페이지별 본문(머리 · 메뉴 · 바닥은 build.py 안에 있음)
