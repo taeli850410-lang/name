@@ -7,7 +7,7 @@
       직접 적은 질문은 /api/chat(Claude)이 답한다. 실패하면 실패했다고 말하고 전화 · 전문가 상담을 안내한다.
       아래에서 3) 조건 정리 · 중개사 매칭, 또는 전문가 상담 신청서로 넘어간다
    3) 매칭 화면: 요청 → 쌤태리 사이트 → 상담 챗봇(정해진 질문) → 지역 → 중개사 매칭
-   고른 조건은 상담 신청서(/consulting/apply/)에 옮겨 적는다. 이름 · 연락처는 여기서 받지 않는다. 모양은 buyer.css */
+   끝에서 성함 · 연락처 · 동의를 받아 /api/consult 로 바로 접수하거나(2026-12-18), 상담 신청서(/consulting/apply/)에 조건을 옮겨 적는다. 모양은 buyer.css */
 (function () {
   "use strict";
 
@@ -42,32 +42,53 @@
   var WANT = {
     "상가 · 빌딩": ["1층", "역 가까이", "큰길 쪽", "주차", "엘리베이터", "바로 영업 가능"],
     "토지": ["차가 들어가는 길", "건물을 지을 수 있는 땅", "평평한 땅", "전기 · 수도"],
-    "재개발": ["입주권 요건 확인", "권리관계 확인", "바로 들어가 살 수 있는 집"]
+    "재개발": ["입주권 요건 확인", "권리관계 확인", "바로 들어가 살 수 있는 집"],
+    "사무실": ["역 가까이", "주차", "회의실", "24시간 출입", "인테리어 되어 있음", "렌트프리 협의"]
   };
+  /* 규모 질문(2026-12-18, 모아처럼 사무실은 인원부터 묻는다) — 종류마다 묻는 말과 보기가 다르다 */
+  var SIZE = {
+    "사무실": ["몇 분이 일하실 공간인가요?", ["1 ~ 5명", "6 ~ 15명", "16 ~ 30명", "31 ~ 60명", "60명 넘게"]],
+    "상가 · 빌딩": ["필요한 면적은 어느 정도인가요?", ["10평 이하", "10 ~ 30평", "30 ~ 60평", "60 ~ 100평", "100평 넘게"]],
+    "토지": ["땅은 어느 정도 크기를 찾으세요?", ["50평 이하", "50 ~ 100평", "100 ~ 300평", "300평 넘게"]],
+    "재개발": ["새 아파트는 어느 평형을 생각하세요?", ["59㎡ 안팎(25평형)", "84㎡ 안팎(34평형)", "그보다 큰 평형", "아직 모르겠어요"]]
+  };
+  var ROOMS = ["원룸", "방 2개", "방 3개", "방 4개 이상"];
+  function sizeQ(kind) { return (SIZE[kind] || ["방은 몇 개 필요하세요?"])[0]; }
+  function sizeO(kind) { return (SIZE[kind] || [0, ROOMS])[1]; }
   var KIND = {
-    "매매": ["아파트", "빌라 · 주택", "오피스텔", "상가 · 빌딩", "토지", "재개발"],
+    "매매": ["아파트", "빌라 · 주택", "오피스텔", "사무실", "상가 · 빌딩", "토지", "재개발"],
     "전세": ["아파트", "빌라 · 주택", "오피스텔"],
-    "월세": ["아파트", "빌라 · 주택", "오피스텔", "상가 · 빌딩"]
+    "월세": ["사무실", "아파트", "빌라 · 주택", "오피스텔", "상가 · 빌딩"]
   };
   var MONEY = {
     "매매": ["3억 원 이하", "3억 ~ 6억 원", "6억 ~ 10억 원", "10억 ~ 15억 원", "15억 원 이상"],
     "전세": ["1억 원 이하", "1억 ~ 3억 원", "3억 ~ 5억 원", "5억 ~ 10억 원", "10억 원 이상"],
-    "월세": ["월 50만 원 이하", "월 50만 ~ 100만 원", "월 100만 ~ 200만 원", "월 200만 원 이상"]
+    "월세": ["월 50만 원 이하", "월 50만 ~ 100만 원", "월 100만 ~ 200만 원", "월 200만 원 이상"],
+    "사무실": ["월 300만 원 이하", "월 300만 ~ 700만 원", "월 700만 ~ 1,500만 원", "월 1,500만 원 이상", "아직 모르겠어요"]   // 월세 사무실: 임대료 + 관리비
   };
+  function money(a, deal) { return deal === "월세" && a.kind === "사무실" ? MONEY["사무실"] : MONEY[deal] || MONEY["매매"]; }
   var STEPS = [
     { k: "deal", name: "거래", q: function () { return "사실 건가요, 빌리실 건가요?"; }, o: function () { return ["매매", "전세", "월세"]; } },
     { k: "kind", name: "종류", q: function () { return "어떤 부동산을 찾으세요?"; }, o: function (a) { return KIND[a.deal] || KIND["매매"]; } },
-    { k: "budget", name: "예산", q: function (a) { return a.deal === "전세" ? "보증금은 어느 정도 생각하세요?" : a.deal === "월세" ? "한 달에 얼마까지 괜찮으세요?" : "예산은 어느 정도인가요?"; }, o: function (a) { return MONEY[a.deal] || MONEY["매매"]; } },
+    { k: "budget", name: "예산", q: function (a) { return a.deal === "전세" ? "보증금은 어느 정도 생각하세요?" : a.deal === "월세" && a.kind === "사무실" ? "관리비까지 합쳐 한 달에 얼마까지 괜찮으세요?" : a.deal === "월세" ? "한 달에 얼마까지 괜찮으세요?" : "예산은 어느 정도인가요?"; }, o: function (a) { return money(a, a.deal); } },
+    { k: "size", name: "규모", q: function (a) { return sizeQ(a.kind); }, o: function (a) { return sizeO(a.kind); } },
     { k: "want", name: "꼭 필요한 것", multi: true, q: function () { return "꼭 필요한 것을 골라 주세요. 여러 개도 됩니다."; }, o: function (a) { return WANT[a.kind] || HOME; } },
     { k: "when", name: "시기", q: function () { return "언제쯤 구하시나요?"; }, o: function () { return ["바로", "3개월 안", "6개월 안", "천천히"]; } },
     { k: "region", name: "지역", q: function () { return "마지막 질문입니다. 어느 지역을 찾으세요? 지역을 누르거나 아래에 적어 주세요."; }, o: function () { return []; } }
   ];
   /* 매도자 · 임대인 챗봇: 같은 차례(거래 → 종류 → 금액 → 상태 → 시기 → 지역), 묻는 말만 다르다 */
   var SELL_DEAL = { "매매로 팔기": "매매", "전세 놓기": "전세", "월세 놓기": "월세" };
+  var AREA = ["30평 이하", "30 ~ 60평", "60 ~ 100평", "100평 넘게"];
+  var SELL_SIZE = {
+    "사무실": ["면적은 어느 정도인가요?", AREA], "상가 · 빌딩": ["면적은 어느 정도인가요?", AREA],
+    "토지": ["땅은 몇 평인가요?", SIZE["토지"][1]],
+    "재개발": ["대지지분은 어느 정도인가요?", ["10평 이하", "10 ~ 20평", "20평 넘게", "모르겠어요"]]
+  };
   var SELL_STEPS = [
     { k: "deal", name: "거래", q: function () { return "파실 건가요, 세를 놓으실 건가요?"; }, o: function () { return Object.keys(SELL_DEAL); } },
     { k: "kind", name: "종류", q: function () { return "어떤 부동산인가요?"; }, o: function (a) { return KIND[SELL_DEAL[a.deal]] || KIND["매매"]; } },
-    { k: "budget", name: "희망 금액", q: function (a) { var d = SELL_DEAL[a.deal]; return d === "전세" ? "보증금은 어느 정도 받고 싶으세요?" : d === "월세" ? "한 달 월세는 어느 정도 생각하세요?" : "희망하는 매도가는 어느 정도인가요?"; }, o: function (a) { return MONEY[SELL_DEAL[a.deal]] || MONEY["매매"]; } },
+    { k: "budget", name: "희망 금액", q: function (a) { var d = SELL_DEAL[a.deal]; return d === "전세" ? "보증금은 어느 정도 받고 싶으세요?" : d === "월세" ? "한 달 월세는 어느 정도 생각하세요?" : "희망하는 매도가는 어느 정도인가요?"; }, o: function (a) { return money(a, SELL_DEAL[a.deal]); } },
+    { k: "size", name: "규모", q: function (a) { return (SELL_SIZE[a.kind] || ["방은 몇 개인가요?"])[0]; }, o: function (a) { return (SELL_SIZE[a.kind] || [0, ROOMS])[1]; } },
     { k: "want", name: "물건 상태", multi: true, q: function () { return "물건 상태를 골라 주세요. 여러 개도 됩니다."; }, o: function () { return ["지금 비어 있음", "세입자 있음", "수리 필요", "대출 있음", "급하게 정리"]; } },
     { k: "when", name: "시기", q: function () { return "언제쯤 거래하고 싶으세요?"; }, o: function () { return ["바로", "3개월 안", "6개월 안", "시세만 먼저"]; } },
     { k: "region", name: "지역", q: function () { return "마지막 질문입니다. 물건은 어느 지역에 있나요? 지역을 누르거나 아래에 적어 주세요."; }, o: function () { return []; } }
@@ -117,8 +138,17 @@
           '<button type="button" data-region="" aria-pressed="false" disabled>' + ic("edit_note") + "<span>다른 지역</span></button></div>" +
         '<div class="by-pros"><h3>중개사 매칭</h3><ol></ol></div>' +
       "</div>" +
-      '<div class="by-end" role="status" hidden><div><b></b><p></p></div><div class="by-acts"><button class="by-btn line" type="button" data-by="reset">처음부터</button><a class="by-btn" href="' + FORM_URL + '" data-by="apply">이 조건으로 신청하기' + ic("arrow_forward") + "</a></div></div>" +
-      '<p class="by-note">정해진 질문에 답하면 조건이 정리됩니다. 이름과 연락처는 다음 화면의 신청서에서만 받습니다.</p>' +
+      '<div class="by-end" hidden><div role="status"><b></b><p></p></div>' +
+        '<form class="by-lead" novalidate>' +
+          '<label class="visually-hidden" for="by-name">성함</label><input id="by-name" type="text" maxlength="40" autocomplete="name" placeholder="성함">' +
+          '<label class="visually-hidden" for="by-phone">연락처</label><input id="by-phone" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="연락처 (예: 010-1234-5678)">' +
+          '<input class="ai-hp by-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<label class="by-agree"><input id="by-agree" type="checkbox"><span>개인정보 수집·이용에 동의합니다. 상담 연락에 필요한 성함 · 연락처와 위 조건만 받고, 동의 없이 제3자에게 제공하지 않습니다.</span></label>' +
+          '<p class="by-msg" role="alert"></p>' +
+          '<div class="by-acts"><button class="by-btn line" type="button" data-by="reset">처음부터</button><button class="by-btn" type="submit">이 조건으로 상담 받기' + ic("arrow_forward") + "</button></div>" +
+          '<a class="by-more" href="' + FORM_URL + '" data-by="apply">신청서에서 더 자세히 적기</a>' +
+        "</form></div>" +
+      '<p class="by-note">정해진 질문에 답하면 조건이 정리됩니다. 성함과 연락처는 마지막에 상담을 원하실 때만 받습니다.</p>' +
     "</section>" +
     '<section class="by-flow by-ask" data-view="ask" hidden>' +
       '<button class="by-back" type="button" data-by="home">' + ic("arrow_back") + "처음 화면</button>" +
@@ -145,7 +175,7 @@
     ["상담은 어떻게 신청하나요?", "아래 \"전문가 상담 신청\"을 누르면 신청서가 열립니다. 이 대화에서 물어본 질문이 신청서에 함께 옮겨집니다. 바로 통화하셔도 됩니다.\n☎ " + PHONE]
   ];
 
-  var box, log, opts, input, end, map, wires, ans = {}, at = 0, timer = 0, begun = false;
+  var box, log, opts, input, end, map, wires, ans = {}, at = 0, timer = 0, begun = false, sent = false, sending = false;
   var aLog, aOpts, aInput, talk = [], asked = [], busy = false, greeted = false;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   function $(s) { return box.querySelector(s); }
@@ -163,6 +193,7 @@
     paint(box); pros("");
     box.addEventListener("click", onClick);
     $(".by-in").addEventListener("submit", function (e) { e.preventDefault(); typed(input.value.trim()); });
+    $(".by-lead").addEventListener("submit", lead);
     aLog = $(".ai-log"); aOpts = $(".ai-opts"); aInput = $("#by-ask-text");
     $(".ai-in").addEventListener("submit", function (e) { e.preventDefault(); askAI(aInput.value.trim()); });
     if (window.ResizeObserver) new ResizeObserver(draw).observe(map); else window.addEventListener("resize", draw);
@@ -177,7 +208,7 @@
     $('[data-by="apply"]').href = m === "sell" ? SELL_URL : FORM_URL;
     $('[data-by="askform"]').href = m === "sell" ? SELL_URL : FORM_URL;
     aReset();
-    clearTimeout(timer); opts.removeAttribute("data-wait"); ans = {}; at = 0; log.textContent = ""; begun = false; state();
+    clearTimeout(timer); opts.removeAttribute("data-wait"); ans = {}; at = 0; log.textContent = ""; begun = false; unsend(); state();
   }
   function priceUrl() {
     var user = null; try { user = JSON.parse(localStorage.getItem("st-user")); } catch (e) {}
@@ -216,7 +247,7 @@
     });
     if (s && s.multi) { var n = chip("없어요", "go"); n.setAttribute("data-by", "picked"); opts.appendChild(n); }
     opts.hidden = !opts.children.length;
-    if (follow) (s ? at === REGION_AT ? $(".by-regions button") : opts : $('[data-by="apply"]')).focus({ preventScroll: true });   // 키보드로 이어서 답할 수 있게
+    if (follow) (s ? at === REGION_AT ? $(".by-regions button") : opts : $(sent ? '[data-by="reset"]' : "#by-name")).focus({ preventScroll: true });   // 키보드로 이어서 답할 수 있게
   }
   function ask(hello) {
     clearTimeout(timer);
@@ -267,7 +298,7 @@
     for (var i = 0; i < keep; i++) { bubble(STEPS[i].q(ans), "bot"); bubble(ans[STEPS[i].k], "me"); }
     ask();
   }
-  function reset() { clearTimeout(timer); opts.removeAttribute("data-wait"); ans = {}; at = 0; log.textContent = ""; ask(true); reveal($(".by-chat"), "start"); }
+  function reset() { clearTimeout(timer); opts.removeAttribute("data-wait"); ans = {}; at = 0; unsend(); log.textContent = ""; ask(true); reveal($(".by-chat"), "start"); }
 
   /* ---------- AI 도우미 대화 ---------- */
   function aBubble(text, cls) {   // 글자만 넣는다(HTML 로 읽지 않는다). 주소와 전화번호만 링크로 바꾼다
@@ -362,8 +393,8 @@
     pros(r);
     end.hidden = !done;
     if (done) {
-      $(".by-end b").textContent = [ans.deal, ans.kind, ans.budget, r].join(" · ");
-      $(".by-end p").textContent = (BROKERS[zone(r)] || []).length ? "신청서를 보내시면 쌤태리가 조건을 확인하고 연락드립니다." : r + " 담당 중개사는 아직 준비 중입니다. 신청서를 보내시면 쌤태리가 조건을 확인하고 연락드립니다.";
+      $(".by-end b").textContent = [ans.deal, ans.kind, ans.size, ans.budget, r].join(" · ");
+      $(".by-end p").textContent = sent ? "접수했습니다. 쌤태리가 조건을 확인하고 남겨 주신 연락처로 연락드립니다." : ((BROKERS[zone(r)] || []).length ? "" : r + " 담당 중개사는 아직 준비 중입니다. ") + "성함과 연락처를 남기시면 쌤태리가 조건을 확인하고 연락드립니다.";
     }
     draw();
   }
@@ -378,6 +409,49 @@
     $$(".by-pros li").forEach(function (li) { wire(src, pt(li), pick ? "is-pick" : ""); });
     wires.setAttribute("viewBox", "0 0 " + o.width + " " + o.height);
     wires.innerHTML = d;
+  }
+
+  /* ---------- 그 자리에서 상담 접수(2026-12-18, 모아처럼 조건 → 연락처 한 번에) ----------
+     /api/consult 로 보낸다. 받을 곳(메일 · 웹훅)이 설정 안 돼 있으면 503 — 보냈다고 하지 않고 신청서 · 전화로 안내한다 */
+  function note(text, cls) { var m = $(".by-msg"); m.textContent = text; m.className = "by-msg" + (cls ? " " + cls : ""); }
+  function unsend() {
+    sent = false; sending = false;
+    if (!box) return;
+    $(".by-lead").removeAttribute("data-sent"); note("");
+    $$(".by-lead input, .by-lead button[type=submit]").forEach(function (el) { el.disabled = false; });
+  }
+  function lead(e) {
+    e.preventDefault();
+    if (sending || sent || at <= REGION_AT) return;
+    var name = $("#by-name").value.trim(), phone = $("#by-phone").value.trim();
+    if (!name) { note("성함을 적어 주세요.", "warn"); $("#by-name").focus(); return; }
+    if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) { note("연락처를 숫자로 적어 주세요. 예: 010-1234-5678", "warn"); $("#by-phone").focus(); return; }
+    if (!$("#by-agree").checked) { note("개인정보 수집·이용에 동의해 주셔야 접수할 수 있습니다.", "warn"); $("#by-agree").focus(); return; }
+    sending = true; note("보내는 중입니다…");
+    var go = $(".by-lead button[type=submit]"); go.disabled = true;
+    var fail = function (text) { sending = false; go.disabled = false; note(text + "\n☎ " + PHONE, "warn"); };
+    fetch("/api/consult", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: name, phone: phone, area: ans.region, consent: true, website: $(".by-hp").value,
+        service: who === "sell" ? "내놓기 상담 (상담 챗봇)" : "매물 찾기 상담 (상담 챗봇)", message: message()
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, d: d }; }); })
+      .then(function (x) {
+        if (x.d && x.d.ok) {
+          sending = false; sent = true;
+          $(".by-lead").setAttribute("data-sent", "");
+          $$(".by-lead input").forEach(function (el) { el.disabled = true; });
+          note("접수했습니다. 급하시면 전화 주세요. ☎ " + PHONE, "ok");
+          bubble(name + "님, 상담 신청을 접수했습니다. 쌤태리가 조건을 확인하고 연락드립니다.", "bot");
+          state(); return;
+        }
+        fail(x.status === 503 ? "지금은 이 화면에서 바로 접수가 연결되어 있지 않아 보내지 못했습니다. 아래 \"신청서에서 더 자세히 적기\"로 보내시거나 전화 주세요."
+          : x.status === 429 ? "잠깐 사이에 여러 번 보내셨습니다. 1분 뒤 다시 눌러 주세요."
+          : x.status === 422 ? "연락처를 다시 확인해 주세요."
+          : "접수를 보내지 못했습니다. 잠시 뒤 다시 누르시거나 전화 주세요.");
+      })
+      .catch(function () { fail("인터넷 연결이 끊겨 보내지 못했습니다. 연결을 확인한 뒤 다시 눌러 주세요."); });
   }
 
   /* ---------- 신청서로 ---------- */
