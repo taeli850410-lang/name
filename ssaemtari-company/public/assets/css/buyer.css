@@ -130,6 +130,21 @@ a.by-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -14px rgb
 .by-end b { font-size: 19px; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
 .by-end p { color: var(--sub); font-size: 16px; line-height: 1.55; word-break: keep-all; }
 .by-end .by-acts { flex: none; }
+/* 그 자리에서 상담 접수(2026-12-18): 성함 · 연락처 · 동의 → /api/consult */
+.by-end:has(.by-lead) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
+.by-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.by-lead input[type=text], .by-lead input[type=tel] { min-height: 48px; padding: 10px 14px; border: 1.5px solid #B9C4D8; border-radius: 8px; background: #fff; color: var(--txt); font: inherit; font-size: 16px; }
+.by-lead input:focus-visible { outline: 3px solid #9DB8E8; outline-offset: 1px; border-color: var(--blue); }
+.by-lead input:disabled { background: #F3F5F9; color: var(--sub); }
+.by-agree { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-start; color: var(--sub); font-size: 14px; line-height: 1.5; text-align: left; word-break: keep-all; cursor: pointer; }
+.by-agree input { flex: none; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
+.by-lead .by-msg { grid-column: 1 / -1; min-height: 0; color: var(--sub); font-size: 15px; font-weight: 650; white-space: pre-line; text-align: left; }
+.by-lead .by-msg:empty { display: none; }
+.by-lead .by-msg.warn { color: var(--coral); }
+.by-lead .by-msg.ok { color: #1D7A46; }
+.by-lead .by-acts { grid-column: 1 / -1; justify-content: flex-end; }
+.by-lead[data-sent] button[type=submit] { display: none; }
+.by-more { grid-column: 1 / -1; justify-self: end; color: var(--blue); font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .by .by-note { margin-top: 14px; color: var(--sub); font-size: 15px; line-height: 1.55; text-align: center; word-break: keep-all; }
 
 /* AI 도우미 상담사(2026-12-17): "챗봇 상담"을 누르면 나오는 자유 질문 대화 */
@@ -190,6 +205,7 @@ a.by-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -14px rgb
   .by-regions h3::before, .by-pros h3::before { content: ""; display: block; width: 12px; height: 12px; margin: 0 auto 10px; border: solid #5F8AD6; border-width: 0 3px 3px 0; transform: rotate(45deg); }
   .by-map .by-pros { margin-top: 6px; } .by-pros ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .by-end { display: grid; justify-items: stretch; text-align: center; }
+  .by-end:has(.by-lead) { grid-template-columns: minmax(0, 1fr); } .by-more { justify-self: center; }
 }
 @media (max-width: 720px) {
   .by, .by[data-at="flow"] { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; }
