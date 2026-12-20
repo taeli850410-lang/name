@@ -12,9 +12,19 @@
           num(문장, "checks", instance) 번호 목록 (두 번째 목록부터 instance 2, 3 …을 주면 1번부터 다시 셈) / bullet() / link(제목, URL) / note() 작은 회색 글
   · 표 열 너비 합계는 9638(DXA)이어야 한다. 셀 안 줄바꿈은 "\n".
 - 원고_템플릿.js: 새 원고의 13블록 뼈대. 원고_<구역명>_<유형>.js 로 복사해 [[ ]] 자리를 채운다.
+- 글감1(매물분석형, ../06_글감1_매물분석형/): 13블록과 다른 두 번째 원고 형식.
+  · 글감1_틀.js: 공용 빌더. build({ title, checked, imgDir, cover, glance, glanceCard, intro, conclusion, quote, toc, sections[5], disclaimer, hashtags }, 출력경로)
+    섹션 body 항목은 "문장" / { list: [...] } / { img, cap, w }. 없는 이미지는 [이미지 카드 자리] 상자로 나온다.
+    강조 모양을 setMarks() 로 바꿔 ^^키워드^^ = 검은 굵은 글씨, ==형광== = 옅은 하늘색 배경(E0F2FE).
+  · 원고_글감1_템플릿.js: 빈 틀. 원고_<지역>_<단지>.js 로 복사해 [[ ]] 를 채운다. 이미지 파일 이름 01~12 는 기획서 6번.
+  · 원고_양재동_미영아파트.js: 표본(데이터만 있음). 04_완성원고/양재동_미영아파트_블로그원고_v5.docx 와 같은 결과.
+  · make_글감1_기획서.js: ../06_글감1_매물분석형/글감1_기획서.docx 생성 (npm run docs 에 포함)
+- blog_kit.js 의 setMarks({ keyword, mark }) 로 원고마다 ^^ ^^ · == == 모양을 바꿀 수 있다 (기본은 파란 굵은 글씨 · 노란 형광).
+  quote(줄[], 설명, { color, italics }) 로 인용구 색 · 기울임을 바꿀 수 있다.
 - make_guide.js: 02_작성기준_및_샘플.docx 생성 (실행: node make_guide.js 출력.docx)
 - make_plan.js: 01_기획서.docx 생성 / make_readme.js: 00_먼저_읽어주세요.docx 생성
   · 세 문서를 한 번에 다시 만들기: npm run docs
 - 예시_신용산북측1구역_v2.js: 실제 원고 전체 예시(작성자 참고용 페이지 포함). 이 파일은 blog_kit 이전 방식이라 블록 함수가 파일 안에 들어 있다.
 - 만든 뒤에는 LibreOffice로 PDF 변환 → 이미지로 렌더링해 표 · 박스가 페이지 사이에서 깨지지 않는지 확인한다.
 - 게시 전 점검: python3 ../../tools/check_blog_post.py 원고.docx (자리표시 · 날짜 줄 · 쓰지 않는 말 · 형광펜 · 해시태그 · 13블록)
+  · 글감1 원고는 '최종확인' 줄로 자동 인식해 글감1 기준(■ 1~5 · 한눈에 보기 · 확인해 주세요 · 색 · 본문 글자 수)으로 본다. --format 글감1 로 지정할 수도 있다.

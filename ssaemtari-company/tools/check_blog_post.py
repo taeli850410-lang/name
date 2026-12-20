@@ -5,9 +5,13 @@ blog/01_기획서 12번 '게시 전 체크리스트' 중 기계로 볼 수 있�
 blog/02_작성기준_및_샘플의 13블록 표시가 원고에 다 들어갔는지를 본다.
 숫자 대조 · 광고 가능 여부처럼 사람이 봐야 하는 항목은 마지막에 따로 출력한다.
 
+글감1(매물분석형, blog/06_글감1_매물분석형) 원고는 '최종확인' 줄로 알아보고 그 기준으로 본다:
+최종확인 줄 · 한눈에 보기 · ■ 1~5 · ※ 확인해 주세요 · 형광 5~6곳 · 해시태그 · 파란 글씨/노란 형광 안 씀 · 본문 글자 수.
+
 사용법:
     python3 ssaemtari-company/tools/check_blog_post.py 원고.docx [원고2.docx ...]
     python3 ssaemtari-company/tools/check_blog_post.py 원고.docx --date 2026.10.24
+    python3 ssaemtari-company/tools/check_blog_post.py 원고.docx --format 글감1
 
 오류가 하나라도 있으면 종료 코드 1을 반환한다.
 """
@@ -42,9 +46,23 @@ BLOCKS = [
     ("상담 카드 필수 표기", "필수 표기"),
     ("해시태그", "해시태그"),
 ]
+# 글감1(매물분석형): 양재동 미영아파트 v5 를 표본으로 한 구성
+CHECKED_LINE = re.compile(r"최종확인 (\d{4}\.\d{2}\.\d{2})")
+G1_BLOCKS = [("한눈에 보기 상자", "한눈에 보기"), ("■ 1 집", "■ 1."), ("■ 2 입지", "■ 2."), ("■ 3 가격", "■ 3."),
+             ("■ 4 사업 단계", "■ 4."), ("■ 5 정리", "■ 5."), ("확인해 주세요 상자", "※ 확인해 주세요")]
+G1_CHARS = (2300, 3300)  # 본문 글자 수(공백 포함, 제목 · 캡션 · 해시태그 제외). 표본 2,9xx자
+OLD_KEYWORD = "1E40AF"   # 13블록 형식의 파란 키워드 색
 HIGHLIGHTS = (5, 6)     # 형광펜 5~6곳
 HASHTAGS = (8, 12)      # 해시태그 10개 안팎
 TITLE_LEN = (30, 40)    # 제목 30~40자 (공백 제외)
+
+MANUAL_G1 = [
+    "매물 숫자(매매가 · 대지지분 · 면적 · 추정감정평가액 · 비율)를 원자료와 다시 맞췄다",
+    "예시(연출) 이미지 캡션에 '실제 ○○ 사진이 아닙니다'가 붙어 있다",
+    "사업 단계 표현(설문 · 신청 · 선정 · 승인)이 공식 자료와 같다",
+    "이미지 카드 속 숫자와 본문 숫자가 같다",
+    "광고할 수 있는 매물이고, 네이버에 올릴 때 중개사무소 필수 표기를 넣는다",
+]
 
 MANUAL = [
     "매물 숫자(매매가 · 대지 · 감정가 · 분양가와 평형)를 원자료와 다시 맞췄다",
@@ -75,6 +93,86 @@ def paragraphs(path):
             texts.append(t)
         out.append(("".join(texts), marks))
     return out
+
+
+def runs_scan(path):
+    """글감1 점검용: 파란 키워드 · 노란 형광 덩어리 수와 본문 글자 수(제목 · 10pt 이하 캡션 · 해시태그 제외)."""
+    with zipfile.ZipFile(path) as z:
+        root = ET.fromstring(z.read("word/document.xml"))
+    blue = yellow = chars = 0
+    seen_title = False
+    for para in root.iter(W + "p"):
+        text = "".join(x.text or "" for x in para.iter(W + "t"))
+        if not text.strip():
+            continue
+        if not seen_title:           # 첫 글 문단은 제목
+            seen_title = True
+            continue
+        if text.lstrip().startswith("#") or text.strip() == "해시태그":
+            continue
+        for r in para.iter(W + "r"):
+            t = "".join(x.text or "" for x in r.iter(W + "t"))
+            if not t:
+                continue
+            col = r.find(f"{W}rPr/{W}color")
+            hl = r.find(f"{W}rPr/{W}highlight")
+            sz = r.find(f"{W}rPr/{W}sz")
+            blue += col is not None and col.get(W + "val", "").upper() == OLD_KEYWORD
+            yellow += hl is not None and hl.get(W + "val") == "yellow"
+            if sz is None or int(sz.get(W + "val", "21")) > 18:
+                chars += len(t)
+    return blue, yellow, chars
+
+
+def check_g1(path, today):
+    """글감1(매물분석형) 원고 점검."""
+    errors, warnings, info = [], [], []
+    paras = paragraphs(path)
+    body_text = "\n".join(t for t, _ in paras)
+
+    left = [(t, m.start()) for t, _ in paras for m in PLACEHOLDER.finditer(t)]
+    if left:
+        errors.append(f"[[ ]] 자리가 {len(left)}곳 남아 있습니다. 첫 곳: \"{snippet(*left[0])}\"")
+
+    idx = next((i for i, (t, _) in enumerate(paras) if CHECKED_LINE.search(t)), None)
+    if idx is None:
+        errors.append("'최종확인 YYYY.MM.DD · 매물은 실시간 확인이 필요합니다.' 줄이 없습니다")
+    else:
+        title = next((t.strip() for t, _ in reversed(paras[:idx]) if t.strip()), "")
+        n = len(re.sub(r"\s", "", title))
+        info.append(f"제목: {title} ({n}자, 공백 제외)")
+        if not TITLE_LEN[0] <= n <= TITLE_LEN[1]:
+            warnings.append(f"제목이 {n}자입니다 (기준 {TITLE_LEN[0]}~{TITLE_LEN[1]}자, 공백 제외)")
+        info.append(f"최종확인 {CHECKED_LINE.search(paras[idx][0]).group(1)} (게시일 {today})")
+
+    for word in BANNED:
+        for t, _ in paras:
+            at = t.find(word)
+            if at >= 0:
+                errors.append(f"쓰지 않는 말 '{word}': \"{snippet(t, at)}\"")
+
+    marks = sum(m for _, m in paras)
+    info.append(f"형광 {marks}곳")
+    if not HIGHLIGHTS[0] <= marks <= HIGHLIGHTS[1]:
+        warnings.append(f"형광이 {marks}곳입니다 (기준 {HIGHLIGHTS[0]}~{HIGHLIGHTS[1]}곳)")
+    tags = HASHTAG.findall(body_text)
+    info.append(f"해시태그 {len(tags)}개")
+    if not HASHTAGS[0] <= len(tags) <= HASHTAGS[1]:
+        warnings.append(f"해시태그가 {len(tags)}개입니다 (기준 10개)")
+
+    missing = [name for name, mark in G1_BLOCKS if mark not in body_text]
+    if missing:
+        warnings.append("글감1 구성 중 빠진 것: " + ", ".join(missing))
+
+    blue, yellow, chars = runs_scan(path)
+    if blue:
+        warnings.append(f"파란 키워드 글씨가 {blue}곳 있습니다 (글감1은 검은 굵은 글씨)")
+    if yellow:
+        warnings.append(f"노란 형광이 {yellow}곳 있습니다 (글감1은 옅은 하늘색 배경)")
+    info.append(f"본문 {chars:,}자 (공백 포함, 제목 · 캡션 · 해시태그 제외)")
+    if not G1_CHARS[0] <= chars <= G1_CHARS[1]:
+        warnings.append(f"본문이 {chars:,}자입니다 (기준 {G1_CHARS[0]:,}~{G1_CHARS[1]:,}자)")
+    return errors, warnings, info
 
 
 def snippet(text, at, width=24):
@@ -143,16 +241,23 @@ def main():
     ap = argparse.ArgumentParser(description="쌤태리 블로그 원고(docx) 게시 전 점검")
     ap.add_argument("files", nargs="+", type=Path, help="점검할 원고 docx")
     ap.add_argument("--date", help="게시일 YYYY.MM.DD (기본: 오늘, 한국 시간)")
+    ap.add_argument("--format", choices=["auto", "13블록", "글감1"], default="auto",
+                    help="원고 형식 (기본 auto: '최종확인' 줄이 있고 'N부동산 매물현황' 줄이 없으면 글감1)")
     args = ap.parse_args()
     today = args.date or datetime.now(timezone(timedelta(hours=9))).strftime("%Y.%m.%d")
 
-    total_errors = 0
+    total_errors, g1_seen = 0, False
     for f in args.files:
         if not f.exists():
             sys.exit(f"원고를 찾을 수 없습니다: {f}")
-        errors, warnings, info = check(f, today)
+        fmt = args.format
+        if fmt == "auto":
+            text = "\n".join(t for t, _ in paragraphs(f))
+            fmt = "글감1" if "최종확인" in text and not DATE_LINE.search(text) else "13블록"
+        errors, warnings, info = (check_g1 if fmt == "글감1" else check)(f, today)
+        g1_seen |= fmt == "글감1"
         total_errors += len(errors)
-        print(f"== {f.name}")
+        print(f"== {f.name}  [{fmt} 형식]")
         for x in info:
             print(f"    {x}")
         for x in errors:
@@ -162,7 +267,7 @@ def main():
         print(f"    결과: {'통과' if not errors else '실패'} — 오류 {len(errors)}건, 경고 {len(warnings)}건\n")
 
     print("직접 확인할 것 (스크립트로 볼 수 없는 항목)")
-    for i, x in enumerate(MANUAL, 1):
+    for i, x in enumerate(MANUAL_G1 if g1_seen else MANUAL, 1):
         print(f"    {i}. {x}")
     return 1 if total_errors else 0
 
