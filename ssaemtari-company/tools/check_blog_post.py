@@ -67,7 +67,9 @@ def paragraphs(path):
             if not t:
                 continue
             hl = r.find(f"{W}rPr/{W}highlight")
-            on = hl is not None and hl.get(W + "val", "none") != "none" and bool(t.strip())
+            shd = r.find(f"{W}rPr/{W}shd")  # 형광 대신 글자 배경색(예: 옅은 하늘색)을 쓴 원고
+            on = ((hl is not None and hl.get(W + "val", "none") != "none")
+                  or (shd is not None and shd.get(W + "fill", "auto").upper() not in ("AUTO", "FFFFFF"))) and bool(t.strip())
             marks += on and not prev
             prev = on
             texts.append(t)

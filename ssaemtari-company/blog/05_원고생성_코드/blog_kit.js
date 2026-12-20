@@ -11,12 +11,17 @@ const NAVY = "1F3A5F";
 const BLUE = "2B6CB0";
 const GRAY = "666666";
 
+// ^^키워드^^ · ==형광펜== 모양. 기본은 파란 굵은 글씨 · 노란 형광이고,
+// 원고마다 setMarks({ keyword: {...}, mark: {...} }) 로 바꿀 수 있다 (예: 검은 굵은 글씨 · 옅은 하늘색 배경)
+const MARKS = { keyword: { bold: true, color: "1E40AF" }, mark: { highlight: "yellow" } };
+const setMarks = (m) => Object.assign(MARKS, m);
+
 // **굵게**, ==형광펜== 마크업을 TextRun 배열로 변환
 function runs(text, base = {}) {
   return text.split(/(\*\*.+?\*\*|==.+?==|\^\^.+?\^\^)/g).filter(Boolean).map((part) => {
-    if (part.startsWith("^^")) return new TextRun({ ...base, text: part.slice(2, -2), bold: true, color: "1E40AF" });
+    if (part.startsWith("^^")) return new TextRun({ ...base, text: part.slice(2, -2), ...MARKS.keyword });
     if (part.startsWith("**")) return new TextRun({ ...base, text: part.slice(2, -2), bold: true });
-    if (part.startsWith("==")) return new TextRun({ ...base, text: part.slice(2, -2), highlight: "yellow" });
+    if (part.startsWith("==")) return new TextRun({ ...base, text: part.slice(2, -2), ...MARKS.mark });
     return new TextRun({ ...base, text: part });
   });
 }
@@ -233,11 +238,11 @@ function linkcard(what) {
 }
 
 // 가운데 인용구 (네이버 인용구 · 따옴표형, 가운데 정렬)
-function quote(lines, sub) {
+function quote(lines, sub, { color = NAVY, italics = true } = {}) {
   return [
     new Paragraph({ spacing: { before: 240, after: 0 }, children: [] }),
     ...lines.map((l) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60, line: 360 },
-      children: [new TextRun({ text: l, size: 24, color: NAVY, italics: true })] })),
+      children: [new TextRun({ text: l, size: 24, color, italics })] })),
     ...(sub ? [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 0 },
       children: [new TextRun({ text: sub, size: 18, color: GRAY })] })] : []),
     new Paragraph({ spacing: { after: 240 }, children: [] }),
@@ -340,6 +345,6 @@ function buildDoc(children, docTitle, out) {
 
 module.exports = {
   Paragraph, TextRun, PageBreak, AlignmentType, W, NAVY, BLUE, GRAY, GREEN, KW, PURPLE, RED,
-  runs, p, note, h2, label, table, photo, exp, num, bullet, link, box, tip,
+  runs, setMarks, ShadingType, p, note, h2, label, table, photo, exp, num, bullet, link, box, tip,
   thumb, info, video, linkcard, quote, contact, hashtags, authorPage, date, title, legend, buildDoc,
 };

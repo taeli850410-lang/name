@@ -5,12 +5,19 @@
 //     실제 자료인 03 구청 안내문 원문과 05 역세권 · 노후도 지도는 남김. 빈 사진 자리(1 · 3 · 6)도 채움
 // v4: 강조 표기(파란 굵은 키워드 ^^ · 노란 형광 == 6곳 · 굵은 항목명) · 가운데 인용구 · 목차를 넣고,
 //     이미지 앞뒤와 3 · 5 단락에 이어 주는 문장을 더해 글 흐름을 완성함
-// node 원고_양재동_미영아파트.js ../04_완성원고/양재동_미영아파트_블로그원고_v4.docx
+// v5: 강조를 차분하게 — 키워드 · 인용구는 검은 글씨, 형광은 옅은 하늘색 배경으로 바꿈
+// node 원고_양재동_미영아파트.js ../04_완성원고/양재동_미영아파트_블로그원고_v5.docx
 const fs = require("fs");
 const path = require("path");
 const { ImageRun } = require("docx");
 const K = require("./blog_kit.js");
-const { Paragraph, TextRun, AlignmentType, GRAY, p, note, h2, bullet, box, quote, hashtags, title, buildDoc } = K;
+const { Paragraph, TextRun, AlignmentType, ShadingType, GRAY, p, note, h2, bullet, box, quote, hashtags, title, buildDoc } = K;
+
+// 이 원고의 강조 모양: ^^키워드^^ = 검은 굵은 글씨, ==형광== = 옅은 하늘색 배경
+K.setMarks({
+  keyword: { bold: true, color: "000000" },
+  mark: { shading: { type: ShadingType.CLEAR, fill: "E0F2FE", color: "auto" } },
+});
 
 const OUT = process.argv[2];
 const IMG = path.join(__dirname, "이미지", "양재동_미영아파트");
@@ -40,7 +47,7 @@ function image(file, caption, maxW = 600) {
   ];
 }
 
-// 표시: ^^파란 굵은 키워드^^ · ==노란 형광(6곳)== · **굵게**
+// 표시: ^^검은 굵은 키워드^^ · ==옅은 하늘색 배경(6곳)== · **굵게**
 const children = [
   title("양재동 모아타운 매물분석｜미영아파트 15억, 대지지분 14.31평이 말해주는 가치"),
   note("최종확인 2026.10.23 · 매물은 실시간 확인이 필요합니다."),
@@ -58,7 +65,7 @@ const children = [
   p("강남 생활권에 방 셋, 욕실 둘. 여기에 동네가 새로 바뀔 수 있다는 이야기까지 붙으면 마음이 움직이는 게 자연스럽습니다. 요즘 ^^양재동 모아타운^^이 그렇습니다. 노후 저층 주거지 정비 기대가 더해지면서 추진 지역을 찾는 분들이 부쩍 늘었습니다."),
   p("가격만 보고 지나치기엔 아깝고, 기대만 보고 들어가기엔 이른 매물입니다. 그래서 숫자와 절차를 하나씩 짚어 봤습니다."),
   p("==먼저 결론부터. 대지지분 14.31평과 걸어서 닿는 역세권 생활권은 분명한 강점이고, 사업은 아직 주민 설문 단계의 출발선 앞입니다.=="),
-  ...quote(["지금 살기 좋은 집인가,", "앞으로 달라질 땅인가."]),
+  ...quote(["지금 살기 좋은 집인가,", "앞으로 달라질 땅인가."], null, { color: "000000", italics: false }),
   ...box("이 글의 순서", [
     "1. 미영아파트 102동, 어떤 집인가",
     "2. 걸어서 닿는 생활권, 입지 한눈에 보기",
