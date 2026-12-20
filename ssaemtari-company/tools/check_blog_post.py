@@ -46,11 +46,11 @@ BLOCKS = [
     ("상담 카드 필수 표기", "필수 표기"),
     ("해시태그", "해시태그"),
 ]
-# 글감1(매물분석형): 양재동 미영아파트 v5 를 표본으로 한 구성
+# 글감1(매물분석형): 양재동 미영아파트 v5~v6 을 표본으로 한 구성
 CHECKED_LINE = re.compile(r"최종확인 (\d{4}\.\d{2}\.\d{2})")
 G1_BLOCKS = [("한눈에 보기 상자", "한눈에 보기"), ("■ 1 집", "■ 1."), ("■ 2 입지", "■ 2."), ("■ 3 가격", "■ 3."),
              ("■ 4 사업 단계", "■ 4."), ("■ 5 정리", "■ 5."), ("확인해 주세요 상자", "※ 확인해 주세요")]
-G1_CHARS = (2300, 3300)  # 본문 글자 수(공백 포함, 제목 · 캡션 · 해시태그 제외). 표본 2,9xx자
+G1_CHARS = (4000, 6000)  # 본문 글자 수(공백 포함, 제목 · 캡션 · 해시태그 제외). 표본 v6 5,691자
 OLD_KEYWORD = "1E40AF"   # 13블록 형식의 파란 키워드 색
 HIGHLIGHTS = (5, 6)     # 형광펜 5~6곳
 HASHTAGS = (8, 12)      # 해시태그 10개 안팎
@@ -159,6 +159,11 @@ def check_g1(path, today):
     info.append(f"해시태그 {len(tags)}개")
     if not HASHTAGS[0] <= len(tags) <= HASHTAGS[1]:
         warnings.append(f"해시태그가 {len(tags)}개입니다 (기준 10개)")
+
+    awkward = [(t, m.start()) for t, _ in paras for m in re.finditer("숫자", t)]
+    if awkward:
+        warnings.append(f"본문에 '숫자'라는 말이 {len(awkward)}곳 있습니다. 가격 · 금액 · 면적처럼 "
+                        f"무엇인지 바꿔 쓰세요. 첫 곳: \"{snippet(*awkward[0])}\"")
 
     missing = [name for name, mark in G1_BLOCKS if mark not in body_text]
     if missing:

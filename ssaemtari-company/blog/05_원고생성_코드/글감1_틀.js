@@ -73,7 +73,7 @@ function build(d, out) {
   return buildDoc(children, d.docTitle || d.title, out);
 }
 
-// 대표님이 다듬은 확인 문구 (양재동 v5). 매물마다 바꾸지 않아도 된다
+// 대표님이 다듬은 확인 문구 (양재동 v5~). 매물마다 바꾸지 않아도 된다
 const DISCLAIMER = "매물 정보는 수시로 바뀔 수 있습니다. 계약하시기 전에 실제로 거래가 가능한지, 가격과 권리관계, 사업 진행 상황이 지금도 그대로인지 꼭 다시 확인해 주세요.";
 
 module.exports = { build, DISCLAIMER, MARK_FILL };
