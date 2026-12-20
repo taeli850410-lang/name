@@ -46,22 +46,26 @@ BLOCKS = [
     ("상담 카드 필수 표기", "필수 표기"),
     ("해시태그", "해시태그"),
 ]
-# 글감1(매물분석형): 양재동 미영아파트 v5~v6 을 표본으로 한 구성
+# 글감1: 대표님 네이버 게시본(양재동 미영아파트 급매물)을 표본으로 한 구성
 CHECKED_LINE = re.compile(r"최종확인 (\d{4}\.\d{2}\.\d{2})")
-G1_BLOCKS = [("한눈에 보기 상자", "한눈에 보기"), ("■ 1 집", "■ 1."), ("■ 2 입지", "■ 2."), ("■ 3 가격", "■ 3."),
-             ("■ 4 사업 단계", "■ 4."), ("■ 5 정리", "■ 5."), ("확인해 주세요 상자", "※ 확인해 주세요")]
-G1_CHARS = (4000, 6000)  # 본문 글자 수(공백 포함, 제목 · 캡션 · 해시태그 제외). 표본 v6 5,691자
+G1_BLOCKS = [("한눈에 보기 목록", "한눈에 보기"), ("■ 1 집", "■ 1."), ("■ 2 입지", "■ 2."),
+             ("■ 3 사업 단계", "■ 3."), ("■ 4 정리", "■ 4."), ("문의 한 줄", "문의")]
+G1_SECTIONS = 4
+G1_CHARS = (1800, 4500)  # 본문 글자 수(공백 포함, 제목 · 캡션 · 해시태그 제외). 표본 v7 게시본 기준
+G1_HIGHLIGHTS = (3, 5)   # 형광 ① ■1 뜻 ② ■2 뜻 ③ ■3 설렘 · 현실 ④ 마지막 문장 — 표본 4곳
+SECTION_NO = re.compile(r"^■ (\d+)\.")
+PRICE_MIXUP = re.compile(r"분담금|총투자금|조합원 분양가")
 OLD_KEYWORD = "1E40AF"   # 13블록 형식의 파란 키워드 색
 HIGHLIGHTS = (5, 6)     # 형광펜 5~6곳
 HASHTAGS = (8, 12)      # 해시태그 10개 안팎
 TITLE_LEN = (30, 40)    # 제목 30~40자 (공백 제외)
 
 MANUAL_G1 = [
-    "매물 숫자(매매가 · 대지지분 · 면적 · 추정감정평가액 · 비율)를 원자료와 다시 맞췄다",
+    "매매가 · 대지지분 · 면적 · 추정감정평가액 · 추정 프리미엄을 원자료와 다시 맞췄다 (분담금 · 총투자금과 섞지 않았다)",
     "예시(연출) 이미지 캡션에 '실제 ○○ 사진이 아닙니다'가 붙어 있다",
     "사업 단계 표현(설문 · 신청 · 선정 · 승인)이 공식 자료와 같다",
-    "이미지 카드 속 숫자와 본문 숫자가 같다",
-    "광고할 수 있는 매물이고, 네이버에 올릴 때 중개사무소 필수 표기를 넣는다",
+    "급매물 표지 · 이미지 카드 속 가격과 본문 가격이 같다",
+    "광고할 수 있는 매물이고, 상담 카드나 글 끝에 중개사무소 필수 표기가 들어간다",
 ]
 
 MANUAL = [
@@ -153,12 +157,22 @@ def check_g1(path, today):
 
     marks = sum(m for _, m in paras)
     info.append(f"형광 {marks}곳")
-    if not HIGHLIGHTS[0] <= marks <= HIGHLIGHTS[1]:
-        warnings.append(f"형광이 {marks}곳입니다 (기준 {HIGHLIGHTS[0]}~{HIGHLIGHTS[1]}곳)")
+    if not G1_HIGHLIGHTS[0] <= marks <= G1_HIGHLIGHTS[1]:
+        warnings.append(f"형광이 {marks}곳입니다 (기준 {G1_HIGHLIGHTS[0]}~{G1_HIGHLIGHTS[1]}곳)")
     tags = HASHTAG.findall(body_text)
     info.append(f"해시태그 {len(tags)}개")
     if not HASHTAGS[0] <= len(tags) <= HASHTAGS[1]:
         warnings.append(f"해시태그가 {len(tags)}개입니다 (기준 10개)")
+
+    numbers = [int(m.group(1)) for t, _ in paras if (m := SECTION_NO.match(t.strip()))]
+    if numbers != list(range(1, G1_SECTIONS + 1)):
+        errors.append(f"소제목 번호가 {numbers} 입니다. ■ 1 ~ ■ {G1_SECTIONS} 차례로 써야 합니다 (단락을 빼면 번호를 다시 매김)")
+
+    for t, _ in paras:
+        m = PRICE_MIXUP.search(t)
+        if m:
+            warnings.append(f"'{m.group()}' 문장이 있습니다. 조합원 분양가 · 비례율 공식 자료가 있는지, 매매가 · 추정 "
+                            f"프리미엄과 섞이지 않았는지, 더하기가 맞는지 확인하세요: \"{snippet(t, m.start())}\"")
 
     awkward = [(t, m.start()) for t, _ in paras for m in re.finditer("숫자", t)]
     if awkward:
