@@ -3,7 +3,7 @@
   "private": true,
   "description": "쌤태리 블로그 원고 Word(docx) 생성 코드",
   "scripts": {
-    "docs": "node make_readme.js ../00_먼저_읽어주세요.docx && node make_plan.js ../01_기획서.docx && node make_guide.js ../02_작성기준_및_샘플.docx && node make_글감1_기획서.js ../06_글감1_매물분석형/글감1_기획서.docx"
+    "docs": "node make_readme.js ../00_먼저_읽어주세요.docx && node make_plan.js ../01_기획서.docx && node make_guide.js ../02_작성기준_및_샘플.docx && node make_글감1_기획서.js ../06_글감1_매물분석형/글감1_기획서.docx && node make_SEO_프롬프트.js ../03_프롬프트/4_블로그_SEO_프롬프트.docx"
   },
   "dependencies": {
     "docx": "9.7.1"
