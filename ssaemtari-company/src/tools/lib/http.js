@@ -28,9 +28,12 @@ const ownId = () => { const o = own.getStore(); return o ? o._id : ''; };
 function env(name) {
   const o = own.getStore();
   if (o && name in o) return o[name];
-  const k = Object.keys(process.env).find((n) => n.trim().toUpperCase().replace(/[\s-]+/g, '_') === name);
+  const find = (want) => Object.keys(process.env).find((n) => n.trim().toUpperCase().replace(/[\s-]+/g, '_') === want);
+  /* 홈페이지 Vercel 프로젝트에는 브이월드 키가 VWORLD_KEY 로 들어가 있다(2026-12-24) — 같은 키로 받는다 */
+  const k = find(name) || (ENV_ALIAS[name] || []).map(find).find(Boolean);
   return k ? String(process.env[k]).trim() : '';
 }
+const ENV_ALIAS = { VWORLD_API_KEY: ['VWORLD_KEY'] };
 
 class ApiError extends Error {
   constructor(code, message, opts) {
