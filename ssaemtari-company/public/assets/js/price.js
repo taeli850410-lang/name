@@ -28,7 +28,31 @@
     sort: "price", q: "", only: false, shown: PAGE,
   };
   var cache = {}; // "trade|11650|아파트" → Promise
-  var cur = { trade: null, rent: null, cleanup: null, stageIdx: null, token: 0 };
+  var cur = { trade: null, rent: null, cleanup: null, stageIdx: null, token: 0, sample: false };
+  var PRICE_MAP = "https://seoul-actual-transaction-price-data-silk.vercel.app/";   // 실제 자료가 붙어 있는 시세 지도(buyer.js 의 PRICE 와 같은 곳)
+
+  /* ---------- 예시 자료 ----------
+     서버에 서울시 인증키가 없을 때(NO_KEY)만 쓴다. 화면이 어떻게 보이는지 보여 주려는 꾸민 숫자이고,
+     실제 단지 · 지번 · 거래가 아니다. 이름은 「예시 단지 A」, 동은 「예시동」, 지번은 비워 실제처럼 보이지 않게 한다.
+     화면 맨 위 안내 줄과 표 · 상세의 「예시」 꼬리표를 지우지 말 것. */
+  function sampleTrade(type) {
+    var now = new Date(), months = [], i;
+    for (i = 11; i >= 0; i--) { var d = new Date(now.getFullYear(), now.getMonth() - i, 1); months.push(String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, "0")); }
+    var unit = { "아파트": 1, "오피스텔": 0.32, "연립다세대": 0.4, "단독다가구": 0.9 }[type] || 1;
+    var seeds = [[84, 150000, 2.4, 18], [59, 118000, -1.1, 14], [114, 201000, 0.8, 9], [84, 132000, 3.6, 22], [74, 99000, null, 2], [59, 87000, -2.9, 11], [101, 164000, 1.5, 7], [84, 109000, 0, 16]];
+    var items = seeds.map(function (sd, n) {
+      var price = Math.round(sd[1] * unit / 100) * 100, cnt = sd[3], half = Math.round(cnt / 2);
+      var series = months.map(function (m, k) { var c = (n + k) % 4 === 0 ? 0 : 1 + ((n * 3 + k) % 3); return [m, c ? Math.round(price * (0.97 + 0.005 * k) / 100) * 100 : null, c]; });
+      var last = months[11 - (n % 3)] + String(10 + n).padStart(2, "0");
+      return { id: "ex-" + n, name: "예시 단지 " + "ABCDEFGH"[n], dong: "예시동", jibun: "", bon: "", bu: "", lot: "ex-" + n, year: String(1998 + n * 3), area: sd[0], price: price, ppp: Math.round(price / (sd[0] / 3.3058)),
+        chg: sd[2], nr: sd[2] == null ? 1 : half, np: sd[2] == null ? 0 : cnt - half, n: cnt, total: cnt + (n % 3) * 4, last: last, series: series,
+        areas: [{ b: sd[0], med: price, n: cnt, last: last }, { b: sd[0] - 25 > 20 ? sd[0] - 25 : sd[0] + 25, med: Math.round(price * 0.78 / 100) * 100, n: (n % 3) * 4 || 3, last: months[10] + "15" }],
+        trades: [0, 1, 2].map(function (k) { return { d: months[11 - k - (n % 2)] + String(8 + k * 7).padStart(2, "0"), a: sd[0], f: 5 + ((n + k) * 3) % 15, p: Math.round(price * (1 - 0.01 * k) / 100) * 100, x: k === 2 && n % 4 === 0 }; }) };
+    });
+    var used = items.reduce(function (a, it) { return a + it.total; }, 0), sorted = items.map(function (it) { return it.price; }).sort(function (a, b) { return a - b; });
+    return { sample: true, items: items, complexes: items.length, used: used, cancelled: 0, medianPrice: (sorted[3] + sorted[4]) / 2, from: months[0] + "01", to: months[11] + "28" };
+  }
+  var EX = ' <span class="ex-tag">예시</span>';
 
   /* ---------- 숫자 ---------- */
   function won(v) {
@@ -142,11 +166,11 @@
     var matched = c ? t.items.filter(function (it) { var s = stageOf(it); return s && !ENDED.test(s.c.stage); }).length : null;
     el.innerHTML =
       kpi((state.type === "아파트" ? "단지" : "건물") + " 수", t.complexes.toLocaleString("ko-KR") + "곳", "최근 12개월 거래가 있는 곳") +
-      kpi("12개월 거래", t.used.toLocaleString("ko-KR") + "건", "해제(취소) " + t.cancelled.toLocaleString("ko-KR") + "건 제외") +
+      kpi("12개월 거래", t.used.toLocaleString("ko-KR") + "건", cur.sample ? "꾸민 예시 숫자" : "해제(취소) " + t.cancelled.toLocaleString("ko-KR") + "건 제외") +
       kpi("시세 중간값", won(t.medianPrice), "단지별 대표면적 시세의 가운데 값") +
-      kpi("정비사업 사업장", c ? active + "곳" : (cur.cleanupErr ? "–" : "…"), c ? "진행 중 · 지번 일치 단지 " + matched + "곳" : (cur.cleanupErr ? "정보몽땅을 읽지 못했습니다" : "정보몽땅 읽는 중"));
+      kpi("정비사업 사업장", cur.sample ? "–" : c ? active + "곳" : (cur.cleanupErr ? "–" : "…"), cur.sample ? "예시 화면에서는 붙이지 않습니다" : c ? "진행 중 · 지번 일치 단지 " + matched + "곳" : (cur.cleanupErr ? "정보몽땅을 읽지 못했습니다" : "정보몽땅 읽는 중"));
   }
-  function kpi(label, value, small) { return '<div class="pr-kpi"><span>' + label + "</span><b>" + value + "</b><small>" + small + "</small></div>"; }
+  function kpi(label, value, small) { return '<div class="pr-kpi"><span>' + label + (cur.sample ? EX : "") + "</span><b>" + value + "</b><small>" + small + "</small></div>"; }
 
   function renderList() {
     var el = $("#pr-list"), more = $("#pr-more");
@@ -160,7 +184,7 @@
       var low = it.n < 3 ? ' <span class="pr-low">표본 ' + it.n + "건</span>" : "";
       return '<tr tabindex="0" data-id="' + esc(it.id) + '">' +
         '<td class="pr-rank">' + (i + 1) + "</td>" +
-        '<td class="pr-name"><b>' + esc(it.name || "(이름 없음)") + "</b><small>" + esc(it.dong) + " " + esc(it.jibun) + (it.year ? " · " + esc(it.year) + "년" : "") + "</small></td>" +
+        '<td class="pr-name"><b>' + esc(it.name || "(이름 없음)") + (cur.sample ? EX : "") + "</b><small>" + esc(it.dong) + " " + esc(it.jibun) + (it.year ? " · " + esc(it.year) + "년" : "") + "</small></td>" +
         '<td data-label="대표" data-m="row">' + it.area + "㎡</td>" +
         '<td class="pr-price">' + won(it.price) + low + "</td>" +
         '<td data-label="평당">' + won(it.ppp) + "</td>" +
@@ -179,7 +203,7 @@
   /* ---------- 불러오기 ---------- */
   function load() {
     var token = ++cur.token, gu = state.gu, type = state.type;
-    cur.trade = null; cur.rent = null; cur.cleanup = null; cur.stageIdx = null; cur.cleanupErr = false; state.shown = PAGE;
+    cur.trade = null; cur.rent = null; cur.cleanup = null; cur.stageIdx = null; cur.cleanupErr = false; cur.sample = false; state.shown = PAGE;
     renderSummary(); renderList();
     try { localStorage.setItem("st-price", JSON.stringify({ gu: gu, type: type })); } catch (e) {}
     var u = new URL(location.href); u.searchParams.set("gu", gu); u.searchParams.set("type", type); history.replaceState(null, "", u);
@@ -201,7 +225,13 @@
       }
     }).catch(function (err) {
       if (token !== cur.token) return;
-      var msg = err.code === "NO_KEY" ? "서울 열린데이터광장 인증키가 아직 설정되지 않았습니다(관리자: Vercel 환경 변수 SEOUL_API_KEY)." : "자료를 받지 못했습니다 — " + esc(err.message);
+      if (err.code === "NO_KEY") {
+        /* 서울시 자료에 아직 연결되지 않은 서버: 방문자에게 관리자용 말을 보여 주지 않고, 꾸민 예시로 화면을 보여 준다 */
+        cur.sample = true; cur.trade = sampleTrade(type); cur.rent = { lots: {} }; cur.cleanupErr = true;
+        setStatus('<div class="pr-sample" role="note"><span class="ms" aria-hidden="true">info</span><span><b>예시 화면입니다 — 실제 시세가 아닙니다.</b> 지금은 서울시 실거래 자료에 연결되어 있지 않아, 화면이 어떻게 보이는지 꾸민 숫자로 보여 드립니다. 단지 이름 · 가격 · 거래 건수는 모두 예시입니다.</span><a class="btn btn-sm btn-primary" href="' + PRICE_MAP + '" target="_blank" rel="noopener">실제 시세 지도 열기<span class="ms" aria-hidden="true">open_in_new</span></a></div>');
+        renderSummary(); renderList(); return;
+      }
+      var msg = "자료를 받지 못했습니다. 잠시 뒤 다시 시도해 주세요." + (err.message ? " (" + esc(err.message) + ")" : "");
       setStatus('<div class="pr-err"><span class="ms" aria-hidden="true">warning</span><span>' + msg + '</span><button class="btn btn-sm" type="button" id="pr-retry"><span class="ms" aria-hidden="true">refresh</span>다시 시도</button></div>');
     });
   }
@@ -231,8 +261,8 @@
     if (!it) return;
     lastRow = row;
     var s = stageOf(it), j = jeonseOf(it), guName = GU_NAME[state.gu];
-    var addr = "서울 " + guName + " " + it.dong + " " + it.jibun;
-    var html = '<div><h2 id="pr-sheet-title">' + esc(it.name || "(이름 없음)") + '</h2><p class="pr-sub">' + esc(addr) + (it.year ? " · " + esc(it.year) + "년 준공" : "") + " · " + esc(state.type) + "</p></div>";
+    var addr = cur.sample ? "꾸민 예시 자료 — 실제 단지 · 주소 · 거래가 아닙니다" : "서울 " + guName + " " + it.dong + " " + it.jibun;
+    var html = '<div><h2 id="pr-sheet-title">' + esc(it.name || "(이름 없음)") + (cur.sample ? EX : "") + '</h2><p class="pr-sub">' + esc(addr) + (it.year && !cur.sample ? " · " + esc(it.year) + "년 준공" : "") + " · " + esc(state.type) + "</p></div>";
     html += '<div class="pr-kpis">' +
       kpi("시세 · 대표 " + it.area + "㎡", won(it.price), "12개월 " + it.n + "건 중간값" + (it.n < 3 ? " · 표본 적음" : "")) +
       kpi("6개월 등락", chg(it.chg), "최근 6개월 " + it.nr + "건 · 그 전 " + it.np + "건") +
@@ -252,13 +282,14 @@
     html += '<div class="pr-box"><h3>최근 거래</h3><table class="pr-mini"><thead><tr><th>계약일</th><th>전용</th><th>층</th><th>금액</th></tr></thead><tbody>' +
       it.trades.map(function (t) { return "<tr><td>" + day(t.d) + (t.x ? ' <span class="pr-low">직거래</span>' : "") + "</td><td>" + t.a + "㎡</td><td>" + (t.f == null ? "–" : t.f) + "</td><td>" + won(t.p) + "</td></tr>"; }).join("") +
       "</tbody></table>" + (it.total > it.trades.length ? '<p class="pr-note">12개월 거래 ' + it.total + "건 중 최근 " + it.trades.length + "건</p>" : "") + "</div>";
-    html += '<div class="pr-links">' +
+    if (cur.sample) html += '<div class="pr-links"><a class="btn btn-sm btn-primary" target="_blank" rel="noopener" href="' + PRICE_MAP + '"><span class="ms" aria-hidden="true">open_in_new</span>실제 시세 지도 열기</a><a class="btn btn-sm" href="/consulting/"><span class="ms" aria-hidden="true">sms</span>상담 안내 보기</a></div>';
+    else html += '<div class="pr-links">' +
       '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://map.kakao.com/?q=' + encodeURIComponent(addr) + '"><span class="ms" aria-hidden="true">map</span>카카오맵</a>' +
       '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(addr) + '"><span class="ms" aria-hidden="true">location_on</span>네이버 지도</a>' +
       (s ? '<a class="btn btn-sm" target="_blank" rel="noopener" href="https://cleanup.seoul.go.kr/cleanup/bsnssttus/lscrMainIndx.do"><span class="ms" aria-hidden="true">open_in_new</span>정보몽땅</a>' : "") +
       '<a class="btn btn-sm btn-primary" href="/consulting/"><span class="ms" aria-hidden="true">sms</span>이 단지 상담하기</a>' +
       "</div>";
-    html += '<p class="pr-note">출처: 서울 열린데이터광장 부동산 실거래가 · 전월세가 정보(공공누리 제1유형)' + (s ? ", 정비사업 정보몽땅" : "") + ". 해제(취소)된 거래는 뺐습니다. 참고 자료이며 거래 전에는 등기부 · 대장 · 현장 확인이 필요합니다.</p>";
+    html += cur.sample ? '<p class="pr-note">이 화면의 이름 · 금액 · 날짜 · 건수는 모두 꾸민 예시입니다. 실제 자료가 연결되면 서울 열린데이터광장 실거래가 · 전월세가 정보로 바뀝니다.</p>' : '<p class="pr-note">출처: 서울 열린데이터광장 부동산 실거래가 · 전월세가 정보(공공누리 제1유형)' + (s ? ", 정비사업 정보몽땅" : "") + ". 해제(취소)된 거래는 뺐습니다. 참고 자료이며 거래 전에는 등기부 · 대장 · 현장 확인이 필요합니다.</p>";
     $("#pr-sheet-body").innerHTML = html;
     icons(sheet);
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");

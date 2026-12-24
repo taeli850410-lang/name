@@ -80,7 +80,7 @@ h4 { margin: 0; }
 .wire-stack { display: grid; gap: 12px; max-width: 880px; }
 .wire { padding: 22px 26px; display: grid; gap: 12px; }
 .wire-label { justify-self: start; }
-.wire h3 { font-size: calc(22px * var(--fs)); line-height: 1.45; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+.wire h3 { font-size: var(--t-xl); line-height: 1.45; font-weight: 700; letter-spacing: -0.025em; text-wrap: balance; }
 .wire p, .wire li { font-size: var(--t-md); line-height: 1.75; }
 .wire .cta-row { margin-top: 4px; }
 .fake-btn { pointer-events: none; }
@@ -112,7 +112,7 @@ h4 { margin: 0; }
 .phone-head { text-align: center; font-size: var(--t-xs); color: var(--faint); margin-bottom: 12px; }
 .bubble { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px 6px 6px 3px; padding: 14px 16px; font: 400 var(--t-sm)/1.7 var(--font); letter-spacing: -0.01em; white-space: pre-wrap; word-break: keep-all; color: var(--fg); }
 .copy-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
-.copy-status { font-size: var(--t-sm); color: var(--ok); font-weight: 600; }
+.copy-status { font-size: var(--t-sm); color: var(--ok); font-weight: 650; }
 
 /* 제작 패키지 */
 .pkg-table { min-width: 720px; }
@@ -131,3 +131,9 @@ h4 { margin: 0; }
 .guide-cta .edu-list li { grid-template-columns: minmax(0, 1fr); }
 
 @media (max-width: 900px) { .guide-hero .hero-copy { padding-top: 0; } }
+
+/* 휴대폰: 돌아가기 링크의 누르는 곳을 위아래로 넓힌다(모양은 그대로 · 2026-12-19) */
+@media (pointer: coarse) {
+  .back-link { position: relative; }
+  .back-link::after { content: ""; position: absolute; inset: -9px -4px; }
+}

@@ -94,7 +94,7 @@
     document.getElementById("result-text").value = lines.join("\n");
     if (reason) {
       var msg = document.getElementById("fallback-msg");
-      if (msg && reason === "network") msg.firstChild.textContent = "인터넷 연결이 불안정해 보내지 못했습니다. 아래 내용을 복사해 공식 상담 채널(";
+      if (msg && reason === "network") msg.firstChild.textContent = "인터넷 연결이 불안정해 보내지 못했습니다. 적으신 내용은 아래에 정리해 두었습니다. 복사해 두고 잠시 뒤 다시 보내 주세요. 다른 연락 채널: ";
     }
     panel.hidden = false;
     document.getElementById("copy-status").textContent = "";

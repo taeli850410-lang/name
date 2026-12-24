@@ -54,6 +54,7 @@
   /* 글자 */
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   /* 2026-12 고연령 가독성: 본문 계열 +20% (15→18px). 제목은 화면 폭에 맞춰 +15~20% */
+  --t-micro: calc(13px * var(--fs));  /* 가장 작은 글씨: 꼬리표 안 · 하단 탭 · 그래프 눈금 */
   --t-tag: calc(14px * var(--fs));
   --t-xs: calc(15px * var(--fs));
   --t-sm: calc(16px * var(--fs));
@@ -144,6 +145,8 @@ body {
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+b, strong { font-weight: 700; }  /* 굵기 사다리: 400 · 650 · 700 · 800 (DESIGN §3) */
+:is(h1, h2) :is(b, strong) { font-weight: inherit; }
 ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
 .container { max-width: calc(var(--wrap) + var(--side) * 2); margin-inline: auto; padding-inline: var(--side); }
@@ -167,7 +170,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- 4. 글자 ---------- */
 .h-xl { font-size: var(--t-hero); line-height: 1.22; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
-.h-lg { font-size: var(--t-2xl); line-height: 1.32; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+.h-lg { font-size: var(--t-2xl); line-height: 1.32; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; }
 .h-md { font-size: var(--t-xl); line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
 .h-sm { font-size: var(--t-lg); line-height: 1.45; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
 .body-lg { font-size: var(--t-body-lg); line-height: 1.7; }
@@ -213,19 +216,21 @@ mark.flag { background: var(--c-warn-bg); color: var(--warn); border-radius: 3px
 :root[data-theme="dark"] .sdot { color: #010100; }
 
 /* ---------- 6. 버튼 ---------- */
+/* 버튼 테두리: 모두 0.7px. 색 면 버튼은 제 색보다 10% 어둡게(--bd-k), 흰 면 · 바탕색 면 버튼은 --line 계열 그대로 */
+:root { --bd-k: 90%; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 18px;
-  border-radius: 4px; border: 1px solid var(--line-2); background: var(--panel); color: var(--fg);
+  border-radius: 4px; border: .7px solid var(--line-2); background: var(--panel); color: var(--fg);
   font-size: var(--t-sm); line-height: 1.4; font-weight: 650; letter-spacing: -0.01em; text-decoration: none; cursor: pointer;
   transition: background-color .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease), box-shadow .18s var(--ease), filter .18s var(--ease);
 }
 .btn:hover { border-color: var(--accent); }
 .btn .ms { font-size: 19px; }
-.btn-primary, .btn.primary { background: var(--accent); color: var(--accent-fg); border: .7px solid color-mix(in srgb, var(--accent) 95%, #000); }
-.btn-primary:hover, .btn.primary:hover { filter: brightness(1.08); border-color: color-mix(in srgb, var(--accent) 95%, #000); }
+.btn-primary, .btn.primary { background: var(--accent); color: var(--accent-fg); border: .7px solid color-mix(in srgb, var(--accent) var(--bd-k), #000); }
+.btn-primary:hover, .btn.primary:hover { filter: brightness(1.08); border-color: color-mix(in srgb, var(--accent) var(--bd-k), #000); }
 .btn-secondary { background: var(--panel); color: var(--fg); }
-.btn-accent, .btn.point { background: var(--point); color: var(--point-fg); border: .7px solid color-mix(in srgb, var(--point) 95%, #000); }
-.btn-accent:hover, .btn.point:hover { filter: brightness(1.04); border-color: color-mix(in srgb, var(--point) 95%, #000); }
+.btn-accent, .btn.point { background: var(--point); color: var(--point-fg); border: .7px solid color-mix(in srgb, var(--point) var(--bd-k), #000); }
+.btn-accent:hover, .btn.point:hover { filter: brightness(1.04); border-color: color-mix(in srgb, var(--point) var(--bd-k), #000); }
 .btn.ghost { background: transparent; border-color: var(--line-2); }
 .btn.ghost .ms { color: var(--accent); }
 .btn-block { width: 100%; }
@@ -233,7 +238,7 @@ mark.flag { background: var(--c-warn-bg); color: var(--warn); border-radius: 3px
 .btn.lg { min-height: 56px; padding: 12px 24px; border-radius: 4px; font-size: var(--t-md); }
 .ibtn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 4px;
-  border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer;
+  border: .7px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer;
   transition: color .18s var(--ease), border-color .18s var(--ease);
 }
 .ibtn:hover { color: var(--accent); border-color: var(--line-2); }
@@ -278,10 +283,10 @@ mark.flag { background: var(--c-warn-bg); color: var(--warn); border-radius: 3px
 .brand-mark { grid-row: 1 / span 2; align-self: center; display: block; width: 40px; height: 40px; color: var(--accent); }
 .brand-mark .dot { fill: var(--point); }
 .brand-name, .brand-en { grid-column: 2; }
-.brand-name { font-size: var(--t-lg); font-weight: 750; letter-spacing: -0.025em; white-space: nowrap; }
-.brand-en { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--faint); white-space: nowrap; text-transform: uppercase; margin-top: 2px; }
+.brand-name { font-size: var(--t-lg); font-weight: 800; letter-spacing: -0.025em; white-space: nowrap; }
+.brand-en { font-size: 12px; font-weight: 650; letter-spacing: .1em; color: var(--faint); white-space: nowrap; text-transform: uppercase; margin-top: 2px; }
 .nav { display: flex; gap: 2px; margin-left: auto; }
-.nav a { padding: 8px 10px; border-radius: 4px; font-size: var(--t-sm); font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .18s var(--ease), background-color .18s var(--ease); }
+.nav a { padding: 8px 10px; border-radius: 4px; font-size: var(--t-sm); font-weight: 650; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color .18s var(--ease), background-color .18s var(--ease); }
 .nav a:hover { color: var(--fg); background: var(--accent-wash); }
 .nav a[aria-current="true"] { color: var(--accent); }
 .header-tools { display: flex; align-items: center; gap: 8px; flex: none; }
@@ -315,7 +320,7 @@ mark.flag { background: var(--c-warn-bg); color: var(--warn); border-radius: 3px
 }
 .btn.glass-accent {
   background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 92%, transparent), color-mix(in srgb, var(--accent) 84%, transparent));
-  color: var(--accent-fg); border: .7px solid color-mix(in srgb, var(--accent) 95%, #000);
+  color: var(--accent-fg); border: .7px solid color-mix(in srgb, var(--accent) var(--bd-k), #000);
   backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
 }
 .btn.glass-btn {
@@ -329,7 +334,7 @@ mark.flag { background: var(--c-warn-bg); color: var(--warn); border-radius: 3px
 .site-footer { padding-block: 24px 40px; }
 .footer-panel { padding: 32px var(--pad); }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) minmax(0, 1fr); gap: 36px; }
-.footer-grid h3 { font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; color: var(--faint); margin-bottom: 12px; text-transform: uppercase; }
+.footer-grid h3 { font-size: var(--t-sm); font-weight: 700; letter-spacing: .06em; color: var(--faint); margin-bottom: 12px; text-transform: uppercase; }
 .company-info { display: grid; gap: 6px; font-size: var(--t-sm); color: var(--muted); margin-top: 16px; }
 .company-info div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 8px; }
 .company-info dt { color: var(--faint); }
@@ -394,9 +399,24 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
   .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer-links { gap: 0; }
 }
-@media (max-width: 640px) { .data-table.stack td:first-child small { font-weight: 500; margin-top: 2px; } }
+@media (max-width: 640px) { .data-table.stack td:first-child small { font-weight: 400; margin-top: 2px; } }
 
 /* 움직임 정리 (2026-12-06, DESIGN.md 11절): 누름 피드백 · 탭 번쩍임 없애기 */
 .btn { transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .16s var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .btn:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+
+/* 휴대폰: 로고 링크의 누르는 곳을 위아래로 넓힌다(모양은 그대로 · 2026-12-19) */
+@media (pointer: coarse) {
+  .brand { position: relative; }
+  .brand::after { content: ""; position: absolute; inset: -6px 0; }
+}
+
+/* 오픈 점검(2026-12-19): 바닥글의 안내 문서 링크, 동의 문구 안의 링크 */
+.footer-policy a { color: inherit; text-underline-offset: 3px; }
+.footer-policy a:hover { color: var(--fg); }
+.consent a { color: inherit; text-underline-offset: 3px; }
+@media (pointer: coarse) {
+  .footer-policy { display: block; margin-top: 4px; }
+  .footer-policy a { display: inline-block; padding: 12px 6px; margin: 0 -2px; }
+}

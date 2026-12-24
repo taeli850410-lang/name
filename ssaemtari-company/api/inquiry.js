@@ -1,10 +1,10 @@
 // 플랫폼 신청서 접수 — Vercel 서버리스 함수 (POST /api/inquiry)
 //
-// 매물 등록 · 매물 문의 · 제작 견적 · 제휴 문의 · 도구 요청 · 퀴즈 출시 알림 · 단체 교육을 한 곳에서 받는다.
+// 매물 등록 · 매물 문의 · 제작 견적 · 제작 주문 요청 · 제휴 문의 · 도구 요청 · 퀴즈 출시 알림 · 단체 교육을 한 곳에서 받는다.
 // 받을 곳은 기존 상담 접수(/api/consult)와 같은 환경 변수를 쓴다. 둘 다 넣으면 둘 다 보낸다.
 //   1) 메일(Resend):  RESEND_API_KEY, CONSULT_TO_EMAIL, (선택) CONSULT_FROM_EMAIL
 //   2) 웹훅:          CONSULT_WEBHOOK_URL, (선택) CONSULT_WEBHOOK_FORMAT = slack | discord | json(기본)
-// 아무것도 없으면 503 을 돌려주고, 화면은 "기기에 저장(데모)" 으로 넘어간다.
+// 아무것도 없으면 503 을 돌려주고, 화면은 "아직 접수되지 않았습니다 · 내용 복사" 안내로 넘어간다(접수된 것처럼 보여 주지 않는다).
 
 const KINDS = {
   listing: "매물 등록",
@@ -14,16 +14,18 @@ const KINDS = {
   "quiz-notify": "재개발 퀴즈 출시 알림",
   "tool-request": "AI 도구 요청",
   "campus-group": "캠퍼스 단체 교육",
+  order: "제작 주문 요청",   // 장바구니: 온라인 결제 연결 전 — 요청만 받고 결제는 담당자가 연락해 안내한다
 };
 const LABELS = {
   type: "매물 유형", title: "매물 이름", detail: "매물 상세", deal: "거래 방식", region: "소재지", area: "면적(㎡)", floor: "층", built: "준공 연도",
   price: "희망가 · 보증금(만 원)", rent: "월세(만 원)", movein: "입주 가능일", feature: "특징", desc: "매물 설명",
   role: "접수자 구분", addon_ai: "AI 리포트", addon_mk: "홍보 상품", name: "성함", phone: "연락처",
   office: "사무소", seats: "사용 인원", org: "기관", people: "인원", need: "필요한 것", message: "내용",
+  items: "주문 내용", amount: "주문 금액(화면 표시가)", pay: "희망 결제 수단", email: "이메일",
 };
 const MAX = 2000;
 const MAX_OF = { detail: 4000, desc: 4000 };
-const REQUIRED = { listing: ["type", "region", "name", "phone"], "listing-ask": ["name", "phone"], "marketing-quote": ["name", "phone"], office: ["office", "name", "phone"], "tool-request": ["phone", "message"], "campus-group": ["org", "phone"], "quiz-notify": ["phone"] };
+const REQUIRED = { listing: ["type", "region", "name", "phone"], "listing-ask": ["name", "phone"], "marketing-quote": ["name", "phone"], office: ["office", "name", "phone"], "tool-request": ["phone", "message"], "campus-group": ["org", "phone"], "quiz-notify": ["phone"], order: ["name", "phone", "items"] };
 
 const hits = new Map();
 function limited(ip) {

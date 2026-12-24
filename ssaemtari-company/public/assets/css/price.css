@@ -10,7 +10,7 @@
 :root[data-theme="light"] .pr-app { --down: #1F5FBF; }
 
 /* ---------- 조건 ---------- */
-.pr-controls { padding: 18px; display: grid; gap: 16px; background: var(--panel); }
+.pr-controls { padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; background: var(--panel); }
 .pr-field { display: grid; gap: 8px; }
 .pr-gu { display: flex; flex-wrap: wrap; gap: 6px; }
 .pr-chip {
@@ -25,7 +25,7 @@
 .pr-types { display: inline-flex; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; }
 .pr-types .pr-chip { border: 0; border-radius: 0; min-height: 44px; padding: 0 16px; font-size: var(--t-sm); }
 .pr-types .pr-chip + .pr-chip { border-left: 1px solid var(--line-2); }
-.pr-search { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--bg); }
+.pr-search { flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--bg); }
 .pr-search .ms { width: 18px; height: 18px; color: var(--faint); }
 .pr-search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: var(--t-sm); outline: none; }
 .pr-select select { min-height: 44px; padding: 0 36px 0 12px; border-radius: 4px; border: 1px solid var(--line-2); background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23A89F8C' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center / 16px; font: inherit; font-size: var(--t-sm); color: var(--fg); appearance: none; cursor: pointer; }
@@ -61,7 +61,7 @@
 .pr-table tbody tr:hover, .pr-table tbody tr:focus-visible { background: var(--accent-wash); outline: none; }
 .pr-rank { color: var(--faint); font-size: var(--t-xs); width: 44px; }
 .pr-name { white-space: normal !important; min-width: 200px; }
-.pr-name b { font-weight: 750; display: block; }
+.pr-name b { font-weight: 700; display: block; }
 .pr-name small { color: var(--faint); font-size: var(--t-tag); }
 .pr-price { font-weight: 800; color: var(--accent); font-size: var(--t-md) !important; }
 .pr-up { color: var(--up); font-weight: 700; }
@@ -112,7 +112,7 @@
 .pr-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .pr-kpis .pr-kpi b { font-size: var(--t-lg); }
 .pr-box { border: 1px solid var(--line); border-radius: 6px; padding: 14px; display: grid; gap: 10px; }
-.pr-box h3 { font-size: var(--t-sm); font-weight: 750; }
+.pr-box h3 { font-size: var(--t-sm); font-weight: 700; }
 .pr-box p { font-size: var(--t-xs); color: var(--muted); }
 .pr-mini { width: 100%; border-collapse: collapse; font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
 .pr-mini th { color: var(--faint); font-weight: 650; text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
@@ -121,7 +121,7 @@
 .pr-mini tr:last-child td { border-bottom: 0; }
 .pr-chart svg { width: 100%; height: auto; display: block; }
 .pr-chart .gl { stroke: var(--grid); }
-.pr-chart .ax { fill: var(--ctx); font-size: 11px; }
+.pr-chart .ax { fill: var(--ctx); font-size: var(--t-micro); }
 .pr-chart .ln { stroke: var(--accent); stroke-width: 2; fill: none; }
 .pr-chart .pt { fill: var(--accent); stroke: var(--panel); stroke-width: 2; }
 .pr-chart .bar { fill: var(--line-2); }
@@ -130,8 +130,23 @@
 .pr-note { font-size: var(--t-tag); color: var(--faint); line-height: 1.6; }
 
 @media (max-width: 720px) {
-  .pr-types { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+  .pr-types { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
   .pr-types .pr-chip { padding: 0 4px; font-size: var(--t-xs); }
   .pr-select, .pr-select select { flex: 1 1 auto; width: 100%; }
   .pr-gu .pr-chip { padding: 0 10px; }
 }
+
+/* 휴대폰: 구 이름 칩을 누르는 곳을 위아래로 조금 넓힌다(모양은 그대로 · 2026-12-19) */
+@media (pointer: coarse) {
+  .pr-gu .pr-chip { position: relative; }
+  .pr-gu .pr-chip::after { content: ""; position: absolute; inset: -3px 0; }
+}
+
+/* 예시 화면 안내(서울시 자료에 연결되지 않았을 때) — 지우지 말 것 */
+.pr-status .pr-sample { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px 16px; border-radius: 6px; border: .7px solid var(--line-2); border-left: 3px solid var(--point); background: var(--soft); color: var(--muted); font-size: var(--t-xs); line-height: 1.6; }
+.pr-status .pr-sample > span:nth-child(2) { flex: 1 1 320px; }
+.pr-status .pr-sample b { color: var(--fg); font-weight: 700; }
+.pr-status .pr-sample .ms { color: var(--point); flex: none; }
+.pr-status .pr-sample .btn .ms { color: inherit; }
+.pr-kpi span.ex-tag, .pr-name .ex-tag, #pr-sheet-title .ex-tag { color: var(--point-fg); font-size: var(--t-micro); font-weight: 700; }
+#pr-sheet-title .ex-tag { vertical-align: 5px; }

@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  /* 카카오톡 오픈채팅방 주소. 비어 있으면 "준비 중"으로 보인다. 예: "https://open.kakao.com/o/..." */
+  /* 카카오톡 오픈채팅방 주소. 비어 있으면 이야기방 카드를 감춘다. 예: "https://open.kakao.com/o/..." */
   var CHAT_URL = "";
 
   var WHO = { b: "사는 분", s: "파는 분", t: "세 얻는 분", l: "세 놓는 분", a: "중개사" };
@@ -175,7 +175,9 @@
     list.addEventListener("change", function (e) { toggle(e.target); var id = e.target.id; draw(true); document.getElementById(id).focus(); });
     addEventListener("pageshow", function (e) { if (e.persisted) { S = load(); draw(false); } });
     draw(false);
-    if (CHAT_URL) { var c = $("[data-chat]", root); c.outerHTML = '<a class="btn btn-ghost-w" href="' + CHAT_URL + '" target="_blank" rel="noopener">이야기방 들어가기</a>'; }
+    var c = $("[data-chat]", root);
+    if (c && CHAT_URL) c.outerHTML = '<a class="btn btn-ghost-w" href="' + CHAT_URL + '" target="_blank" rel="noopener">이야기방 들어가기</a>';
+    else if (c) { var card = c.closest(".tg-card"); if (card) card.hidden = true; }   // 주소가 없으면 눌러도 안 되는 「준비 중」 카드를 보이지 않는다
   }
 
   /* ---------- /checklist: 모든 단계 ---------- */

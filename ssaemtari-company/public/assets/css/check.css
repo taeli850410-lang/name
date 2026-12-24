@@ -1,0 +1,190 @@
+/* AI 사전 점검 (/consulting/check/) — 단계별 상담 화면 (사장님 요청 2026-12-19)
+   바탕 규칙은 site.css, 여기는 이 화면만의 모양: 머리말 · 단계 막대 · 묻고 답하는 줄 · 정리 카드(AI 답변 · 더 물어보기) · 옆 메모.
+   색 · 글자 크기는 site.css 변수만 쓴다. 버튼 테두리는 0.7px(DESIGN.md 5번 표). 움직임은 check.js 가 붙이는 .ck-in 하나 */
+
+/* ---------- 1. 머리말 ---------- */
+.ck-hero { padding-block: 44px 28px; }
+.ck-hero .container { display: grid; gap: 14px; justify-items: start; }
+.ck-hero h1 { font-size: var(--t-2xl); line-height: 1.3; font-weight: 800; letter-spacing: -0.025em; }
+.ck-hero p { color: var(--muted); max-width: 58ch; }
+.ck-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ck-facts li { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 4px; background: var(--soft); border: 1px solid var(--line); font-size: var(--t-tag); font-weight: 650; color: var(--muted); }
+.ck-facts .ms { font-size: 18px; color: var(--accent); }
+
+/* ---------- 2. 단계 막대: 머리줄 바로 아래에 붙는다 ---------- */
+.ck-bar { position: sticky; top: var(--ck-top, 70px); z-index: 20; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-block: 1px solid var(--line); }
+.ck-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 760px; }
+.ck-steps li { position: relative; display: grid; }
+.ck-steps li + li::before { content: ""; position: absolute; top: 25px; right: calc(50% + 20px); left: calc(-50% + 20px); height: 1px; background: var(--line-2); }
+.ck-steps li[data-state="done"] + li::before { background: var(--accent); }
+.ck-step { display: grid; justify-items: center; gap: 5px; min-height: 68px; padding: 11px 2px 9px; background: none; border: 0; color: var(--faint); font: inherit; font-size: var(--t-tag); font-weight: 650; text-align: center; }
+button.ck-step { cursor: pointer; }
+.ck-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; border: 1px solid var(--line-2); background: var(--panel); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; transition: background-color .18s var(--ease), border-color .18s var(--ease), color .18s var(--ease); }
+.ck-n .ms { font-size: 18px; }
+li[data-state="now"] .ck-step { color: var(--fg); }
+li[data-state="now"] .ck-n { background: var(--accent); border-color: color-mix(in srgb, var(--accent) 90%, #000); color: var(--accent-fg); }
+li[data-state="done"] .ck-step { color: var(--muted); }
+li[data-state="done"] .ck-n { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+button.ck-step:hover .ck-n { background: var(--accent-wash); }
+button.ck-step:hover .ck-l { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 3. 본문 틀: 왼쪽 묻고 답하기, 오른쪽 메모(PC) ---------- */
+.ck-body { padding-block: 28px 80px; }
+.ck-grid { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 320px); gap: 40px; align-items: start; justify-content: space-between; }
+.ck-talk { display: grid; gap: 14px; min-height: 52vh; align-content: start; }
+
+/* 묻는 쪽 */
+.ck-bot { display: grid; gap: 10px; justify-items: start; padding: 18px 20px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); max-width: 640px; }
+.ck-bot > p { font-size: var(--t-md); line-height: 1.65; }
+.ck-bot > p b { font-weight: 700; color: var(--accent); }
+.ck-bot > p.ck-sub { font-size: var(--t-sm); color: var(--muted); }
+.ck-bot:not(.ck-now) { background: transparent; border-color: transparent; padding-block: 4px; }
+.ck-bot:not(.ck-now) > p { font-size: var(--t-sm); color: var(--muted); }
+.ck-bot:not(.ck-now) > p b { color: var(--fg); }
+.ck-now { border-color: var(--line-2); box-shadow: var(--shadow); width: 100%; }
+.ck-done { max-width: none; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.ck-done > p { padding-inline: 2px; }
+
+/* 답한 쪽 */
+.ck-me { display: grid; justify-items: end; gap: 4px; }
+.ck-bubble { max-width: min(520px, 88%); padding: 11px 16px; border-radius: 6px 6px 2px 6px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); color: var(--fg); font-size: var(--t-sm); font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; }
+.ck-undo { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 8px; background: none; border: 0; border-radius: 4px; color: var(--muted); font: inherit; font-size: var(--t-tag); font-weight: 650; cursor: pointer; }
+.ck-undo .ms { font-size: 18px; color: var(--accent); }
+.ck-undo:hover { color: var(--fg); background: var(--accent-wash); }
+
+/* 고르는 버튼 */
+.ck-opts { display: grid; gap: 8px; width: 100%; }
+.ck-opts.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ck-opt { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 16px; border-radius: 4px; background: var(--bg); border: .7px solid var(--line-2); color: var(--fg); font: inherit; font-size: var(--t-sm); font-weight: 650; line-height: 1.45; text-align: left; cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .15s var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ck-opt:hover { border-color: var(--accent); background: var(--accent-wash); }
+.ck-opt:active { transform: scale(.985); }
+.ck-opt.is-skip { background: transparent; border-style: dashed; color: var(--muted); font-weight: 650; }
+.ck-opts.cols-2 .ck-opt.is-skip { grid-column: 1 / -1; }
+.ck-box { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; border: 1px solid var(--line-2); background: var(--panel); }
+.ck-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.ck-opt[aria-pressed="true"] .ck-box { background: var(--accent); border-color: var(--accent); }
+.ck-opt[aria-pressed="true"] .ck-box::after { content: ""; width: 10px; height: 6px; margin-top: -2px; border-left: 2px solid var(--accent-fg); border-bottom: 2px solid var(--accent-fg); transform: rotate(-45deg); }
+
+/* 적는 칸 */
+.ck-form { display: flex; gap: 8px; width: 100%; }
+.ck-form.is-col { flex-direction: column; align-items: stretch; margin-top: 6px; }
+.ck-form.is-col .btn { align-self: flex-start; min-width: 168px; }
+.ck-input { flex: 1; min-width: 0; min-height: 52px; padding: 12px 14px; border-radius: 4px; border: 1px solid var(--line-2); background: var(--bg); color: var(--fg); font: inherit; font-size: var(--t-sm); line-height: 1.5; }
+textarea.ck-input { min-height: 96px; resize: vertical; }
+.ck-input::placeholder { color: var(--faint); }
+.ck-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.ck-lab { font-size: var(--t-sm); font-weight: 650; }
+.ck-lab span { font-weight: 400; color: var(--faint); }
+.ck-err { font-size: var(--t-sm); color: var(--c-bad); }
+
+/* 다음 질문을 준비하는 짧은 틈 */
+.ck-wait { display: inline-flex; gap: 5px; padding: 14px 16px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); justify-self: start; }
+.ck-wait i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .35; animation: ck-dot .9s ease-in-out infinite; }
+.ck-wait i:nth-child(2) { animation-delay: .15s; }
+.ck-wait i:nth-child(3) { animation-delay: .3s; }
+@keyframes ck-dot { 40% { opacity: 1; transform: translateY(-3px); } }
+.ck-in { animation: ck-in .32s var(--ease) both; }
+@keyframes ck-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- 4. 정리 카드 ---------- */
+.ck-result { width: 100%; display: grid; gap: 0; border-radius: 6px; background: var(--panel); border: 1px solid var(--line-2); box-shadow: var(--shadow); overflow: hidden; }
+.ck-r-head { display: grid; gap: 4px; padding: 20px 22px 16px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--accent-wash), transparent); }
+.ck-r-k { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.ck-r-head h2 { font-size: var(--t-xl); line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+.ck-r-head h2:focus-visible { outline-offset: 4px; }
+.ck-dl { display: grid; gap: 0; }
+.ck-dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: var(--t-sm); line-height: 1.55; }
+.ck-dl > div:last-child { border-bottom: 0; }
+.ck-dl dt { color: var(--faint); font-weight: 650; }
+.ck-dl dd { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; font-weight: 650; overflow-wrap: anywhere; }
+.ck-dl dd > span { min-width: 0; }
+.ck-empty { color: var(--faint); font-weight: 400; }
+.ck-recap { padding: 6px 22px; }
+.ck-sec { display: grid; gap: 10px; padding: 18px 22px; border-top: 1px solid var(--line); }
+.ck-sec h3 { font-size: var(--t-sm); font-weight: 700; color: var(--muted); }
+.ck-list { display: grid; gap: 8px; font-size: var(--t-sm); line-height: 1.6; }
+.ck-list li { display: flex; align-items: flex-start; gap: 8px; }
+.ck-list .ms { flex: none; margin-top: 3px; font-size: 18px; color: var(--accent); }
+.ck-list li > span:nth-child(2) { min-width: 0; }
+.ck-list li.is-first { font-weight: 700; }
+.ck-list em { flex: none; margin-left: auto; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-style: normal; font-size: 12px; font-weight: 700; }
+.ck-svc { font-size: var(--t-lg); font-weight: 700; letter-spacing: -0.02em; }
+.ck-svc-why { font-size: var(--t-sm); line-height: 1.65; color: var(--muted); }
+.ck-note { font-size: var(--t-tag); line-height: 1.6; color: var(--faint); }
+.ck-note a { color: var(--accent); text-underline-offset: 3px; }
+.ck-acts { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 22px 4px; border-top: 1px solid var(--line); }
+.ck-acts .btn.lg { flex: 1 1 280px; }
+.ck-copy { min-height: 1.6em; padding: 0 22px; font-size: var(--t-tag); color: var(--accent); }
+.ck-result > .ck-note { padding: 0 22px 20px; }
+
+/* ---------- 4-1. AI 답변: 정리 카드 안의 한 칸. AI 가 꺼져 있으면(#check-app[data-ai="off"]) AI 버튼 · 안내를 감추고 「정리하기」만 보인다 ---------- */
+#check-app[data-ai="off"] .ck-ai-only, #check-app:not([data-ai="off"]) .ck-plain-only { display: none !important; }
+.ck-go { display: flex; flex-wrap: wrap; gap: 8px; }
+.ck-consent { display: flex; gap: 6px; max-width: 62ch; font-size: var(--t-tag); line-height: 1.6; color: var(--muted); }
+.ck-consent .ms { flex: none; margin-top: 2px; font-size: 16px; color: var(--accent); }
+/* 처리방침 링크: 줄 높이는 그대로 두고 누르는 칸만 44px 로 넓힌다(음수 여백) */
+.ck-consent a { display: inline-flex; align-items: center; min-height: 44px; margin: -14px 0; vertical-align: middle; color: inherit; text-underline-offset: 3px; }
+.ck-ai { display: grid; gap: 10px; justify-items: start; padding: 18px 22px; border-top: 1px solid var(--line); background: var(--accent-wash); }
+.ck-ai > p { font-size: var(--t-sm); line-height: 1.7; }
+.ck-ai > .ck-ai-k { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-tag); font-weight: 700; line-height: 1.4; color: var(--accent); }
+.ck-ai-k .ms { font-size: 18px; }
+.ck-ai > .ck-ai-sum { font-size: var(--t-md); font-weight: 650; }
+.ck-ai.is-off, .ck-ai.is-err { background: transparent; }
+.ck-ai.is-off > p { color: var(--muted); }
+.ck-ai > .ck-consent { font-size: var(--t-tag); line-height: 1.6; }
+.ck-ai .ck-fix { margin: 0 0 0 -6px; min-height: 44px; }
+.ck-list.is-why li > span:nth-child(2) { display: grid; gap: 2px; }
+.ck-list.is-why b { font-weight: 700; }
+.ck-why { color: var(--muted); }
+.ck-ask h3 { display: flex; align-items: baseline; gap: 8px; }
+.ck-ask:focus-visible { outline-offset: -2px; }
+.ck-left { margin-left: auto; font-size: var(--t-tag); font-weight: 650; color: var(--faint); }
+.ck-qa { display: grid; gap: 8px; }
+.ck-q { justify-self: end; max-width: min(520px, 88%); padding: 9px 14px; border-radius: 6px 6px 2px 6px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent); font-size: var(--t-sm); font-weight: 650; line-height: 1.6; overflow-wrap: anywhere; }
+.ck-a { padding: 12px 14px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); font-size: var(--t-sm); line-height: 1.7; overflow-wrap: anywhere; }
+.ck-ask .ck-form { margin-top: 0; }
+
+/* ---------- 5. 옆 메모(PC) ---------- */
+.ck-memo { position: sticky; top: calc(var(--ck-top, 70px) + var(--ck-barh, 70px) + 20px); display: grid; gap: 10px; padding: 18px 20px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); }
+.ck-memo-k { display: flex; align-items: center; gap: 8px; font-size: var(--t-sm); font-weight: 700; }
+.ck-memo-k .ms { font-size: 20px; color: var(--accent); }
+.ck-memo-p { margin-left: auto; font-size: var(--t-tag); font-weight: 650; color: var(--faint); font-variant-numeric: tabular-nums; }
+.ck-memo .ck-dl > div { grid-template-columns: 84px minmax(0, 1fr); padding: 8px 0; font-size: var(--t-tag); }
+.ck-fix { flex: none; margin: -6px -6px -6px 0; min-height: 32px; padding: 4px 6px; background: none; border: 0; border-radius: 4px; color: var(--accent); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.ck-fix:hover { background: var(--accent-wash); text-decoration: underline; text-underline-offset: 3px; }
+.ck-memo .ck-note { display: flex; gap: 6px; }
+.ck-memo .ck-note .ms { flex: none; font-size: 16px; margin-top: 2px; color: var(--accent); }
+
+/* 스크립트가 꺼진 브라우저 */
+.ck-noscript { padding-block: 8px 72px; }
+
+/* ---------- 6. 화면 폭 ---------- */
+@media (max-width: 1040px) {
+  .ck-grid { grid-template-columns: minmax(0, 720px); justify-content: start; }
+  .ck-memo { display: none; }   /* 좁은 화면에서는 단계 막대와 「방금 답 고치기」로 고친다 */
+}
+@media (max-width: 720px) {
+  .ck-hero { padding-block: 28px 20px; }
+  .ck-body { padding-block: 20px 64px; }
+  .ck-steps { max-width: none; }
+  .ck-step { min-height: 62px; padding-top: 9px; font-size: 13px; }
+  .ck-steps li + li::before { top: 23px; }
+  .ck-bot { padding: 16px; }
+  .ck-bot > p { font-size: var(--t-sm); }
+  .ck-now > p:not(.ck-sub) { font-size: var(--t-md); }
+  .ck-opts.cols-2 { grid-template-columns: minmax(0, 1fr); }
+  .ck-form:not(.is-col) { flex-wrap: wrap; }
+  .ck-form:not(.is-col) .btn { flex: 1 1 100%; }
+  .ck-form .btn { min-height: 52px; }
+  .ck-form.is-col .btn { align-self: stretch; }
+  .ck-r-head, .ck-sec, .ck-acts, .ck-ai { padding-inline: 16px; }
+  .ck-go .btn, .ck-ai > .btn { flex: 1 1 100%; width: 100%; }
+  .ck-recap { padding-inline: 16px; }
+  .ck-copy, .ck-result > .ck-note { padding-inline: 16px; }
+  .ck-acts .btn { flex: 1 1 100%; }
+  .ck-dl > div { grid-template-columns: 84px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-in, .ck-wait i { animation: none; }
+  .ck-opt { transition: none; }
+}
