@@ -677,8 +677,8 @@ function parseMoney(s) {
     }
   };
 
-  /* 부동산 실무도구 화면 주소 (밸류AI캠퍼스 운영 주소). 캠퍼스 주소가 바뀌면 여기와 ai/index.html 의 두 링크를 함께 고친다 */
-  var REALTY_URL = "https://value-ai-campus.vercel.app/tools/realty";
+  /* 부동산 실무도구 화면 주소 — 이 사이트의 /tools/ (2026-12-24: 캠퍼스 주소가 404 라 홈페이지 안으로 옮김) */
+  var REALTY_URL = "/tools/";
 
   PAGES.ai = function () {   // /ai · /ai/sites/ 가 함께 쓴다: 페이지에 있는 부분만 그린다
     /* 부동산 실무도구 — 목록은 tools-catalog.js (realty-tools 의 도구 표). 도구는 밸류AI캠퍼스 안 실무도구 화면에서 열린다

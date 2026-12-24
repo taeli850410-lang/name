@@ -12,6 +12,15 @@
     },
     "api/precheck.js": {
       "maxDuration": 60
+    },
+    "api/tool.js": {
+      "maxDuration": 60
+    },
+    "api/ai.js": {
+      "maxDuration": 300
+    },
+    "api/health.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -60,6 +69,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/tools/icons/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/tools/(js|css)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
         }
       ]
     }

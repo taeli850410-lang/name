@@ -1,0 +1,56 @@
+/* 새 도구 공통 부품 */
+.kx-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:14px;border:1px dashed var(--line-2);border-radius:10px;background:var(--bg);color:var(--muted);font-size:15.5px;text-align:center;cursor:pointer;transition:border-color .16s var(--ease),background-color .16s var(--ease)}
+.kx-drop.on,.kx-drop:hover{border-color:var(--accent);background:var(--accent-weak)}
+.kx-check{display:flex;gap:9px;align-items:flex-start;font-size:15.5px;line-height:1.5;cursor:pointer;min-height:28px}
+.kx-check input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--accent)}
+.kx-fold{border-top:1px solid var(--tbl-line)}
+.kx-fold>summary{padding:11px 0;font-weight:620;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.kx-fold>summary::-webkit-details-marker{display:none}
+.kx-fold>summary::after{content:"+";color:var(--faint);font-weight:560}
+.kx-fold[open]>summary::after{content:"−"}
+.kx-fold-b{padding:0 0 14px;font-size:15.5px;color:var(--muted)}
+.kx-bg{position:fixed;inset:0;z-index:80;background:rgba(20,18,15,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.kx-box{max-width:min(720px,100%);max-height:100%;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.kx-box img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+/* 만든 문서 · 그림 미리보기 틀 */
+.kx-sheet{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;justify-content:center;overflow:auto}
+.kx-sheet canvas,.kx-sheet img{max-width:100%;height:auto;display:block;background:var(--paper);box-shadow:var(--paper-shadow)}
+.kx-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kx-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.kx-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.kx-check{min-height:44px;align-items:center}.kx-check input{margin:0}}
+
+/* ---------- 자료 연결 (js/link.js) ---------- */
+a.btn{text-decoration:none}
+.kx-box.card{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}
+a.conn{text-decoration:none;min-height:44px;padding:0 4px;border-radius:6px}
+a.conn:hover span{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.lk-cols{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.lk-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+#app>.lk-cols,#app>.panel{margin-top:16px}
+.lk-box{width:min(720px,100%);padding:20px}
+.lk-box h2{font-size:20px}
+.lk-steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15.5px}
+.lk-steps b{color:var(--fg)}
+.lk-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));align-items:end}
+.lk-grid .inp:not(textarea){height:44px}
+.lk-log{display:flex;flex-direction:column}
+.lk-line{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--tbl-line);font-size:15.5px;min-width:0}
+.lk-line>span:last-child{min-width:0;overflow-wrap:anywhere}
+.lk-line .tag{flex:none}
+.lk-key{display:grid;gap:8px;align-items:end;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.lk-key{grid-template-columns:minmax(0,1fr) auto}}
+.local-bar{background:color-mix(in srgb,var(--accent) 12%,var(--panel));border-bottom-color:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--fg)}
+.local-bar .demo-tag{background:var(--accent);color:var(--accent-fg)}
+.local-bar .btn{color:var(--accent)}
+
+/* ---------- 쓰던 AI 로 이어서 하기 (askClaude → aiPaste) ---------- */
+.ai.off.paste{display:block}
+.ai.off.paste .ai-why{margin:0 0 12px}
+.ai-steps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:16px}
+.ai-steps li::marker{font-weight:680;color:var(--accent)}
+.ai-steps .chips{margin-top:8px;align-items:center}
+.ai-steps textarea,.ai-steps .hint{margin-top:8px}
+.ai-q summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--muted)}
+.ai-q[open]{flex:1 1 100%}
+.ai-q pre{margin:0;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:6px;background:var(--soft);font:inherit;font-size:14px}
+.ai-alt{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);align-items:center}

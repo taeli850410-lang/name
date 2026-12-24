@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><script>(function(){var d="/tools/",w="/tools/status",ok=true;try{ok=new URL(".",location.href).pathname===d;}catch(e){}if(ok)return;try{var k="gate.fix",n=Date.now(),v=(sessionStorage.getItem(k)||"").split("|");if(v[0]===w&&n-(+v[1])<5000)return;sessionStorage.setItem(k,w+"|"+n);}catch(e){}location.replace(w+location.search+location.hash);})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연결 상태 · 부동산 실무도구</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* 배치: 머리줄(도구함으로 · 제목) → 요약 → 넣어 둔 키 → 실제로 불러 보기 → 다른 Vercel 로 옮길 때. 한 단, 최대 760px */
+:root{
+  --bg:#F8F6F1;--panel:#FFFEFB;--soft:#F2EEE7;--line:#E5DFD4;--line-2:#D4CCBE;
+  --fg:#1A1714;--muted:#4A453E;--faint:#6E685F;
+  --accent:#8F6B24;--accent-fg:#FFFFFF;
+  --ok:#16754F;--ok-bg:#E3F2EB;--warn:#8E5F06;--warn-bg:#F7EDD6;--bad:#A8322A;--bad-bg:#F9E3E0;--na:#6E685F;--na-bg:#EFEBE3;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0B0A09;--panel:#141210;--soft:#1B1916;--line:#2B2722;--line-2:#3B352E;
+  --fg:#F4EFE6;--muted:#C4BDB1;--faint:#978F84;
+  --accent:#D3AC52;--accent-fg:#0B0A09;
+  --ok:#62C89E;--ok-bg:#132620;--warn:#E2C06E;--warn-bg:#2A2414;--bad:#EE8B80;--bad-bg:#2D1715;--na:#978F84;--na-bg:#1F1C19;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,p,ul,ol{margin:0}
+h1,h2{letter-spacing:-0.01em;text-wrap:balance}
+b,strong{font-weight:620}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+.bar{display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.bar h1{font-size:19px;font-weight:680}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 2px;font-size:15.5px;color:var(--muted);text-decoration:none;border-radius:6px}
+.back:hover{color:var(--fg)}
+.lead{color:var(--muted);margin-bottom:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;margin-bottom:16px}
+.card h2{font-size:17px;font-weight:680;margin-bottom:4px}
+.sub{font-size:14px;color:var(--faint);line-height:1.55}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px 18px;margin-top:12px}
+.fact b{display:block;font-size:14px;font-weight:560;color:var(--faint)}
+.fact span{font-size:17px;font-weight:620;font-variant-numeric:tabular-nums}
+.rows{list-style:none;padding:0;margin-top:10px}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0}
+.rows .nm{font-weight:620}
+.rows .dt{grid-column:1/-1;font-size:14px;color:var(--muted);line-height:1.55}
+.rows .how{grid-column:1/-1;font-size:14px;line-height:1.55;border-left:2px solid var(--line-2);padding-left:11px;margin-top:4px;color:var(--muted)}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:13px;font-weight:620;padding:2px 8px;border-radius:4px;white-space:nowrap;background:var(--na-bg);color:var(--na)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:8px;font-size:15.5px;font-weight:620;background:var(--accent);color:var(--accent-fg);border:1px solid color-mix(in srgb,var(--accent) 88%,#000)}
+.btn[disabled]{background:var(--soft);color:var(--faint);border-color:var(--line-2);cursor:default}
+.btn.ghost{background:var(--soft);color:var(--fg);border-color:var(--line-2);font-weight:560}
+.inp{flex:1 1 180px;min-width:0;min-height:44px;padding:8px 11px;background:var(--bg);border:1px solid var(--line-2);border-radius:6px;font-size:16px}
+#codeform{margin-top:14px}
+#codeform label{display:block;font-weight:620;margin-bottom:6px}
+#msg{margin-top:12px;font-size:15.5px;color:var(--muted);min-height:1.5em}
+#msg.bad{color:var(--bad)}
+.note{margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--muted);border-left:2px solid var(--line-2);padding-left:11px}
+.note.bad{color:var(--bad);border-left-color:var(--bad)}
+.note a{color:inherit;text-underline-offset:3px}
+details.card{padding:0}
+details.card summary{min-height:52px;padding:14px 18px;font-weight:620;cursor:pointer;list-style-position:inside}
+details.card ol{padding:0 18px 18px 40px;color:var(--muted);font-size:15.5px}
+details.card li{margin-top:8px}
+@media (prefers-reduced-motion:no-preference){.btn{transition:background-color .16s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar"><a class="back" href="./">← 도구함</a><h1>연결 상태</h1></header>
+  <p class="lead">이 사이트에 키가 들어 있는지, 공공 자료 서버가 실제로 답하는지 확인합니다. 키 값은 어디에도 나오지 않습니다.</p>
+
+  <section class="card" aria-labelledby="h-sum">
+    <h2 id="h-sum">이 사이트</h2>
+    <p class="sub" id="sum-note">확인하는 중이에요.</p>
+    <div class="facts" id="facts" hidden></div>
+    <p class="note bad" id="region" role="alert" hidden></p>
+    <p class="note" id="alt" hidden>키를 넣기 전에도 쓸 수 있어요. 국토교통부에서 받은 실거래 파일을 넣거나, 열람한 장부를 적거나, 쓰는 사람이 자기 키를 연결하면 됩니다. <a href="./#connect">자료 연결 열기</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-keys" id="sec-keys" hidden>
+    <h2 id="h-keys">넣어 둔 키</h2>
+    <p class="sub">Vercel → 프로젝트 → Settings → Environment Variables 에 넣은 이름을 기준으로 봅니다. 넣거나 바꾼 뒤에는 다시 배포(Redeploy)해야 반영됩니다.</p>
+    <ul class="rows" id="keys"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-probe" id="sec-probe" hidden>
+    <h2 id="h-probe">실제로 불러 보기</h2>
+    <p class="sub">실거래 여덟 가지 · 건축물대장 · 브이월드를 한 번씩 불러 봅니다. 20~40초쯤 걸립니다. AI 는 요금이 드는 호출이라 키가 있는지만 봅니다.</p>
+    <div class="acts"><button class="btn" id="go" type="button">확인 시작</button></div>
+    <form id="codeform" hidden>
+      <label for="code">접속 암호</label>
+      <div class="acts" style="margin-top:0"><input class="inp" id="code" type="password" autocomplete="current-password" placeholder="접속 암호"><button class="btn" type="submit">확인</button></div>
+    </form>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <ul class="rows" id="checks"></ul>
+  </section>
+
+  <details class="card">
+    <summary>다른 Vercel 로 옮길 때</summary>
+    <ol>
+      <li>같은 폴더(또는 묶음 파일)를 새 Vercel 프로젝트에 올립니다. 코드에는 계정 · 주소가 적혀 있지 않아 고칠 것이 없습니다.</li>
+      <li>환경변수를 새 프로젝트에 다시 넣습니다. 값은 프로젝트마다 따로 저장되므로 따라오지 않습니다.</li>
+      <li>브이월드 인증키는 등록한 서비스 주소에서만 받아 줍니다. 새 주소로 인증키를 다시 받거나, <code>VWORLD_DOMAIN</code> 에 인증키에 등록한 주소를 넣습니다.</li>
+      <li>배포한 뒤 이 화면에서 「확인 시작」을 눌러 모두 통과하는지 봅니다.</li>
+    </ol>
+  </details>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function code(){try{return localStorage.getItem('retools.access')||'';}catch(e){return '';}}
+function setCode(v){try{if(v)localStorage.setItem('retools.access',v);else localStorage.removeItem('retools.access');}catch(e){}}
+function headers(){var c=code(),h={Accept:'application/json'};if(c)h['x-access-code']=encodeURIComponent(c);return h;}
+var ENV='Vercel → Settings → Environment Variables 에 ';
+var health=null;
+
+/* 문제마다 무엇을 하면 되는지. 서버가 준 설명(detail)은 그대로 두고, 할 일만 덧붙인다 */
+function howTo(c){
+  var vw=/브이월드/.test(c.name),ai=/^AI/.test(c.name);
+  if(c.code==='no_key')return ENV+(vw?'VWORLD_API_KEY':ai?'ANTHROPIC_API_KEY':'DATA_GO_KR_SERVICE_KEY')+' 를 넣고 다시 배포해 주세요.';
+  if(c.code==='upstream_key')return vw
+    ?'브이월드 인증키에 등록한 서비스 주소가 이 사이트 주소와 같은지 확인해 주세요. 다르면 VWORLD_DOMAIN 에 등록한 주소를 넣고 다시 배포합니다.'
+    :'공공데이터포털 → 마이페이지 → 활용신청 현황에서 이 자료가 「승인」인지 확인해 주세요. 자료마다 따로 신청해야 하고, 방금 신청했다면 반영까지 시간이 걸릴 수 있어요.';
+  if(c.code==='rate_limited')return '요청이 몰렸거나 하루 한도를 넘었어요. 조금 뒤 다시 확인해 주세요.';
+  if(c.code==='server_unavailable')return '공공 서버가 잠시 답하지 않았어요. 조금 뒤 다시 확인해 주세요. 계속되면 Vercel 함수 지역이 서울(icn1)인지 봐 주세요.';
+  if(c.code==='addr_not_found')return '브이월드가 시험 주소를 찾지 못했어요. 조금 뒤 다시 확인해 주세요.';
+  return '';
+}
+function row(name,tagText,tagCls,detail,how){
+  var li=el('li');li.append(el('span','nm',name),el('span','tag'+(tagCls?' '+tagCls:''),tagText));
+  if(detail)li.append(el('p','dt',detail));
+  if(how)li.append(el('p','how',how));
+  return li;
+}
+function fact(label,value){var d=el('div','fact');d.append(el('b',null,label),el('span',null,value));return d;}
+
+function showHealth(h){
+  health=h;
+  $('sum-note').textContent='서버 함수가 켜져 있어요. 아래에서 키와 연결을 확인해 주세요.';
+  var f=$('facts');f.textContent='';
+  f.append(fact('판(버전)',h.version||'알 수 없음'),fact('함수 지역',h.region||'내 컴퓨터'),fact('접속 암호',h.locked?'걸려 있음':'없음'),fact('AI',h.keys.ai?(h.aiOpen?'켜짐':'꺼짐'):'키 없음'));
+  f.hidden=false;
+  /* 서울 밖에서 도는 배포: 브이월드가 해외 요청을 막아 주소 조회가 통째로 안 된다 */
+  var far=h.region&&h.region!=='icn1',w=$('region');w.hidden=!far;
+  if(far)w.textContent='함수가 서울 밖('+h.region+')에서 돌고 있어요. 브이월드는 해외에서 오는 요청을 막아서 키를 넣어도 주소 조회가 안 됩니다. Vercel → Settings → Functions → Function Region 을 Seoul (icn1) 로 바꾸고 다시 배포해 주세요.';
+  $('alt').hidden=!!(h.keys.deals&&h.keys.land);
+  var k=$('keys');k.textContent='';
+  k.append(
+    row('실거래 · 건축물대장',h.keys.deals?'있음':'없음',h.keys.deals?'ok':'bad','DATA_GO_KR_SERVICE_KEY — 공공데이터포털 인증키',h.keys.deals?'':ENV+'넣고 다시 배포해 주세요.'),
+    row('주소 · 필지 · 장소',h.keys.land?'있음':'없음',h.keys.land?'ok':'bad','VWORLD_API_KEY — 브이월드 인증키. 주소로 묻는 실거래 · 건축물대장에도 쓰여요.',h.keys.land?'':ENV+'넣고 다시 배포해 주세요.'),
+    row('브이월드 등록 주소',h.vworldDomain?'정해 둠':'안 정함',h.vworldDomain?'ok':'','VWORLD_DOMAIN — 인증키에 등록한 서비스 주소',h.vworldDomain?'':'비워 두면 지금 접속한 주소를 씁니다. 미리보기 주소나 옮긴 주소에서도 되게 하려면 인증키에 등록한 주소를 넣어 두세요.'),
+    row('AI 분석 · 글 초안',h.keys.ai?'있음':'없음',h.keys.ai?'ok':'','ANTHROPIC_API_KEY — 쓴 만큼 요금이 나와요.',h.keys.ai?(h.aiOpen?'':'키는 있지만 꺼져 있어요. 접속 암호(ACCESS_CODE)를 정하면 켜집니다.'):'AI 를 쓰지 않으면 비워 두어도 됩니다.'),
+    row('접속 암호',h.locked?'걸려 있음':'없음',h.locked?'ok':'','ACCESS_CODE — 정하면 자료 · AI 를 이 암호로 잠급니다.',h.locked?'':'암호가 없으면 자료 조회는 누구나 쓸 수 있고, AI 는 꺼져 있어요.'));
+  $('sec-keys').hidden=false;$('sec-probe').hidden=false;
+}
+function noServer(text){$('sum-note').textContent=text;}
+
+function say(text,bad){var m=$('msg');m.textContent=text||'';m.className=bad?'bad':'';}
+function askCode(wrong){$('codeform').hidden=false;say(wrong?'접속 암호가 맞지 않아요. 다시 넣어 주세요.':'이 사이트는 암호로 잠겨 있어요. 접속 암호를 넣어 주세요.',wrong);$('code').focus();}
+
+var busy=false;
+function probe(){
+  if(busy)return;busy=true;
+  var go=$('go');go.disabled=true;go.textContent='확인하는 중…';say('공공 서버를 하나씩 불러 보고 있어요.');
+  $('checks').textContent='';
+  fetch('/api/health?probe=1',{headers:headers(),cache:'no-store'}).then(function(r){
+    return r.json().catch(function(){return null;}).then(function(j){return {status:r.status,j:j};});
+  }).then(function(o){
+    var er=o.j&&o.j.error;
+    if(er&&(er.code==='code_required'||er.code==='code_wrong')){askCode(er.code==='code_wrong');return;}
+    if(er){say(er.message||'확인하지 못했어요. 조금 뒤 다시 눌러 주세요.',true);return;}
+    if(!o.j||!o.j.checks){say('확인하지 못했어요. 조금 뒤 다시 눌러 주세요.',true);return;}
+    $('codeform').hidden=true;
+    var ul=$('checks'),bad=0;
+    o.j.checks.forEach(function(c){if(!c.ok)bad++;ul.append(row(c.name,c.ok?'통과':(c.code==='no_key'?'키 없음':'문제'),c.ok?'ok':'bad',c.detail||'',c.ok?'':howTo(c)));});
+    say(bad?('문제 '+bad+'건이 있어요. 아래 안내대로 고친 뒤 다시 확인해 주세요.'):'모두 통과했어요.',!!bad);
+  }).catch(function(){say('서버에 닿지 못했어요. 조금 뒤 다시 눌러 주세요.',true);
+  }).then(function(){busy=false;go.disabled=false;go.textContent='다시 확인';});
+}
+$('go').addEventListener('click',probe);
+$('codeform').addEventListener('submit',function(e){e.preventDefault();var v=$('code').value.trim();if(!v)return;setCode(v);$('code').value='';$('codeform').hidden=true;probe();});
+
+if(!/^https?:$/.test(location.protocol)){noServer('파일로 연 화면에서는 확인할 수 없어요. 배포한 주소에서 열어 주세요.');return;}
+fetch('/api/health',{headers:{Accept:'application/json'},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+  if(j&&j.ok&&j.mode==='server')showHealth(j);
+  else noServer('이 주소에는 서버 함수가 없어요. claude.ai 에서는 커넥터로 자료를 불러오므로 이 화면이 필요 없습니다. Vercel 에 올렸는데 이 문구가 보이면 api 폴더가 함께 올라갔는지 확인해 주세요.');
+}).catch(function(){noServer('서버에 닿지 못했어요. 조금 뒤 새로 고쳐 주세요.');});
+})();
+</script>
+</body>
+</html>
