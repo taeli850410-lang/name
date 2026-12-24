@@ -696,7 +696,7 @@ function parseMoney(s) {
       $("#ai-sits").innerHTML = CT.sits.map(function (x, i) { return '<button class="sit" type="button" data-s="' + i + '">' + esc(x.name) + "</button>"; }).join("");
       var card = function (t, i) {
         return '<a class="tcard tcard-rt" href="' + base + "#" + encodeURIComponent(t.id) + '" data-reveal style="--d:' + (i || 0) % 8 + '">' +
-          '<div class="ti"><img src="/assets/img/tools/' + esc(t.img) + '.webp' + (t.v ? '?v=' + esc(t.v) : '') + '" alt="" loading="lazy" width="72" height="72"><span class="badge">' + esc(catName[t.cat] || "") + "</span></div>" +
+          '<div class="ti"><img src="/assets/img/tools/' + esc(t.img) + '.webp' + '?v=' + esc(t.v || '') + '&r=1224' + '" alt="" loading="lazy" width="72" height="72"><span class="badge">' + esc(catName[t.cat] || "") + "</span></div>" +
           "<h3>" + esc(t.name) + "</h3><p>" + esc(t.desc) + "</p>" +
           '<div class="tfoot"><span>가입 없이 · 무료</span><b>열기 ' + ic("arrow_forward") + "</b></div></a>";
       };
