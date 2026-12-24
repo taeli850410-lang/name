@@ -153,7 +153,7 @@
     {
       id: "homepage", name: "부동산 홈페이지 제작", short: "홈페이지 제작", sub: "중개사무소 · 분양 · 컨설팅 맞춤형", icon: "web",
       img: IMG + "pillar-marketing.webp?v=a62b638b", gallery: ["pillar-marketing", "mk-blog", "mk-ads"],
-      price: 1500000, list: 2000000, badge: "오픈 할인", days: "14일", rating: 4.9, reviews: 128, best: true,
+      price: 1500000, list: 2000000, badge: "오픈 할인", days: "14일", best: true,
       options: [
         { id: "basic", name: "베이직 · 5페이지", add: 0 },
         { id: "standard", name: "스탠다드 · 10페이지 + 매물 게시판", add: 700000 },
@@ -168,7 +168,7 @@
       /* 부동산 마케팅 — 영상 · 카드뉴스 · 블로그를 따로 팔지 않고 대행 하나로 묶음. 가격은 상담 후 견적(consult) */
       id: "marketing", name: "부동산 마케팅", short: "부동산 마케팅", sub: "영상 · 카드뉴스 · 블로그를 한 번에 맡기는 마케팅 대행", icon: "campaign",
       img: IMG + "mk-ads.webp?v=e3b646e0", gallery: ["mk-ads", "mk-shorts", "mk-cardnews", "mk-blog"],
-      consult: true, price: 0, list: 0, days: "상담 후 결정", rating: 4.8, reviews: 201,
+      consult: true, price: 0, list: 0, days: "상담 후 결정",
       options: [{ id: "consult", name: "상담 후 견적", add: 0 }],
       free: null, paid: [],
       services: [
@@ -231,7 +231,7 @@
     },
     {
       id: "price-ai", group: "data", name: "시세 · 실거래 AI", img: IMG + "tool-price.webp?v=2a91e2d0",
-      desc: "국토부 실거래 · 호가 흐름을 모아 단지별 시세 범위를 보여 줍니다.", plan: "free", uses: 10, badge: "빅데이터",
+      desc: "넣은 실거래가와 층으로 가격 범위를 어림해 보는 예시 계산입니다. 실제 신고가는 「서울 실거래 시세」에서 봅니다.", plan: "free", uses: 10, badge: "예시",
       fields: [
         { id: "area", label: "전용면적", unit: "㎡", value: 84 },
         { id: "base", label: "최근 실거래가", unit: "만 원", value: 98000 },
@@ -241,7 +241,7 @@
     },
     {
       id: "commercial", group: "data", name: "상권 분석", img: IMG + "tool-commercial.webp?v=2ee54a3a",
-      desc: "유동인구 · 업종 수 · 임대료로 상가 입지 점수를 냅니다.", plan: "member", uses: 3, badge: "회원",
+      desc: "유동인구 · 업종 수 · 임대료를 직접 넣어 입지 점수를 어림해 보는 예시 계산입니다.", plan: "member", uses: 3, badge: "회원",
       fields: [
         { id: "flow", label: "하루 유동인구", unit: "명", value: 18000 },
         { id: "same", label: "반경 300m 동종 업종", unit: "곳", value: 7 },
@@ -251,7 +251,7 @@
     },
     {
       id: "zone-map", group: "data", name: "정비구역 지도", img: "/assets/img/svc-zone.webp?v=9203798e",
-      desc: "서울 재개발 · 재건축 구역의 단계와 경계를 지도에서 봅니다.", plan: "free", uses: 20,
+      desc: "구역 지도는 준비 중입니다. 지금은 정비사업 단계를 볼 수 있는 곳으로 안내합니다.", plan: "free", uses: 20,
       fields: [{ id: "gu", label: "자치구", unit: "", value: "성북구", type: "text" }],
       calc: "zone"
     },
@@ -293,16 +293,6 @@
   ];
   var toolGroups = [
     { id: "all", name: "전체" }, { id: "analysis", name: "분석 · 계산" }, { id: "data", name: "빅데이터" }, { id: "create", name: "글 · 콘텐츠" }
-  ];
-
-  /* ---------- 5. 재개발 퀴즈 (2027년 1월 출시 · 맛보기 3문제) ---------- */
-  var quiz = [
-    { q: "관리처분계획인가 바로 다음 단계는?", a: ["조합설립인가", "이주 · 철거", "정비구역 지정", "사업시행인가"], ok: 1,
-      why: "정비구역 지정 → 조합설립인가 → 사업시행인가 → 관리처분인가 → 이주 · 철거 → 착공 → 준공 · 입주 순서입니다." },
-    { q: "근저당이 잡혀 있는지 보려면 어떤 서류를 떼어 볼까요?", a: ["건축물대장", "토지이용계획확인서", "등기사항증명서(등기부등본)", "주민등록등본"], ok: 2,
-      why: "소유자와 근저당 · 가압류 같은 권리관계는 등기사항증명서에 나옵니다. 면적과 용도는 건축물대장에서 확인합니다." },
-    { q: "서울 재개발 구역의 추진 단계를 볼 수 있는 공공 사이트는?", a: ["정비사업 정보몽땅", "홈택스", "위택스", "온비드"], ok: 0,
-      why: "서울시가 운영하는 정비사업 정보몽땅에서 구역별 추진 단계와 공개 자료를 볼 수 있습니다." }
   ];
 
   /* ---------- 6. 유용한 사이트 ----------
@@ -356,6 +346,6 @@
 
   window.ST_DATA = {
     categories: categories, forms: forms, keywords: keywords, products: products, tools: tools, toolGroups: toolGroups,
-    quiz: quiz, sites: sites, courses: courses, cases: cases, IMG: IMG, v: v, PYEONG: 3.3058
+    sites: sites, courses: courses, cases: cases, IMG: IMG, v: v, PYEONG: 3.3058
   };
 })();

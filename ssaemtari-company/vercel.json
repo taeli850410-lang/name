@@ -9,6 +9,9 @@
   "functions": {
     "api/seoul-price.js": {
       "maxDuration": 60
+    },
+    "api/precheck.js": {
+      "maxDuration": 60
     }
   },
   "headers": [
@@ -76,6 +79,16 @@
     {
       "source": "/campus",
       "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ai/quiz",
+      "destination": "/ai#tools",
+      "permanent": false
+    },
+    {
+      "source": "/ai/quiz/",
+      "destination": "/ai#tools",
       "permanent": false
     }
   ]

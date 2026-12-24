@@ -234,7 +234,7 @@
   function inquiryForm(kind, fields) {
     return '<form class="form" data-inquiry="' + kind + '" novalidate>' + fields.map(function (f) {
       return '<div class="field"><label for="q-' + f[0] + '">' + f[1] + (f[3] ? '<span class="req">*</span>' : "") + '</label><input id="q-' + f[0] + '" name="' + f[0] + '" type="' + f[2] + '"' + (f[3] ? " required" : "") + "></div>";
-    }).join("") + '<label class="check"><input type="checkbox" name="agree" required><span>개인정보 수집 · 이용에 동의합니다(상담 목적, 1년 보관).</span></label><button class="btn btn-primary lg" type="submit">신청하기</button></form>';
+    }).join("") + '<label class="check"><input type="checkbox" name="agree" required><span>개인정보 수집 · 이용에 동의합니다(상담 목적, 1년 보관). <a href="/privacy/" target="_blank" rel="noopener">처리방침 보기</a></span></label><button class="btn btn-primary lg" type="submit">신청하기</button></form>';
   }
 
   /* ---------- 신청서 보내기 (/api/inquiry, 없으면 기기에 저장 = 데모) ---------- */
@@ -247,21 +247,53 @@
         var data = { kind: f.getAttribute("data-inquiry") };
         new FormData(f).forEach(function (v, k) { if (typeof v === "string") data[k] = v; });
         var btn = $("[type=submit]", f), old = btn.textContent; btn.disabled = true; btn.textContent = "보내는 중…";
-        send(data).then(function (ok) {
-          var list = store.get("st-inquiries", []); list.unshift({ at: Date.now(), kind: data.kind, data: data, sent: ok }); store.set("st-inquiries", list.slice(0, 50));
+        var gone = $(".send-fail", f); if (gone) gone.remove();
+        send(data).then(function (r) {
+          var ok = r.ok, list = store.get("st-inquiries", []); list.unshift({ at: Date.now(), kind: data.kind, data: data, sent: ok }); store.set("st-inquiries", list.slice(0, 50));
           btn.disabled = false; btn.textContent = old;
+          /* 전달되지 않았으면 "접수됨"이라고 하지 않는다: 적은 내용은 그대로 두고, 복사해서 보낼 길을 보여 준다 */
+          if (!ok) { notSent(f, data, r.why); return; }
           if (f.closest(".modal")) closeModal();
-          f.dispatchEvent(new CustomEvent("st:sent", { detail: { ok: ok, data: data } }));
-          toast(ic("check_circle") + (ok ? " 접수되었습니다. 곧 연락드리겠습니다." : " 접수 내용을 저장했습니다(데모: 서버 연결 전)."));
+          f.dispatchEvent(new CustomEvent("st:sent", { detail: { ok: true, data: data } }));
+          toast(ic("check_circle") + " 접수되었습니다. 곧 연락드리겠습니다.");
           if (!f.hasAttribute("data-keep")) f.reset();
         });
       });
     });
   }
   function send(data) {
-    if (!window.fetch) return Promise.resolve(false);
+    if (!window.fetch) return Promise.resolve({ ok: false, why: "network" });
     return fetch("/api/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
-      .then(function (r) { return r.ok; }).catch(function () { return false; });
+      .then(function (r) { return { ok: r.ok, why: r.status === 429 ? "busy" : r.status === 422 ? "invalid" : r.status === 503 ? "closed" : "server" }; }).catch(function () { return { ok: false, why: "network" }; });
+  }
+  var KIND_NAME = { listing: "매물 등록", "listing-ask": "매물 문의", "marketing-quote": "제작 상담 · 견적", office: "제휴 · 도입 문의", "quiz-notify": "재개발 퀴즈 출시 알림", "tool-request": "AI 도구 요청", "campus-group": "캠퍼스 단체 교육", order: "제작 주문 요청" };
+  /* 적은 내용을 사람이 읽는 글로: 칸 이름표를 그대로 쓴다 */
+  function asText(f, data) {
+    var lines = ["[쌤태리 " + (KIND_NAME[data.kind] || "신청") + "]"];
+    Object.keys(data).forEach(function (k) {
+      if (k === "kind" || k === "agree" || k === "website" || !String(data[k]).trim()) return;
+      var el = f.elements[k], one = el && el.length && !el.tagName ? el[0] : el, lab = one && one.id ? $('label[for="' + one.id + '"]', f) : null;
+      var name = lab ? lab.textContent.replace(/\*/g, "").trim() : (one && one.getAttribute && (one.getAttribute("data-dl") || one.getAttribute("aria-label"))) || k;
+      lines.push(name + ": " + String(data[k]).trim());
+    });
+    return lines.join("\n");
+  }
+  function notSent(f, data, why) {
+    var box = document.createElement("div"); box.className = "send-fail"; box.setAttribute("role", "alert");
+    /* closed = 접수 창구(메일 · 메신저 연결)가 아직 열리지 않은 서버. 상담 신청서도 같은 창구를 쓰므로 그쪽으로 보내지 않는다 */
+    var head = why === "busy" ? "잠시 뒤 다시 보내 주세요" : why === "invalid" ? "빠진 칸이 있어 접수하지 못했습니다" : why === "network" ? "인터넷 연결이 불안정해 보내지 못했습니다" : "아직 접수되지 않았습니다";
+    var body = why === "busy" ? "짧은 시간에 여러 번 보내셨습니다. 1분 뒤 다시 눌러 주세요." : why === "invalid" ? "필수 칸과 연락처, 동의 표시를 확인하고 다시 보내 주세요."
+      : why === "closed" ? '지금은 온라인 접수 창구가 열려 있지 않아 내용이 전달되지 않았습니다. 적으신 내용은 그대로 두었습니다. 아래 글을 복사해 두고, 창구가 열리면 다시 보내 주세요. 다른 연락 채널: <span class="tbd">확인 후 기재</span>'
+      : "내용이 전달되지 않았습니다. 적으신 내용은 그대로 두었으니 잠시 뒤 다시 보내 주세요. 급하면 아래 글을 복사해 두세요.";
+    box.innerHTML = "<b>" + ic("info") + " " + head + '</b><p>' + body + "</p>" + (why === "busy" || why === "invalid" ? "" : '<label class="visually-hidden" for="send-fail-text">정리한 신청 내용</label><textarea id="send-fail-text" readonly rows="5"></textarea><div class="send-fail-act"><button class="btn btn-sm" type="button" data-copy-fail>' + ic("content_copy") + ' 내용 복사</button>' + (why === "server" ? '<a class="btn btn-sm" href="/consulting/apply/">상담 신청서로 보내기</a>' : "") + '<span class="body-sm text-muted" aria-live="polite"></span></div>');
+    f.appendChild(box); icons(box);
+    var ta = $("textarea", box); if (ta) ta.value = asText(f, data);
+    var cp = $("[data-copy-fail]", box);
+    if (cp) cp.addEventListener("click", function () {
+      var out = $("span[aria-live]", box), sel = function () { ta.focus(); ta.select(); out.textContent = "글을 선택했습니다. 복사해 주세요."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { out.textContent = "복사했습니다."; }, sel); else sel();
+    });
+    box.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
   }
   function validate(f) {
     var ok = true;
@@ -283,14 +315,14 @@
     if (e.target.closest("[data-close-modal]")) closeModal();
     var o = e.target.closest("[data-open-office]"); if (o) { e.preventDefault(); openModal(officeForm()); bindInquiry($("#modal")); }
   });
+  /* 내가 접수한 매물 보기 — 기록은 이 기기에만 있고, 진행 상태는 서버에서 받아 오지 않는다(받아 오는 척하지 않는다) */
   function listingModal(id) {
-    var l = byId(D.listings, id) || byId(store.get("st-my-listings", []), id); if (!l) return;
+    var l = byId(store.get("st-my-listings", []), id); if (!l) return;
     var c = byId(D.categories, l.type) || {};
     openModal('<div style="display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center"><div style="background:var(--soft);border-radius:6px;padding:12px"><img src="' + c.img + '" alt=""></div><div><span class="badge">' + esc(c.name) + " · " + esc(l.deal) + '</span><h2 class="h-md" style="margin-top:8px">' + esc(l.title) + '</h2><p class="text-sub body-sm">' + esc(l.region) + " · " + esc(l.area) + "</p></div></div>" +
-      '<dl class="kv" style="margin:20px 0"><div><dt>희망가</dt><dd>' + esc(l.price) + "</dd></div><div><dt>매물 번호</dt><dd>" + esc(l.id) + "</dd></div><div><dt>AI 확인</dt><dd>" + l.tags.map(esc).join(" · ") + "</dd></div></dl>" +
-      '<div class="memo body-sm" style="margin-bottom:18px">예시 매물입니다. 실제 서비스에서는 사진 · 위치 지도 · 실거래 비교 · AI 분석 리포트가 이 자리에 붙습니다.</div>' +
-      '<h3 class="h-sm" style="margin-bottom:10px">이 매물 문의하기</h3>' + inquiryForm("listing-ask", [["name", "성함", "text", true], ["phone", "연락처", "tel", true]]).replace('data-inquiry="listing-ask"', 'data-inquiry="listing-ask" data-listing-id="' + esc(l.id) + '"'));
-    bindInquiry($("#modal"));
+      '<dl class="kv" style="margin:20px 0"><div><dt>희망가</dt><dd>' + esc(l.price) + "</dd></div><div><dt>접수 번호</dt><dd>" + esc(l.id) + "</dd></div><div><dt>상태</dt><dd>" + l.tags.map(esc).join(" · ") + "</dd></div></dl>" +
+      '<div class="memo body-sm" style="margin-bottom:18px">담당자가 내용을 확인한 뒤 남기신 연락처로 연락드립니다. 이 기록은 이 기기에만 남고, 진행 상황은 연락으로 안내합니다.</div>' +
+      '<div class="hero-cta"><button class="btn btn-primary" type="button" data-close-modal>확인</button><a class="btn" href="/listing">매물 하나 더 내놓기</a></div>');
   }
 
   /* ===================================================================
@@ -553,9 +585,9 @@ function parseMoney(s) {
     form.addEventListener("st:sent", function (e) {
       var d = e.detail.data, id = "R" + String(Date.now()).slice(-6), t = byId(D.categories, d.type) || {};
       var mine = store.get("st-my-listings", []);
-      mine.unshift({ id: id, type: d.type, deal: d.deal || "매매", title: (d.title || d.region || "") + " " + (t.name || ""), area: d.area ? d.area + "㎡" : "-", price: d.price ? man(d.price).replace(" 원", "") : "협의", region: d.region || "", tags: ["등록 완료", "AI 검토 대기"], status: "검토 중", at: Date.now() });
+      mine.unshift({ id: id, type: d.type, deal: d.deal || "매매", title: (d.title || d.region || "") + " " + (t.name || ""), area: d.area ? d.area + "㎡" : "-", price: d.price ? man(d.price).replace(" 원", "") : "협의", region: d.region || "", tags: ["접수됨", "확인 대기"], status: "확인 중", at: Date.now() });
       store.set("st-my-listings", mine);
-      openModal('<div style="text-align:center"><div class="done-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2 class="h-md">매물 등록 완료</h2><p class="text-sub" style="margin:8px 0 18px">접수 번호 <b>' + id + '</b> · 담당 중개사가 24시간 안에 연락드립니다.</p><div class="hero-cta" style="justify-content:center"><a class="btn btn-primary" href="/my?tab=listings">내 매물 보기</a><button class="btn" data-close-modal>닫기</button></div></div>');
+      openModal('<div style="text-align:center"><div class="done-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2 class="h-md">매물 접수 완료</h2><p class="text-sub" style="margin:8px 0 18px">접수 번호 <b>' + id + '</b> · 담당자가 내용을 확인한 뒤 연락드립니다. 사진 파일은 그때 따로 받습니다.</p><div class="hero-cta" style="justify-content:center"><a class="btn btn-primary" href="/my?tab=listings">내 매물 보기</a><button class="btn" data-close-modal>닫기</button></div></div>');
       confetti(); box.innerHTML = ""; cat = F = null; $("#photo-thumbs").innerHTML = ""; paintSum(); go(0);
     });
   };
@@ -570,11 +602,11 @@ function parseMoney(s) {
   };
   PAGES.marketing = function () {
     $("#mk-list").innerHTML = D.products.map(function (p, i) {
-      if (p.consult) return '<article class="mkrow" data-reveal style="--d:' + i + '"><a class="mk-th" href="/marketing/product?id=' + p.id + '"><img src="' + p.img + '" alt="" loading="lazy"></a>' +
+      if (p.consult) return '<article class="mkrow" data-reveal style="--d:' + i + '"><a class="mk-th" href="/marketing/product?id=' + p.id + '" tabindex="-1" aria-hidden="true"><img src="' + p.img + '" alt="" loading="lazy"></a>' +
         '<div class="mk-main"><div class="mk-h"><h3><a href="/marketing/product?id=' + p.id + '">' + esc(p.name) + '</a></h3><em class="fp ask">마케팅 대행</em></div><p class="sub">' + esc(p.sub) + '</p><div class="fp-box fp3">' + fpBox(p) + "</div></div>" +
         '<div class="mk-side"><div class="prices"><b>상담 요망</b></div><span class="text-muted body-sm">사무소 규모 · 채널 · 횟수에 맞춰 견적</span>' +
         '<a class="btn btn-primary btn-block" href="/marketing/product?id=' + p.id + '">자세히 보기</a><a class="btn btn-block" href="/marketing#quote">상담 신청</a></div></article>';
-      return '<article class="mkrow" data-reveal style="--d:' + i + '"><a class="mk-th" href="/marketing/product?id=' + p.id + '"><img src="' + p.img + '" alt="" loading="lazy"></a>' +
+      return '<article class="mkrow" data-reveal style="--d:' + i + '"><a class="mk-th" href="/marketing/product?id=' + p.id + '" tabindex="-1" aria-hidden="true"><img src="' + p.img + '" alt="" loading="lazy"></a>' +
         '<div class="mk-main"><div class="mk-h"><h3><a href="/marketing/product?id=' + p.id + '">' + esc(p.name) + "</a></h3>" + (p.free ? '<em class="fp">무료 · 유료</em>' : '<em class="fp paid">유료 전용</em>') + '</div><p class="sub">' + esc(p.sub) + '</p><div class="fp-box">' + fpBox(p) + "</div></div>" +
         '<div class="mk-side"><div class="prices">' + (p.list > p.price ? "<s>" + won(p.list) + "</s>" : "") + "<b>" + won(p.price) + "</b>" + (p.unit ? "<em>" + p.unit + "</em>" : "") + '</div><span class="text-muted body-sm">유료 기준 · 작업 ' + esc(p.days) + "</span>" +
         '<a class="btn btn-primary btn-block" href="/marketing/product?id=' + p.id + '">자세히 · 주문</a>' + (p.free ? '<a class="btn btn-block" href="/listing">무료로 받기 (매물 등록)</a>' : '<button class="btn btn-block" type="button" data-open-office>상담 먼저 받기</button>') + "</div></article>";
@@ -595,7 +627,7 @@ function parseMoney(s) {
     $("#pd-fp").innerHTML = fpBox(p);
     $("#pd-how").innerHTML = p.how.map(function (h) { return '<div class="box" data-reveal><span class="ms ico-lg" aria-hidden="true">' + h[0] + '</span><h3 style="margin-top:10px">' + esc(h[1]) + '</h3><p class="text-sub body-sm">' + esc(h[2]) + "</p></div>"; }).join("");
     $("#pd-name").textContent = p.name; $("#pd-sub").textContent = p.sub;
-    $("#pd-rate").innerHTML = ic("star") + " " + p.rating + " · 후기 " + p.reviews + "개 · 작업 기간 " + esc(p.days);
+    $("#pd-rate").innerHTML = ic("hourglass_top") + " 작업 기간 " + esc(p.days);
     $("#pd-opts").innerHTML = p.options.map(function (o, i) { return '<label class="opt"><input type="radio" name="opt" value="' + o.id + '"' + (i === 0 ? " checked" : "") + '><span><span>' + esc(o.name) + "</span><b>" + (o.add ? "+" + won(o.add) : "기본") + "</b></span></label>"; }).join("");
     $("#pd-points").innerHTML = p.points.map(function (x) { return "<li>" + ic("check_circle") + "<span>" + esc(x) + "</span></li>"; }).join("");
     var paint = function () {
@@ -614,7 +646,7 @@ function parseMoney(s) {
     if (p.consult) {
       /* 상담 상품: 옵션 · 수량 · 장바구니 대신 상담 신청 */
       $("#pd-badge").innerHTML = '<em class="fp ask">마케팅 대행</em>';
-      $("#pd-rate").innerHTML = ic("star") + " " + p.rating + " · 후기 " + p.reviews + "개 · 진행 기간 " + esc(p.days);
+      $("#pd-rate").innerHTML = ic("hourglass_top") + " 진행 기간 " + esc(p.days);
       $("#pd-price").innerHTML = "<b>상담 요망</b>" + '<span class="text-muted">사무소 규모 · 채널 · 횟수에 맞춰 견적</span>';
       $("#pd-opts").closest(".field").hidden = true; $("#pd-qty").closest(".field").hidden = true;
       $(".pd-info .buy-row").innerHTML = '<a class="btn btn-primary lg" href="/marketing#quote">' + ic("support_agent") + "상담 신청</a>";
@@ -645,40 +677,45 @@ function parseMoney(s) {
     }
   };
 
-  PAGES.ai = function () {   // /ai · /ai/quiz/ · /ai/sites/ 가 함께 쓴다: 페이지에 있는 부분만 그린다
-    if ($("#ai-groups")) (function () {
-    var g = "all", q = (qs("q") || "").trim();
-    $("#ai-groups").innerHTML = D.toolGroups.map(function (x) { return '<button class="fchip" type="button" data-g="' + x.id + '">' + x.name + "</button>"; }).join("");
-    var inp = $("#ai-q"); inp.value = q;
-    var draw = function () {
-      $$("#ai-groups .fchip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-g") === g); });
-      var words = q.split(/\s+/).filter(Boolean);
-      var list = D.tools.filter(function (t) { return (g === "all" || t.group === g) && (!words.length || words.some(function (w) { return (t.name + t.desc).indexOf(w) > -1; })); });
-      $("#ai-count").textContent = "도구 " + list.length + "개";
-      $("#ai-grid").innerHTML = list.length ? list.map(R.tool).join("") : '<p class="empty" style="grid-column:1/-1">"' + esc(q) + '"에 맞는 도구가 아직 없습니다. 아래 요청하기로 알려 주세요.</p>';
-      icons($("#ai-grid")); motion($("#ai-grid"));
-    };
-    $("#ai-groups").addEventListener("click", function (e) { var b = e.target.closest(".fchip"); if (b) { g = b.getAttribute("data-g"); draw(); } });
-    inp.addEventListener("input", function () { q = inp.value.trim(); draw(); });
-    draw();
+  /* 부동산 실무도구 화면 주소 (밸류AI캠퍼스 운영 주소). 캠퍼스 주소가 바뀌면 여기와 ai/index.html 의 두 링크를 함께 고친다 */
+  var REALTY_URL = "https://value-ai-campus.vercel.app/tools/realty";
+
+  PAGES.ai = function () {   // /ai · /ai/sites/ 가 함께 쓴다: 페이지에 있는 부분만 그린다
+    /* 부동산 실무도구 — 목록은 tools-catalog.js (realty-tools 의 도구 표). 도구는 밸류AI캠퍼스 안 실무도구 화면에서 열린다
+       (2026-12-21: 캠퍼스 「AI 서비스 › 부동산 실무도구」 /tools/realty#도구id — 홈페이지 단독 주소 · 서비스 묶음 어디서든 같은 곳) */
+    var CT = window.ST_TOOLS;
+    if ($("#ai-grid") && CT && CT.tools && CT.tools.length) (function () {
+      var base = REALTY_URL;
+      $$("[data-tools-home]").forEach(function (a) { a.setAttribute("href", base); });
+      $$("[data-tools-n]").forEach(function (e) { e.textContent = CT.count; });
+      var catName = {}; CT.cats.forEach(function (c) { catName[c.id] = c.name; });
+      var g = "all", sit = -1, q = (qs("q") || "").trim(), inp = $("#ai-q"); inp.value = q;
+      $("#ai-groups").innerHTML = '<button class="fchip" type="button" data-g="all">전체 ' + CT.count + "</button>" + CT.cats.map(function (c) {
+        return '<button class="fchip" type="button" data-g="' + esc(c.id) + '">' + esc(c.name) + " " + CT.tools.filter(function (t) { return t.cat === c.id; }).length + "</button>";
+      }).join("");
+      $("#ai-sits").innerHTML = CT.sits.map(function (x, i) { return '<button class="sit" type="button" data-s="' + i + '">' + esc(x.name) + "</button>"; }).join("");
+      var card = function (t, i) {
+        return '<a class="tcard tcard-rt" href="' + base + "#" + encodeURIComponent(t.id) + '" data-reveal style="--d:' + (i || 0) % 8 + '">' +
+          '<div class="ti"><img src="/assets/img/tools/' + esc(t.img) + '.webp' + (t.v ? '?v=' + esc(t.v) : '') + '" alt="" loading="lazy" width="72" height="72"><span class="badge">' + esc(catName[t.cat] || "") + "</span></div>" +
+          "<h3>" + esc(t.name) + "</h3><p>" + esc(t.desc) + "</p>" +
+          '<div class="tfoot"><span>가입 없이 · 무료</span><b>열기 ' + ic("arrow_forward") + "</b></div></a>";
+      };
+      var draw = function () {
+        $$("#ai-groups .fchip").forEach(function (b) { b.setAttribute("aria-pressed", sit < 0 && b.getAttribute("data-g") === g); });
+        $$("#ai-sits .sit").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-s") === sit); });
+        var words = q.toLowerCase().split(/\s+/).filter(Boolean), list;
+        if (sit >= 0) list = CT.sits[sit].ids.map(function (id) { return CT.tools.filter(function (t) { return t.id === id; })[0]; }).filter(Boolean);
+        else list = CT.tools.filter(function (t) { return g === "all" || t.cat === g; });
+        if (words.length) list = list.filter(function (t) { var hay = (t.name + " " + t.desc + " " + t.kw).toLowerCase(); return words.every(function (w) { return hay.indexOf(w) > -1; }); });
+        $("#ai-count").textContent = (sit >= 0 ? "「" + CT.sits[sit].name + "」에 쓰는 도구 " : "도구 ") + list.length + "개" + (words.length ? " · 「" + q + "」 검색" : "");
+        $("#ai-grid").innerHTML = list.length ? list.map(card).join("") : '<p class="empty" style="grid-column:1/-1">"' + esc(q) + '"에 맞는 도구가 아직 없습니다. 아래 요청하기로 알려 주세요.</p>';
+        icons($("#ai-grid")); motion($("#ai-grid"));
+      };
+      $("#ai-groups").addEventListener("click", function (e) { var b = e.target.closest(".fchip"); if (b) { g = b.getAttribute("data-g"); sit = -1; draw(); } });
+      $("#ai-sits").addEventListener("click", function (e) { var b = e.target.closest(".sit"); if (!b) return; var k = +b.getAttribute("data-s"); sit = sit === k ? -1 : k; draw(); });
+      inp.addEventListener("input", function () { q = inp.value.trim(); if (q) sit = -1; draw(); });   /* 찾기는 언제나 24개 전체에서 */
+      draw();
     })();
-    /* 재개발 퀴즈 맛보기 */
-    var qi = 0, score = 0, QZ = D.quiz;
-    var paintQ = function () {
-      var box = $("#quiz-box");
-      if (qi >= QZ.length) { box.innerHTML = '<div class="qz-end"><img src="/assets/img/p/ai-quiz.webp?v=d2c66028" alt=""><b>' + score + " / " + QZ.length + '</b><p>맛보기 끝! 1월 출시 때 단계별 문제를 풀 수 있습니다.</p><button class="btn" type="button" id="qz-again">' + ic("refresh") + " 다시 풀기</button></div>"; icons(box); $("#qz-again").addEventListener("click", function () { qi = 0; score = 0; paintQ(); }); return; }
-      var q = QZ[qi];
-      box.innerHTML = '<div class="qz-top"><span class="badge">맛보기 ' + (qi + 1) + " / " + QZ.length + '</span><div class="qz-bar"><i style="width:' + (qi / QZ.length * 100) + '%"></i></div></div><h3>' + esc(q.q) + '</h3><div class="qz-opts">' + q.a.map(function (a, i) { return '<button type="button" class="qz-opt" data-i="' + i + '"><span>' + "ABCD"[i] + "</span>" + esc(a) + "</button>"; }).join("") + '</div><p class="qz-why" hidden></p><button class="btn btn-primary" type="button" id="qz-next" hidden>' + (qi === QZ.length - 1 ? "결과 보기" : "다음 문제") + " " + ic("arrow_forward") + "</button>";
-      icons(box);
-      $$(".qz-opt", box).forEach(function (b) { b.addEventListener("click", function () {
-        if (box.classList.contains("answered")) return; box.classList.add("answered");
-        var i = +b.getAttribute("data-i"); if (i === q.ok) score++;
-        $$(".qz-opt", box).forEach(function (o, j) { o.disabled = true; o.classList.toggle("ok", j === q.ok); o.classList.toggle("no", j === i && i !== q.ok); });
-        var w = $(".qz-why", box); w.hidden = false; w.innerHTML = "<b>" + (i === q.ok ? "정답입니다." : "아쉬워요.") + "</b> " + esc(q.why); $("#qz-next").hidden = false;
-      }); });
-      $("#qz-next").addEventListener("click", function () { box.classList.remove("answered"); qi++; paintQ(); });
-    };
-    if ($("#quiz-box")) paintQ();
     /* 유용한 사이트 */
     if ($("#sites-list")) $("#sites-list").innerHTML = D.sites.map(function (g) {
       return '<div class="site-g" data-reveal><h3>' + ic(g.icon) + esc(g.name) + "<small>" + esc(g.sub) + '</small></h3><div class="site-grid">' + g.items.map(function (it) {
@@ -713,7 +750,7 @@ function parseMoney(s) {
       e.preventDefault();
       if ((U[k] || 0) >= limit) {
         openModal(limit ? '<h2 class="h-md">오늘 사용 횟수를 다 썼습니다</h2><p class="text-sub" style="margin:8px 0 18px">내일 다시 쓸 수 있습니다. 더 필요하면 도구 요청으로 알려 주세요.</p><div class="hero-cta"><a class="btn btn-primary" href="/ai">AI 도구 · 빅데이터</a><button class="btn" type="button" data-close-modal>닫기</button></div>'
-          : '<h2 class="h-md">회원 무료 도구입니다</h2><p class="text-sub" style="margin:8px 0 18px">카카오 · 네이버로 10초 만에 가입하면 하루 ' + t.uses + '회 무료로 쓸 수 있습니다.</p><div class="hero-cta"><a class="btn btn-primary" href="/login?next=' + encodeURIComponent(location.pathname + location.search) + '">로그인 · 가입</a><button class="btn" type="button" data-close-modal>닫기</button></div>');
+          : '<h2 class="h-md">회원 무료 도구입니다</h2><p class="text-sub" style="margin:8px 0 18px">이름만 넣고 시작하면 하루 ' + t.uses + '회 무료로 쓸 수 있습니다.</p><div class="hero-cta"><a class="btn btn-primary" href="/login?next=' + encodeURIComponent(location.pathname + location.search) + '">10초 만에 시작하기</a><button class="btn" type="button" data-close-modal>닫기</button></div>');
         return;
       }
       U[k] = (U[k] || 0) + 1; store.set("st-usage", U); paintU();
@@ -721,12 +758,12 @@ function parseMoney(s) {
       var out = calc(t.calc, v), res = $("#t-result");
       if (window.matchMedia("(max-width: 900px)").matches) res.parentNode.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       $(".scan", res.parentNode).classList.add("on");
-      res.innerHTML = '<div class="ph"><img src="' + t.img + '" alt=""><p>AI가 분석하고 있습니다…</p></div>';
+      res.innerHTML = '<div class="ph"><img src="' + t.img + '" alt=""><p>넣은 값으로 정리하고 있습니다…</p></div>';
       setTimeout(function () {
         $(".scan", res.parentNode).classList.remove("on");
-        res.innerHTML = (out.kpis ? '<div class="res-kpis">' + out.kpis.map(function (x, i) { return '<div class="res-kpi' + (i === out.hl ? " hl" : "") + '"><span>' + esc(x[0]) + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div>" : "") +
+        res.innerHTML = (out.kpis ? '<div class="res-kpis">' + out.kpis.map(function (x, i) { return '<div class="res-kpi' + (i === out.hl ? " hl" : "") + '"><span>' + esc(x[0]) + (out.sample ? ' <span class="ex-tag">예시</span>' : "") + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div>" : "") +
           (out.html || "") + (out.bars ? '<div class="bars">' + out.bars.map(function (b, i) { return '<div class="bar' + (i === 0 ? " top" : "") + '"><span>' + esc(b[0]) + '</span><div class="tr"><i data-w="' + b[1] + '"></i></div><b>' + esc(b[2]) + "</b></div>"; }).join("") + "</div>" : "") +
-          '<p class="res-text" id="res-text"></p><p class="dummy-note">※ 화면 뼈대용 예시 계산입니다. 실제 판단 전에는 공적 자료와 전문가 확인이 필요합니다.</p>' +
+          '<p class="res-text" id="res-text"></p><p class="dummy-note">※ ' + (out.sample ? "<b>예시 결과</b>입니다. 실제 자료를 조회한 값이 아닙니다. " : "넣으신 값만으로 계산 · 정리한 참고용 결과입니다. ") + "실제 판단 전에는 공적 자료와 전문가 확인이 필요합니다.</p>" +
           '<div class="hero-cta" style="margin-top:16px"><button class="btn" type="button" id="t-save">' + ic("bookmark") + ' 결과 저장</button><a class="btn" href="/listing">' + ic("home") + " 이 조건으로 매물 접수</a></div>";
         icons(res);
         requestAnimationFrame(function () { $$(".bar .tr i", res).forEach(function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); });
@@ -749,18 +786,21 @@ function parseMoney(s) {
       case "rights": var total = v.mortgage + v.deposit, safe = v.bid - v.deposit;
         return { kpis: [["인수 가능 보증금", m(v.deposit)], ["실제 부담 예상", m(v.bid + v.deposit)], ["배당 후 남는 몫", m(Math.max(0, v.bid - total))]], hl: 1, text: "확인 목록\n✔ 말소기준권리: 근저당(" + m(v.mortgage) + ")으로 보입니다.\n✔ 선순위 임차인 보증금 " + m(v.deposit) + "은 낙찰자가 떠안을 수 있습니다.\n✔ 예상 낙찰가 " + m(v.bid) + " 기준 실제 부담은 약 " + m(v.bid + v.deposit) + "입니다.\n\n다음 단계: 전입일 · 확정일자 · 배당요구 여부를 서류로 확인하세요. (입찰가 기준 여유 " + m(safe) + ")" };
       case "auction": var min = v.appraisal * Math.pow(1 - v.rate / 100, v.fails);
-        return { kpis: [["현재 최저가", m(min)], ["감정가 대비", Math.round(min / v.appraisal * 100) + "%"], ["권장 입찰 구간", m(min * 1.03) + " ~ " + m(min * 1.12)]], hl: 2,
+        return { kpis: [["현재 최저가", m(min)], ["감정가 대비", Math.round(min / v.appraisal * 100) + "%"], ["최저가의 103~112%", m(min * 1.03) + " ~ " + m(min * 1.12)]], hl: 0,
           bars: [["감정가", 100, m(v.appraisal)], ["1회 유찰", Math.round((1 - v.rate / 100) * 100), m(v.appraisal * (1 - v.rate / 100))], ["현재(" + v.fails + "회)", Math.round(min / v.appraisal * 100), m(min)]],
-          text: "유찰 " + v.fails + "회로 최저가는 감정가의 " + Math.round(min / v.appraisal * 100) + "%인 " + m(min) + "입니다.\n최근 비슷한 물건 낙찰가율을 참고하면 최저가의 103~112% 구간이 많았습니다(예시).\n\n권리분석 체크로 인수 권리를 먼저 확인하세요." };
+          text: "유찰 " + v.fails + "회로 최저가는 감정가의 " + Math.round(min / v.appraisal * 100) + "%인 " + m(min) + "입니다.\n103~112% 구간은 계산을 보여 주기 위한 예시 폭이며, 실제 낙찰 통계가 아닙니다. 같은 법원 · 같은 유형의 최근 낙찰가율을 직접 확인하세요.\n\n권리분석 체크로 인수 권리를 먼저 확인하세요." };
       case "price": var adj = v.floor >= 10 ? 1.02 : v.floor <= 3 ? 0.95 : 1, mid = v.base * adj;
-        return { kpis: [["AI 시세 범위", m(mid * 0.96) + " ~ " + m(mid * 1.04)], ["㎡당", m(mid / v.area)], ["층 보정", (adj > 1 ? "+" : "") + Math.round((adj - 1) * 100) + "%"]], hl: 0,
-          bars: [["최근 실거래", 90, m(v.base)], ["AI 추정 중간값", 92, m(mid)], ["호가 평균(예시)", 97, m(v.base * 1.05)]],
-          text: "전용 " + v.area + "㎡ · " + v.floor + "층 기준 AI 시세 범위는 " + m(mid * 0.96) + " ~ " + m(mid * 1.04) + "입니다.\n최근 실거래 " + m(v.base) + "에 층 보정 " + Math.round((adj - 1) * 100) + "%를 반영했습니다.\n\n※ 예시 데이터입니다. 실서비스는 국토교통부 실거래가 공개 자료를 연결합니다." };
+        return { sample: true, kpis: [["넣은 값 기준 범위(±4%)", m(mid * 0.96) + " ~ " + m(mid * 1.04)], ["㎡당", m(mid / v.area)], ["층 보정(예시)", (adj > 1 ? "+" : "") + Math.round((adj - 1) * 100) + "%"]], hl: 0,
+          bars: [["넣은 실거래가", 90, m(v.base)], ["층 보정 뒤", 92, m(mid)]],
+          text: "전용 " + v.area + "㎡ · " + v.floor + "층, 넣으신 최근 실거래가 " + m(v.base) + "에 층 보정 " + Math.round((adj - 1) * 100) + "%(예시 값)를 더한 범위는 " + m(mid * 0.96) + " ~ " + m(mid * 1.04) + "입니다.\n\n이 도구는 실거래 자료를 스스로 조회하지 않습니다. 단지별 실제 신고가는 아래 「서울 실거래 시세」에서 확인하세요.",
+          html: '<div class="hero-cta" style="margin-bottom:14px"><a class="btn btn-primary" href="/price?type=' + encodeURIComponent("아파트") + '">' + ic("query_stats") + " 서울 실거래 시세 열기</a></div>" };
       case "commercial": var sc = Math.max(20, Math.min(98, Math.round(v.flow / 400 - v.same * 2.5 - v.rent / 40 + 50)));
-        return { kpis: [["입지 점수", sc + "점"], ["유동인구 등급", v.flow > 20000 ? "A" : v.flow > 10000 ? "B" : "C"], ["경쟁 강도", v.same > 8 ? "높음" : v.same > 4 ? "보통" : "낮음"]], hl: 0,
+        return { sample: true, kpis: [["입지 점수(예시 산식)", sc + "점"], ["유동인구 등급", v.flow > 20000 ? "A" : v.flow > 10000 ? "B" : "C"], ["경쟁 강도", v.same > 8 ? "높음" : v.same > 4 ? "보통" : "낮음"]], hl: 0,
           bars: [["유동인구", Math.min(100, v.flow / 300), v.flow.toLocaleString("ko-KR") + "명"], ["동종 업종", Math.min(100, v.same * 8), v.same + "곳"], ["임대료 부담", Math.min(100, v.rent / 6), m(v.rent) + "/월"]],
-          text: "하루 유동인구 " + v.flow.toLocaleString("ko-KR") + "명, 반경 300m 동종 업종 " + v.same + "곳, 월 임대료 " + m(v.rent) + "를 넣은 입지 점수는 " + sc + "점입니다.\n\n주말 · 저녁 시간대 유동인구와 업종 변화(폐업률)를 함께 보세요." };
-      case "zone": return { kpis: [["표시 구역", "12곳(예시)"], ["관리처분 이후", "3곳"], ["정비구역 지정", "5곳"]], hl: 0, text: v.gu + "의 재개발 · 재건축 구역을 단계별로 보여 줍니다(예시).\n\n실서비스에서는 서울시 정비사업 정보몽땅 · 토지이음 자료를 지도 위에 겹쳐 보여 줍니다." };
+          text: "하루 유동인구 " + v.flow.toLocaleString("ko-KR") + "명, 반경 300m 동종 업종 " + v.same + "곳, 월 임대료 " + m(v.rent) + "를 넣은 입지 점수는 " + sc + "점입니다. 점수는 세 값을 단순히 더하고 뺀 예시 산식이며, 검증된 상권 지표가 아닙니다.\n\n주말 · 저녁 시간대 유동인구와 업종 변화(폐업률)를 함께 보세요." };
+      case "zone": var GUC = { "강남구": "11680", "강동구": "11740", "강북구": "11305", "강서구": "11500", "관악구": "11620", "광진구": "11215", "구로구": "11530", "금천구": "11545", "노원구": "11350", "도봉구": "11320", "동대문구": "11230", "동작구": "11590", "마포구": "11440", "서대문구": "11410", "서초구": "11650", "성동구": "11200", "성북구": "11290", "송파구": "11710", "양천구": "11470", "영등포구": "11560", "용산구": "11170", "은평구": "11380", "종로구": "11110", "중구": "11140", "중랑구": "11260" }, gname = String(v.gu || "").trim().replace(/^서울(특별시)?\s*/, ""), gcode = GUC[gname] || GUC[gname + "구"];   /* price.js 의 자치구 코드와 같다 */
+        return { html: '<div class="hero-cta" style="margin-bottom:14px"><a class="btn btn-primary" href="/price?' + (gcode ? "gu=" + gcode + "&" : "") + "type=" + encodeURIComponent("아파트") + '">' + ic("map") + ' 서울 실거래 시세에서 정비사업 단계 보기</a><a class="btn" href="https://cleanup.seoul.go.kr/" target="_blank" rel="noopener noreferrer">' + ic("open_in_new") + " 정비사업 정보몽땅</a></div>",
+        text: v.gu + " 정비구역 지도는 아직 준비 중이라 여기서 그려 드리지 못합니다.\n\n지금 볼 수 있는 곳\n· 「서울 실거래 시세」 — 자치구를 고르면 단지마다 정비사업 진행단계가 붙습니다.\n· 서울시 정비사업 정보몽땅 — 구역별 추진 단계의 공식 자료입니다." };
       case "writer": var pts = String(v.point).split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
         return { text: "블로그 제목 (핵심 키워드를 앞에 · 지역 + 매물 특징 + 수요층)\n" + v.region + " " + v.title + " " + pts.slice(0, 2).join(" ") + " | " + v.who + " 추천\n\n" +
           "도입\n" + v.region + " " + v.title + ", " + josa(pts.join(" · "), "을", "를") + " 갖춘 매물입니다. 끝까지 보시면 더 많은 사진과 정보가 있습니다.\n\n" +
@@ -779,23 +819,23 @@ function parseMoney(s) {
         return { text: "■ 관련 법령\n· 국토의 계획 및 이용에 관한 법률 · 시행령 (용도지역 행위 제한 · 개발행위허가)" + (farm ? "\n· 농지법 · 시행령 (농지 취득 · 이용 · 전용)" : "") + (gb ? "\n· 개발제한구역의 지정 및 관리에 관한 특별조치법" : "") + "\n· 건축법 · 해당 시 · 군 조례\n\n" +
           "■ 먼저 볼 조문\n· 국토계획법 제56조 — 개발행위의 허가\n· 국토계획법 제76조 — 용도지역에서의 건축 제한" + (farm ? "\n· 농지법 제8조 — 농지취득자격증명\n· 농지법 제34조 — 농지의 전용허가" : "") + (gb ? "\n· 개발제한구역법 제12조 — 행위 제한" : "") + "\n\n" +
           "■ 지금 조건\n지목 " + v.jimok + " · " + v.zone + " · 하려는 일: " + v.plan + "\n\n■ 추가 확인 질문\n· 해당 시 · 군 도시계획 조례의 허용 범위는?\n· 도로에 접해 있나요(건축법상 도로)?\n· 지금 쓰임(경작 여부 · 불법 건축물)은?\n\n※ 참고용 정리입니다. 조문 해석과 최종 판단은 변호사 · 행정사 등 전문가 확인이 필요합니다." };
-      case "site": return { kpis: [["만든 페이지", "6개"], ["매물 게시판", "준비됨"], ["예상 공개", "오늘"]], hl: 0, text: v.office + " 홈페이지 초안을 만들었습니다.\n\n· 첫 화면: \"" + v.region + " 전문 " + v.office + "\"\n· 메뉴: 소개 · 매물 · 지역 정보 · 상담 신청 · 오시는 길\n· 매물 게시판에 쌤태리에 접수된 매물을 자동으로 불러옵니다.\n\n마음에 들면 \"홈페이지 제작\" 상품으로 전문가 다듬기를 신청하세요." };
+      case "site": return { kpis: [["제안 메뉴", "5개"], ["첫 화면 문구", "1안"]], hl: 0, text: v.office + " 홈페이지 구성안입니다(실제 홈페이지를 만든 것은 아닙니다).\n\n· 첫 화면 문구: \"" + v.region + " 전문 " + v.office + "\"\n· 메뉴: 소개 · 매물 · 지역 정보 · 상담 신청 · 오시는 길\n· 매물 게시판: 사무소 매물을 올리고 고치는 관리 화면\n\n이 구성으로 실제 제작을 원하시면 \"홈페이지 제작\" 상품에서 상담을 신청하세요." };
     }
     return { text: "결과를 준비 중입니다." };
   }
 
   PAGES.cart = function () {
-    var coupon = store.get("st-coupon", null);
-    var COUPONS = { WELCOME10: { rate: 10, name: "첫 구매 10%" } };
+    /* 온라인 결제(PG)는 아직 없다: 「주문 요청」을 서버로 보내고, 결제는 담당자가 연락해 안내한다.
+       전달되지 않으면 주문이 된 것처럼 보여 주지 않는다(notSent). */
     var draw = function () {
-      var c = cart.all(), sub = c.reduce(function (s, x) { return s + x.price * x.qty; }, 0), dc = coupon && COUPONS[coupon] ? Math.round(sub * COUPONS[coupon].rate / 100 / 10) * 10 : 0, vat = 0, tot = sub - dc + vat;
+      var c = cart.all(), sub = c.reduce(function (s, x) { return s + x.price * x.qty; }, 0), tot = sub;
       $("#cart-empty").hidden = c.length > 0; $("#cart-wrap").hidden = c.length === 0;
       $("#cart-items").innerHTML = c.map(function (x) {
         return '<div class="citem" data-key="' + esc(x.key) + '"><div class="cth"><img src="' + x.img + '" alt=""></div><div><span class="badge">' + ({ product: "제작", course: "교육" }[x.kind] || "") + "</span><h3>" + esc(x.name) + '</h3><p class="co">' + esc(x.optName || "") + "</p></div>" +
           '<div class="cr"><b>' + won(x.price * x.qty) + "</b>" + ('<div class="qty"><button type="button" data-q="-1" aria-label="하나 빼기">' + ic("remove") + '</button><input value="' + x.qty + '" aria-label="수량" readonly><button type="button" data-q="1" aria-label="하나 더">' + ic("add") + "</button></div>") +
           '<button class="ibtn" type="button" data-del aria-label="' + esc(x.name) + ' 빼기">' + ic("delete") + "</button></div></div>";
       }).join("");
-      $("#sum").innerHTML = "<div><dt>상품 금액</dt><dd>" + won(sub) + "</dd></div><div><dt>할인" + (dc ? " (" + COUPONS[coupon].name + ")" : "") + "</dt><dd>" + (dc ? "−" + won(dc) : "0원") + '</dd></div><div class="total"><dt>결제 금액</dt><dd>' + won(tot) + "</dd></div>";
+      $("#sum").innerHTML = "<div><dt>상품 금액</dt><dd>" + won(sub) + '</dd></div><div class="total"><dt>주문 금액</dt><dd>' + won(tot) + "</dd></div>";
       $("#pay-amt").textContent = won(tot); icons($("#cart-items"));
     };
     $("#cart-items").addEventListener("click", function (e) {
@@ -803,20 +843,25 @@ function parseMoney(s) {
       var q = e.target.closest("[data-q]"); if (q) { c.forEach(function (x) { if (x.key === key) x.qty = Math.max(1, Math.min(20, x.qty + parseInt(q.getAttribute("data-q"), 10))); }); cart.save(c); draw(); }
       if (e.target.closest("[data-del]")) { row.classList.add("out"); setTimeout(function () { cart.save(c.filter(function (x) { return x.key !== key; })); draw(); }, 280); }
     });
-    $("#coupon-form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("#coupon").value.trim().toUpperCase(); if (COUPONS[v]) { coupon = v; store.set("st-coupon", v); toast(ic("redeem") + " " + COUPONS[v].name + " 쿠폰을 적용했습니다."); } else toast(ic("info") + " 쓸 수 없는 쿠폰입니다. (예시: WELCOME10)"); draw(); });
     $("#pay-form").addEventListener("submit", function (e) {
-      e.preventDefault(); if (!validate($("#pay-form"))) return;
+      e.preventDefault(); var f = $("#pay-form"); if (!validate(f)) return;
       var c = cart.all(); if (!c.length) return;
-      var btn = $("#pay-btn"); btn.disabled = true; btn.innerHTML = "결제 진행 중…";
-      setTimeout(function () {
+      var amt = $("#pay-amt").textContent, payName = { card: "카드", bank: "계좌이체", easy: "간편결제" }[($("[name=pay]:checked") || {}).value] || "";
+      var data = { kind: "order", name: f.elements.name.value, phone: f.elements.phone.value, email: f.elements.email.value, pay: payName, amount: amt, agree: "on",
+        items: c.map(function (x) { return x.name + (x.optName ? " (" + x.optName + ")" : "") + " × " + x.qty + " = " + won(x.price * x.qty); }).join("\n") };
+      var btn = $("#pay-btn"), old = btn.innerHTML; btn.disabled = true; btn.textContent = "보내는 중…";
+      var gone = $(".send-fail", f); if (gone) gone.remove();
+      send(data).then(function (r) {
+        btn.disabled = false; btn.innerHTML = old; $("#pay-amt").textContent = amt;
+        var list = store.get("st-inquiries", []); list.unshift({ at: Date.now(), kind: "order", data: data, sent: r.ok }); store.set("st-inquiries", list.slice(0, 50));
+        if (!r.ok) { notSent(f, data, r.why); return; }
         var no = "ST" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + String(Math.floor(Math.random() * 9000) + 1000);
-        var orders = store.get("st-orders", []), amt = $("#pay-amt").textContent;
-        orders.unshift({ no: no, at: Date.now(), items: c, amount: amt, pay: ($("[name=pay]:checked") || {}).value });
-        store.set("st-orders", orders);
-        cart.save([]); store.set("st-coupon", null);
-        $("#cart-main").innerHTML = '<div class="box" style="text-align:center;max-width:640px;margin:0 auto"><div class="done-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h2 class="h-lg">주문이 완료되었습니다</h2><p class="text-sub" style="margin:10px 0 6px">주문 번호 <b>' + no + "</b> · 결제 금액 " + amt + '</p><p class="dummy-note">데모 화면입니다. 실제 결제(PG) 연결 전이라 돈이 나가지 않습니다.</p><div class="hero-cta" style="justify-content:center"><a class="btn btn-primary" href="/my?tab=orders">주문 내역 보기</a><a class="btn" href="/">처음으로</a></div></div>';
-        confetti(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-      }, reduce ? 0 : 1200);
+        var orders = store.get("st-orders", []);
+        orders.unshift({ no: no, at: Date.now(), items: c, amount: amt, pay: payName, state: "요청 접수" });
+        store.set("st-orders", orders); cart.save([]);
+        $("#cart-main").innerHTML = '<div class="box" style="text-align:center;max-width:640px;margin:0 auto"><div class="done-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h1 class="h-lg">주문 요청을 보냈습니다</h1><p class="text-sub" style="margin:10px 0 6px">요청 번호 <b>' + no + "</b> · 주문 금액 " + esc(amt) + '</p><p class="text-sub body-sm">아직 결제되지 않았습니다. 담당자가 남겨 주신 연락처로 연락드려 내용과 결제 방법을 안내합니다.</p><div class="hero-cta" style="justify-content:center;margin-top:18px"><a class="btn btn-primary" href="/my?tab=orders">요청 내역 보기</a><a class="btn" href="/">처음으로</a></div></div>';
+        scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      });
     });
     draw();
   };
@@ -828,6 +873,16 @@ function parseMoney(s) {
   };
 
   PAGES.my = function () {
+    /* 이 기기에만 저장한 기록(이름 · 장바구니 · 요청 · 신청서 사본 · 저장한 분석 · 사용 횟수)을 한 번에 지운다. 화면 밝기 설정은 남긴다 */
+    var wipe = $("#wipe");
+    if (wipe) wipe.addEventListener("click", function () {
+      openModal('<h2 class="h-md">이 기기의 기록을 지울까요?</h2><p class="text-sub" style="margin:8px 0 18px">이름, 장바구니, 주문 요청, 보낸 신청서 사본, 저장한 분석, 도구 사용 횟수가 이 브라우저에서 지워집니다. 이미 접수된 신청서는 취소되지 않습니다.</p><div class="hero-cta"><button class="btn btn-primary" type="button" id="wipe-yes">지우기</button><button class="btn" type="button" data-close-modal>그만두기</button></div>');
+      $("#wipe-yes").addEventListener("click", function () {
+        ["st-user", "st-cart", "st-coupon", "st-orders", "st-inquiries", "st-saved", "st-usage", "st-my-listings", "st-together", "st-price"].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+        try { sessionStorage.clear(); } catch (e) {}
+        location.href = "/";
+      });
+    });
     var u = store.get("st-user", null);
     if (!u) { $("#my-guest").hidden = false; $("#my-main").hidden = true; return; }
     $("#my-name").textContent = u.name;
@@ -836,9 +891,9 @@ function parseMoney(s) {
     $("#my-saved-n").textContent = saved.length; $("#my-orders-n").textContent = orders.length; $("#my-listings-n").textContent = mine.length; $("#my-used").textContent = used;
     var ring = $("#my-ring"), lim = 20; ring.setAttribute("data-label", used + "회"); setTimeout(function () { ring.style.setProperty("--p", Math.min(100, used / lim * 100)); }, 200);
     $("#tab-listings-body").innerHTML = mine.length ? '<div class="grid g3">' + mine.map(R.listing).join("") + "</div>" : '<p class="empty">아직 접수한 매물이 없습니다. <a class="more" href="/listing">매물 접수하기</a></p>';
-    $("#tab-orders-body").innerHTML = orders.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>주문 번호</th><th>날짜</th><th>내용</th><th>금액</th></tr></thead><tbody>' + orders.map(function (o) { return "<tr><td>" + esc(o.no) + "</td><td>" + new Date(o.at).toLocaleDateString("ko-KR") + "</td><td>" + esc(o.items.map(function (x) { return x.name; }).join(", ")) + "</td><td><b>" + esc(o.amount) + "</b></td></tr>"; }).join("") + "</tbody></table></div>" : '<p class="empty">주문 내역이 없습니다.</p>';
+    $("#tab-orders-body").innerHTML = orders.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>요청 번호</th><th>날짜</th><th>내용</th><th>금액</th><th>상태</th></tr></thead><tbody>' + orders.map(function (o) { return "<tr><td>" + esc(o.no) + "</td><td>" + new Date(o.at).toLocaleDateString("ko-KR") + "</td><td>" + esc(o.items.map(function (x) { return x.name; }).join(", ")) + "</td><td><b>" + esc(o.amount) + "</b></td><td>" + esc(o.state || "예전 체험 기록") + "</td></tr>"; }).join("") + '</tbody></table></div><p class="body-sm text-muted" style="margin-top:10px">결제 전 요청 기록입니다. 이 기기에만 저장되며, 진행 상황은 담당자 연락으로 안내합니다.</p>' : '<p class="empty">주문 요청 내역이 없습니다. <a class="more" href="/marketing">제작 상품 보기</a></p>';
     $("#tab-saved-body").innerHTML = saved.length ? '<ul class="tlist">' + saved.map(function (s) { return "<li>" + ic("bookmark") + "<span><b>" + esc(s.tool) + "</b> · " + esc(s.text) + "…</span></li>"; }).join("") + "</ul>" : '<p class="empty">저장한 AI 분석 결과가 없습니다. <a class="more" href="/ai">AI 도구 쓰기</a></p>';
-    $("#tab-inq-body").innerHTML = inq.length ? '<ul class="tlist">' + inq.map(function (s) { return "<li>" + ic("description") + "<span>" + new Date(s.at).toLocaleString("ko-KR") + " · " + esc(s.kind) + (s.sent ? "" : " (기기에 저장됨)") + "</span></li>"; }).join("") + "</ul>" : '<p class="empty">보낸 신청서가 없습니다.</p>';
+    $("#tab-inq-body").innerHTML = inq.length ? '<ul class="tlist">' + inq.map(function (s) { return "<li>" + ic("description") + "<span>" + new Date(s.at).toLocaleString("ko-KR") + " · " + esc(KIND_NAME[s.kind] || s.kind) + (s.sent ? " · 접수됨" : " · 전달되지 않음(이 기기에만 저장)") + "</span></li>"; }).join("") + "</ul>" : '<p class="empty">보낸 신청서가 없습니다.</p>';
     var tabs = $$(".side-menu [role=tab]"), show = function (id) { tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("aria-controls") === id); }); $$(".my-pane").forEach(function (p) { p.hidden = p.id !== id; }); icons(); motion(); };
     tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("aria-controls")); }); });
     var want = qs("tab"); if (want && $("#tab-" + want)) show("tab-" + want);
@@ -853,10 +908,12 @@ function parseMoney(s) {
   }
   PAGES.login = function () {
     var next = nextUrl(), sub = $(".login-card .text-sub");
-    if (sub && next.indexOf(PRICE_SITE + "/") === 0) sub.textContent = "가입하면 서울 실거래 시세 지도가 바로 열립니다";
-    var done = function (name) { store.set("st-user", { name: name }); toast(ic("check_circle") + " 반갑습니다, " + esc(name) + "님!"); setTimeout(function () { location.replace(next); }, 700); };
-    $$("[data-sns]").forEach(function (b) { b.addEventListener("click", function () { done(b.getAttribute("data-sns") + " 회원"); }); });
-    $("#login-form").addEventListener("submit", function (e) { e.preventDefault(); if (!validate(e.target)) return; done(($("#l-email").value.split("@")[0]) || "회원"); });
+    if (sub && next.indexOf(PRICE_SITE + "/") === 0) sub.textContent = "시작하면 서울 실거래 시세 지도가 바로 열립니다";
+    /* 체험용: 실제 인증이 없다. 이름(별명)만 이 기기에 저장하고, 비밀번호 · 이메일은 받지 않는다.
+       data-sns 버튼은 인증 연결 전까지 같은 체험 입장으로 동작한다(화면에 "연결 전"이라고 적혀 있다). */
+    var done = function (name) { name = String(name).trim().slice(0, 20) || "체험 회원"; store.set("st-user", { name: name }); toast(ic("check_circle") + " 반갑습니다, " + esc(name) + "님!"); setTimeout(function () { location.replace(next); }, 700); };
+    $$("[data-sns]").forEach(function (b) { b.addEventListener("click", function () { done(b.getAttribute("data-sns") + " 체험 회원"); }); });
+    $("#login-form").addEventListener("submit", function (e) { e.preventDefault(); if (!validate(e.target)) return; done($("#l-name").value); });
   };
 
   function confetti() {
